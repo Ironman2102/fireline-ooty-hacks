@@ -1,0 +1,146 @@
+[
+ {
+  "crews": 6,
+  "delay_min": 0,
+  "stopped": 39,
+  "fires": 64,
+  "burned_ha": 909,
+  "median_ha": 319
+ },
+ {
+  "crews": 6,
+  "delay_min": 10,
+  "stopped": 22,
+  "fires": 64,
+  "burned_ha": 1526,
+  "median_ha": 1502
+ },
+ {
+  "crews": 6,
+  "delay_min": 20,
+  "stopped": 9,
+  "fires": 64,
+  "burned_ha": 2181,
+  "median_ha": 2524
+ },
+ {
+  "crews": 6,
+  "delay_min": 30,
+  "stopped": 6,
+  "fires": 64,
+  "burned_ha": 2448,
+  "median_ha": 2746
+ },
+ {
+  "crews": 6,
+  "delay_min": 40,
+  "stopped": 4,
+  "fires": 64,
+  "burned_ha": 2433,
+  "median_ha": 2626
+ },
+ {
+  "crews": 6,
+  "delay_min": 60,
+  "stopped": 0,
+  "fires": 64,
+  "burned_ha": 2789,
+  "median_ha": 2921
+ },
+ {
+  "crews": 12,
+  "delay_min": 0,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 75,
+  "median_ha": 60
+ },
+ {
+  "crews": 12,
+  "delay_min": 10,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 125,
+  "median_ha": 100
+ },
+ {
+  "crews": 12,
+  "delay_min": 20,
+  "stopped": 60,
+  "fires": 64,
+  "burned_ha": 265,
+  "median_ha": 139
+ },
+ {
+  "crews": 12,
+  "delay_min": 30,
+  "stopped": 61,
+  "fires": 64,
+  "burned_ha": 317,
+  "median_ha": 216
+ },
+ {
+  "crews": 12,
+  "delay_min": 40,
+  "stopped": 48,
+  "fires": 64,
+  "burned_ha": 757,
+  "median_ha": 446
+ },
+ {
+  "crews": 12,
+  "delay_min": 60,
+  "stopped": 36,
+  "fires": 64,
+  "burned_ha": 1197,
+  "median_ha": 998
+ },
+ {
+  "crews": 18,
+  "delay_min": 0,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 75,
+  "median_ha": 68
+ },
+ {
+  "crews": 18,
+  "delay_min": 10,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 101,
+  "median_ha": 94
+ },
+ {
+  "crews": 18,
+  "delay_min": 20,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 119,
+  "median_ha": 112
+ },
+ {
+  "crews": 18,
+  "delay_min": 30,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 152,
+  "median_ha": 140
+ },
+ {
+  "crews": 18,
+  "delay_min": 40,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 182,
+  "median_ha": 170
+ },
+ {
+  "crews": 18,
+  "delay_min": 60,
+  "stopped": 64,
+  "fires": 64,
+  "burned_ha": 334,
+  "median_ha": 293
+ }
+]

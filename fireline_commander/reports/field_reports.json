@@ -1,0 +1,65 @@
+{
+  "rows_checked": 2000,
+  "rows_rejected": 302,
+  "reject_reasons": {
+    "certainty changed": 244,
+    "place changed": 30,
+    "sighting changed": 27,
+    "time changed": 1
+  },
+  "trained_on": 1358,
+  "scores": {
+    "Adaption messages kept back": {
+      "rules only": {
+        "messages": 340,
+        "cell": 0.95,
+        "minutes_ago": 0.95,
+        "observation": 0.944,
+        "confidence": 0.744,
+        "all_correct": 0.738
+      },
+      "model, our own wording": {
+        "messages": 340,
+        "cell": 1.0,
+        "minutes_ago": 1.0,
+        "observation": 0.974,
+        "confidence": 0.821,
+        "all_correct": 0.806
+      },
+      "model, Adaption wording": {
+        "messages": 340,
+        "cell": 1.0,
+        "minutes_ago": 1.0,
+        "observation": 1.0,
+        "confidence": 0.985,
+        "all_correct": 0.985
+      }
+    },
+    "written outside Adaption": {
+      "rules only": {
+        "messages": 30,
+        "cell": 0.733,
+        "minutes_ago": 0.633,
+        "observation": 0.7,
+        "confidence": 0.567,
+        "all_correct": 0.467
+      },
+      "model, our own wording": {
+        "messages": 30,
+        "cell": 0.967,
+        "minutes_ago": 0.967,
+        "observation": 0.733,
+        "confidence": 0.8,
+        "all_correct": 0.633
+      },
+      "model, Adaption wording": {
+        "messages": 30,
+        "cell": 0.967,
+        "minutes_ago": 0.967,
+        "observation": 0.933,
+        "confidence": 0.8,
+        "all_correct": 0.767
+      }
+    }
+  }
+}

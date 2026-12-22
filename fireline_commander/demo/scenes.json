@@ -1,0 +1,75 @@
+[
+ {
+  "caption": "Fireline. It finds a fire it cannot fully see, works out which sensor is wrong, and sends crews only where they can get back out.",
+  "seconds": 8,
+  "js": "$('t').value=0;draw()"
+ },
+ {
+  "caption": "The Blackout: readings arrive late, go missing and disagree. Striped ground has not been seen for an hour or more.",
+  "seconds": 12,
+  "every": 0.9,
+  "times": 12,
+  "each": "$('t').value=+$('t').value+1;draw()"
+ },
+ {
+  "caption": "White is the real fire. Orange is what Fireline worked out, using only readings that had arrived by then.",
+  "seconds": 9,
+  "js": "$('t').value=12;$('truth').checked=true;draw()"
+ },
+ {
+  "caption": "Sensors on trial: each source is judged by the other three. Drone B reads too hot. The ground sensors read too cold.",
+  "seconds": 10,
+  "js": "$('truth').checked=false;draw()"
+ },
+ {
+  "caption": "Every order shows its safety margin if the wind turns, and which cell to check first. A person approves it.",
+  "seconds": 10,
+  "js": "$('t').value=4;draw();document.querySelector('.decide button')?.click()"
+ },
+ {
+  "caption": "Known then, and known two hours later: which orders would late data have changed?",
+  "seconds": 8,
+  "js": "$('t').value=8;document.querySelector('[name=when][value=now]').checked=true;draw()"
+ },
+ {
+  "caption": "The same picture on the real terrain heights.",
+  "seconds": 6,
+  "js": "document.querySelector('[name=when][value=then]').checked=true;$('t').value=12;$('tilt').checked=true;draw()"
+ },
+ {
+  "caption": "Start a fire anywhere. Our planner tests each order on imagined futures, live on this laptop, with no internet.",
+  "seconds": 13,
+  "before": "$('tilt').checked=false;document.querySelector('[data-tab=sim]').click();$('s_two').value='1';$('s_two').onchange();$('s_delay').value=6;outs();await run();clearInterval(timers.s_play);$('s_t').value=0;sdraw()",
+  "js": "toggle('s_play','s_t',sdraw,330,true)"
+ },
+ {
+  "caption": "Same fires, same luck. Crews an hour late: 143 hectares burned with our planner, 2,047 with a simple rule.",
+  "seconds": 10,
+  "js": "document.querySelector('[data-tab=compare]').click();$('c_case').value='late_60min';compare();scrollTo(0,0)"
+ },
+ {
+  "caption": "The hardest case beats six crews: we put out 1 fire in 8. So Fireline says what would win it: more crews, or an earlier start.",
+  "seconds": 10,
+  "js": "$('c_case').value='everything_hard';compare();[...document.querySelectorAll('h2')].find(h=>h.textContent.startsWith('What it would take')).scrollIntoView({block:'start'})"
+ },
+ {
+  "caption": "Or wait in better places before the fire. With no delay, the same six crews stop 137 of 192 random fires, not 71.",
+  "seconds": 8,
+  "js": "scrollTo(0,9999)"
+ },
+ {
+  "caption": "Guards and villagers can report too. A small model, trained on messages written by Adaption, reads it. A person confirms it.",
+  "seconds": 9,
+  "before": "document.querySelector('[data-tab=reports]').click();$('r_msg').value='grid C3318 pe 15 mins ago fire burning dikha, par not sure at all';await readReport({preventDefault(){}});scrollTo(0,0)"
+ },
+ {
+  "caption": "Tested on 12 invented fires with random broken sensors: every faulty sensor found, no healthy sensor accused.",
+  "seconds": 10,
+  "js": "document.querySelector('[data-tab=proof]').click();scrollTo(0,300)"
+ },
+ {
+  "caption": "Fireline. Team 245. A synthetic benchmark, not yet a tool for real fires.",
+  "seconds": 5,
+  "js": "document.querySelector('[data-tab=command]').click();scrollTo(0,0)"
+ }
+]

@@ -1,0 +1,128 @@
+{
+ "positions": [
+  {
+   "unit": "U1",
+   "cell": 1324
+  },
+  {
+   "unit": "U2",
+   "cell": 2064
+  },
+  {
+   "unit": "U3",
+   "cell": 3116
+  },
+  {
+   "unit": "U4",
+   "cell": 2084
+  },
+  {
+   "unit": "U5",
+   "cell": 1332
+  },
+  {
+   "unit": "U6",
+   "cell": 2844
+  }
+ ],
+ "minutes_before": 39.4,
+ "minutes_after": 20.8,
+ "results": [
+  {
+   "delay_min": 0,
+   "starts": "supplied start",
+   "crews_at": "bases",
+   "stopped": 16,
+   "fires": 32,
+   "burned_ha": 1243
+  },
+  {
+   "delay_min": 0,
+   "starts": "supplied start",
+   "crews_at": "standby",
+   "stopped": 30,
+   "fires": 32,
+   "burned_ha": 165
+  },
+  {
+   "delay_min": 0,
+   "starts": "random",
+   "crews_at": "bases",
+   "stopped": 71,
+   "fires": 192,
+   "burned_ha": 1424
+  },
+  {
+   "delay_min": 0,
+   "starts": "random",
+   "crews_at": "standby",
+   "stopped": 137,
+   "fires": 192,
+   "burned_ha": 686
+  },
+  {
+   "delay_min": 30,
+   "starts": "supplied start",
+   "crews_at": "bases",
+   "stopped": 2,
+   "fires": 32,
+   "burned_ha": 2537
+  },
+  {
+   "delay_min": 30,
+   "starts": "supplied start",
+   "crews_at": "standby",
+   "stopped": 9,
+   "fires": 32,
+   "burned_ha": 1615
+  },
+  {
+   "delay_min": 30,
+   "starts": "random",
+   "crews_at": "bases",
+   "stopped": 11,
+   "fires": 192,
+   "burned_ha": 2404
+  },
+  {
+   "delay_min": 30,
+   "starts": "random",
+   "crews_at": "standby",
+   "stopped": 43,
+   "fires": 192,
+   "burned_ha": 1840
+  },
+  {
+   "delay_min": 60,
+   "starts": "supplied start",
+   "crews_at": "bases",
+   "stopped": 0,
+   "fires": 32,
+   "burned_ha": 2710
+  },
+  {
+   "delay_min": 60,
+   "starts": "supplied start",
+   "crews_at": "standby",
+   "stopped": 8,
+   "fires": 32,
+   "burned_ha": 2052
+  },
+  {
+   "delay_min": 60,
+   "starts": "random",
+   "crews_at": "bases",
+   "stopped": 3,
+   "fires": 192,
+   "burned_ha": 2643
+  },
+  {
+   "delay_min": 60,
+   "starts": "random",
+   "crews_at": "standby",
+   "stopped": 12,
+   "fires": 192,
+   "burned_ha": 2414
+  }
+ ]
+}

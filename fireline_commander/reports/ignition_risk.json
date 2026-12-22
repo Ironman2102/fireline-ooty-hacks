@@ -1,0 +1,29 @@
+{
+  "train_rows": 10638,
+  "train_fire_days": 40,
+  "test_season": 2024,
+  "nilgiris_last_season": {
+    "rows": 3564,
+    "fires": 42,
+    "roc_auc": 0.8590289608177172,
+    "average_precision": 0.20991581607193477,
+    "base_rate": 0.011784511784511785,
+    "mean_predicted": 0.009648322445721778,
+    "brier": 0.01085274403924457,
+    "brier_of_base_rate": 0.011710028166214826
+  },
+  "algeria_unseen_country": {
+    "rows": 243,
+    "fires": 137,
+    "roc_auc": 0.7788183445806363,
+    "average_precision": 0.7953704002567812,
+    "base_rate": 0.5637860082304527,
+    "mean_predicted": 0.00413807905659423,
+    "brier": 0.557364753233597,
+    "brier_of_base_rate": 0.5595603571261927
+  },
+  "effect_per_sd": {
+    "dryness_z": 1.119,
+    "wind_z": -0.013
+  }
+}

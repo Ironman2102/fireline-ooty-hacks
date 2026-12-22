@@ -1,0 +1,301 @@
+message,cell,minutes_ago,observation,confidence,where,when,seen
+"Control, near cell C0447: thick smoke, seen 10 mins ago. Definitely.",C0447,10,smoke,high,near cell C0447,10 mins ago,thick smoke
+"5 min ago - C0769 - blackened ground, fire is out. Confirmed.",C0769,5,burnt,high,C0769,5 min ago,"blackened ground, fire is out"
+"Control, at C0162: blackened ground, fire is out, seen about 5 minutes back. Over.",C0162,5,burnt,medium,at C0162,about 5 minutes back,"blackened ground, fire is out"
+60 min ago - 1.6 km north of U5 base - a smoke column. Hard to see from here.,C1056,60,smoke,low,1.6 km north of U5 base,60 min ago,a smoke column
+"Control, C2639: already burnt out, seen 15 mins ago.",C2639,15,burnt,medium,C2639,15 mins ago,already burnt out
+About 30 minutes back - C0412 - haze and smoke. Definitely.,C0412,30,smoke,high,C0412,about 30 minutes back,haze and smoke
+"Control, 500 m north-east from U5 base: haze and smoke, seen about 45 minutes back. Confirmed.",C0292,45,smoke,high,500 m north-east from U5 base,about 45 minutes back,haze and smoke
+Right now - at C2473 - nothing burning.,C2473,0,clear,medium,at C2473,right now,nothing burning
+"Control, 1900 m north from U6 base: already burnt out, seen 20 min ago.",C3264,20,burnt,medium,1900 m north from U6 base,20 min ago,already burnt out
+15 mins ago - 2.4 km north of U1 base - smoke. Not sure.,C1536,15,smoke,low,2.4 km north of U1 base,15 mins ago,smoke
+"No fire here 600 m north-east from U1 base, right now.",C0260,0,clear,medium,600 m north-east from U1 base,right now,no fire here
+"Control, near cell C4094: already burnt out, seen about 45 minutes back. Confirmed.",C4094,45,burnt,high,near cell C4094,about 45 minutes back,already burnt out
+"Haze and smoke near cell C1804, 20 min ago. Hard to see from here.",C1804,20,smoke,low,near cell C1804,20 min ago,haze and smoke
+"Already burnt out C3989, 60 mins ago. Confirmed.",C3989,60,burnt,high,C3989,60 mins ago,already burnt out
+"Nothing burning 2400 m north from U2 base, about 45 minutes back. Confirmed.",C1599,45,clear,high,2400 m north from U2 base,about 45 minutes back,nothing burning
+45 mins ago - C1579 - all clear. Could be wrong.,C1579,45,clear,low,C1579,45 mins ago,all clear
+"About 45 minutes back - near cell C3963 - blackened ground, fire is out. Confirmed.",C3963,45,burnt,high,near cell C3963,about 45 minutes back,"blackened ground, fire is out"
+20 min ago - at C2084 - fire burning. Hard to see from here.,C2084,20,flames,low,at C2084,20 min ago,fire burning
+"Fire burning C1056, about 45 minutes back. Confirmed.",C1056,45,flames,high,C1056,about 45 minutes back,fire burning
+"Control, C2856: blackened ground, fire is out, seen 15 mins ago.",C2856,15,burnt,medium,C2856,15 mins ago,"blackened ground, fire is out"
+"Smoke at C3600, about 60 minutes back. Over.",C3600,60,smoke,medium,at C3600,about 60 minutes back,smoke
+"Nothing burning near cell C2387, 15 min ago. Over.",C2387,15,clear,medium,near cell C2387,15 min ago,nothing burning
+45 min ago - 1500 m north-west from U2 base - smoke. Definitely.,C0756,45,smoke,high,1500 m north-west from U2 base,45 min ago,smoke
+"Control, C3943: already burnt out, seen 45 mins ago.",C3943,45,burnt,medium,C3943,45 mins ago,already burnt out
+"Blackened ground, fire is out at C2467, right now. Definitely.",C2467,0,burnt,high,at C2467,right now,"blackened ground, fire is out"
+60 min ago - near cell C2051 - active fire. Over.,C2051,60,flames,medium,near cell C2051,60 min ago,active fire
+"A smoke column at C2518, 60 min ago. Definitely.",C2518,60,smoke,high,at C2518,60 min ago,a smoke column
+"Open fire grid C0121, 5 mins ago. Confirmed.",C0121,5,flames,high,grid C0121,5 mins ago,open fire
+"Smoke 2500 m south from U3 base, about 20 minutes back. Confirmed.",C2432,20,smoke,high,2500 m south from U3 base,about 20 minutes back,smoke
+"Trees burning at C1468, right now. Not sure.",C1468,0,flames,low,at C1468,right now,trees burning
+"Fire burning 1200 m south from U4 base, 20 min ago. I can see it clearly.",C3327,20,flames,high,1200 m south from U4 base,20 min ago,fire burning
+"Control, at C3887: all clear, seen 20 min ago. I can see it clearly.",C3887,20,clear,high,at C3887,20 min ago,all clear
+"Burnt ground, no flames near cell C1135, 5 min ago. Over.",C1135,5,burnt,medium,near cell C1135,5 min ago,"burnt ground, no flames"
+20 min ago - C4014 - only ash left. Definitely.,C4014,20,burnt,high,C4014,20 min ago,only ash left
+"A smoke column near cell C1784, 5 mins ago. Hard to see from here.",C1784,5,smoke,low,near cell C1784,5 mins ago,a smoke column
+"Trees burning at C1297, 10 mins ago. Definitely.",C1297,10,flames,high,at C1297,10 mins ago,trees burning
+"Thick smoke C1760, 30 min ago. Confirmed.",C1760,30,smoke,high,C1760,30 min ago,thick smoke
+Just now - at C1894 - fire burning. Over.,C1894,0,flames,medium,at C1894,just now,fire burning
+"Already burnt out C2950, about 45 minutes back. Could be wrong.",C2950,45,burnt,low,C2950,about 45 minutes back,already burnt out
+"Control, C1842: blackened ground, fire is out, seen about 45 minutes back. Over.",C1842,45,burnt,medium,C1842,about 45 minutes back,"blackened ground, fire is out"
+45 min ago - near cell C3180 - no smoke and no flames. Hard to see from here.,C3180,45,clear,low,near cell C3180,45 min ago,no smoke and no flames
+"Control, at C3187: only ash left, seen just now. Hard to see from here.",C3187,0,burnt,low,at C3187,just now,only ash left
+30 min ago - 2300 m east from U5 base - flames. Definitely.,C0055,30,flames,high,2300 m east from U5 base,30 min ago,flames
+"Active fire grid C3564, 45 min ago. Not sure.",C3564,45,flames,low,grid C3564,45 min ago,active fire
+"Control, 0.7 km south of U3 base: all clear, seen about 15 minutes back.",C3584,15,clear,medium,0.7 km south of U3 base,about 15 minutes back,all clear
+"Control, 1500 m north-east from U5 base: only ash left, seen about 5 minutes back. Could be wrong.",C0747,5,burnt,low,1500 m north-east from U5 base,about 5 minutes back,only ash left
+"Control, grid C1933: flames, seen about 30 minutes back. Over.",C1933,30,flames,medium,grid C1933,about 30 minutes back,flames
+45 min ago - grid C3086 - open fire. Definitely.,C3086,45,flames,high,grid C3086,45 min ago,open fire
+"Fire burning grid C2576, just now. Confirmed.",C2576,0,flames,high,grid C2576,just now,fire burning
+"Control, 800 m south from U3 base: already burnt out, seen 60 mins ago. Could be wrong.",C3520,60,burnt,low,800 m south from U3 base,60 mins ago,already burnt out
+Right now - C2651 - smoke.,C2651,0,smoke,medium,C2651,right now,smoke
+"10 mins ago - C3806 - burnt ground, no flames.",C3806,10,burnt,medium,C3806,10 mins ago,"burnt ground, no flames"
+Right now - near cell C1116 - smoke. Over.,C1116,0,smoke,medium,near cell C1116,right now,smoke
+"Control, at C0933: already burnt out, seen 60 mins ago.",C0933,60,burnt,medium,at C0933,60 mins ago,already burnt out
+"Control, grid C1704: no smoke and no flames, seen 30 mins ago. Hard to see from here.",C1704,30,clear,low,grid C1704,30 mins ago,no smoke and no flames
+60 min ago - near cell C0313 - active fire.,C0313,60,flames,medium,near cell C0313,60 min ago,active fire
+"Control, 400 m east from U5 base: blackened ground, fire is out, seen 10 min ago. Confirmed.",C0036,10,burnt,high,400 m east from U5 base,10 min ago,"blackened ground, fire is out"
+Right now - at C0145 - only ash left.,C0145,0,burnt,medium,at C0145,right now,only ash left
+"Trees burning 1200 m east from U1 base, 30 min ago. Confirmed.",C0012,30,flames,high,1200 m east from U1 base,30 min ago,trees burning
+"Control, grid C2303: haze and smoke, seen right now. I can see it clearly.",C2303,0,smoke,high,grid C2303,right now,haze and smoke
+10 min ago - near cell C2126 - all clear. Over.,C2126,10,clear,medium,near cell C2126,10 min ago,all clear
+"Control, near cell C3866: all clear, seen about 30 minutes back.",C3866,30,clear,medium,near cell C3866,about 30 minutes back,all clear
+"Fire burning near cell C2610, 5 mins ago. Not sure.",C2610,5,flames,low,near cell C2610,5 mins ago,fire burning
+"Burnt ground, no flames grid C2758, about 60 minutes back.",C2758,60,burnt,medium,grid C2758,about 60 minutes back,"burnt ground, no flames"
+"Control, grid C0046: flames, seen 10 min ago. I can see it clearly.",C0046,10,flames,high,grid C0046,10 min ago,flames
+"No fire here grid C1762, right now.",C1762,0,clear,medium,grid C1762,right now,no fire here
+30 mins ago - near cell C1598 - trees burning. Could be wrong.,C1598,30,flames,low,near cell C1598,30 mins ago,trees burning
+"Control, 2.4 km north-east of U5 base: only ash left, seen about 60 minutes back. Definitely.",C1137,60,burnt,high,2.4 km north-east of U5 base,about 60 minutes back,only ash left
+"45 min ago - near cell C3203 - burnt ground, no flames. I can see it clearly.",C3203,45,burnt,high,near cell C3203,45 min ago,"burnt ground, no flames"
+"Control, grid C3786: nothing burning, seen 30 mins ago. Confirmed.",C3786,30,clear,high,grid C3786,30 mins ago,nothing burning
+"Burnt ground, no flames grid C3847, 45 min ago. Could be wrong.",C3847,45,burnt,low,grid C3847,45 min ago,"burnt ground, no flames"
+"Control, grid C2304: no smoke and no flames, seen 60 mins ago. Over.",C2304,60,clear,medium,grid C2304,60 mins ago,no smoke and no flames
+"Trees burning near cell C3538, 45 min ago. Over.",C3538,45,flames,medium,near cell C3538,45 min ago,trees burning
+"20 mins ago - grid C0538 - burnt ground, no flames. I can see it clearly.",C0538,20,burnt,high,grid C0538,20 mins ago,"burnt ground, no flames"
+About 15 minutes back - 1200 m north from U5 base - active fire. Not sure.,C0800,15,flames,low,1200 m north from U5 base,about 15 minutes back,active fire
+"Control, at C2466: already burnt out, seen 45 mins ago. Hard to see from here.",C2466,45,burnt,low,at C2466,45 mins ago,already burnt out
+About 45 minutes back - near cell C0416 - already burnt out. Confirmed.,C0416,45,burnt,high,near cell C0416,about 45 minutes back,already burnt out
+"Control, at C3475: no smoke and no flames, seen about 45 minutes back.",C3475,45,clear,medium,at C3475,about 45 minutes back,no smoke and no flames
+"Control, C2817: burnt ground, no flames, seen 45 mins ago.",C2817,45,burnt,medium,C2817,45 mins ago,"burnt ground, no flames"
+"Control, at C2103: only ash left, seen 30 min ago. I can see it clearly.",C2103,30,burnt,high,at C2103,30 min ago,only ash left
+"Control, 2.9 km south of U4 base: haze and smoke, seen about 15 minutes back. I can see it clearly.",C2239,15,smoke,high,2.9 km south of U4 base,about 15 minutes back,haze and smoke
+About 15 minutes back - 2 km south-east of U6 base - thick smoke. Over.,C1166,15,smoke,medium,2 km south-east of U6 base,about 15 minutes back,thick smoke
+"Burnt ground, no flames at C3813, just now.",C3813,0,burnt,medium,at C3813,just now,"burnt ground, no flames"
+"No fire here grid C1556, just now. Definitely.",C1556,0,clear,high,grid C1556,just now,no fire here
+"Control, near cell C0506: open fire, seen 45 mins ago. Could be wrong.",C0506,45,flames,low,near cell C0506,45 mins ago,open fire
+About 10 minutes back - near cell C0380 - all clear.,C0380,10,clear,medium,near cell C0380,about 10 minutes back,all clear
+5 min ago - C4030 - smoke.,C4030,5,smoke,medium,C4030,5 min ago,smoke
+"All clear at C0142, 20 mins ago. I can see it clearly.",C0142,20,clear,high,at C0142,20 mins ago,all clear
+"Open fire 0.9 km west of U5 base, just now. Definitely.",C0023,0,flames,high,0.9 km west of U5 base,just now,open fire
+"Control, 1.8 km north-east of U5 base: active fire, seen just now. Not sure.",C0877,0,flames,low,1.8 km north-east of U5 base,just now,active fire
+Just now - at C0637 - haze and smoke. Could be wrong.,C0637,0,smoke,low,at C0637,just now,haze and smoke
+"Control, 900 m south from U4 base: nothing burning, seen 60 mins ago. I can see it clearly.",C3519,60,clear,high,900 m south from U4 base,60 mins ago,nothing burning
+"Control, 1.4 km north-east of U5 base: burnt ground, no flames, seen 20 min ago.",C0682,20,burnt,medium,1.4 km north-east of U5 base,20 min ago,"burnt ground, no flames"
+"Control, 0.9 km west of U2 base: thick smoke, seen 20 min ago. Could be wrong.",C0054,20,smoke,low,0.9 km west of U2 base,20 min ago,thick smoke
+About 30 minutes back - grid C1925 - smoke. Hard to see from here.,C1925,30,smoke,low,grid C1925,about 30 minutes back,smoke
+"No smoke and no flames at C2446, 20 min ago.",C2446,20,clear,medium,at C2446,20 min ago,no smoke and no flames
+"Thick smoke at C0498, right now. Could be wrong.",C0498,0,smoke,low,at C0498,right now,thick smoke
+"Control, C1783: no fire here, seen about 20 minutes back. Definitely.",C1783,20,clear,high,C1783,about 20 minutes back,no fire here
+5 mins ago - 2.3 km north-west of U5 base - all clear. Confirmed.,C1040,5,clear,high,2.3 km north-west of U5 base,5 mins ago,all clear
+5 mins ago - 2.3 km north-west of U2 base - fire burning. Hard to see from here.,C1071,5,flames,low,2.3 km north-west of U2 base,5 mins ago,fire burning
+15 min ago - near cell C3300 - open fire. Over.,C3300,15,flames,medium,near cell C3300,15 min ago,open fire
+15 min ago - 1100 m north-west from U5 base - open fire.,C0536,15,flames,medium,1100 m north-west from U5 base,15 min ago,open fire
+60 mins ago - near cell C3405 - active fire. Over.,C3405,60,flames,medium,near cell C3405,60 mins ago,active fire
+"Active fire 300 m south from U6 base, right now. Not sure.",C1856,0,flames,low,300 m south from U6 base,right now,active fire
+"Thick smoke 1200 m north-east from U1 base, about 10 minutes back. Hard to see from here.",C0520,10,smoke,low,1200 m north-east from U1 base,about 10 minutes back,thick smoke
+"Already burnt out near cell C1680, right now.",C1680,0,burnt,medium,near cell C1680,right now,already burnt out
+"No smoke and no flames at C2631, about 15 minutes back. Not sure.",C2631,15,clear,low,at C2631,about 15 minutes back,no smoke and no flames
+45 min ago - near cell C2717 - fire burning. Could be wrong.,C2717,45,flames,low,near cell C2717,45 min ago,fire burning
+"Control, C1977: a smoke column, seen about 5 minutes back. Over.",C1977,5,smoke,medium,C1977,about 5 minutes back,a smoke column
+"Nothing burning near cell C0630, 10 min ago. Could be wrong.",C0630,10,clear,low,near cell C0630,10 min ago,nothing burning
+About 20 minutes back - near cell C1204 - active fire. Hard to see from here.,C1204,20,flames,low,near cell C1204,about 20 minutes back,active fire
+"Control, C3733: only ash left, seen just now.",C3733,0,burnt,medium,C3733,just now,only ash left
+About 15 minutes back - 1300 m east from U1 base - all clear. Could be wrong.,C0013,15,clear,low,1300 m east from U1 base,about 15 minutes back,all clear
+"Control, grid C0963: flames, seen right now. Not sure.",C0963,0,flames,low,grid C0963,right now,flames
+"Control, grid C4058: all clear, seen 45 min ago.",C4058,45,clear,medium,grid C4058,45 min ago,all clear
+"No smoke and no flames near cell C2797, 60 mins ago. Over.",C2797,60,clear,medium,near cell C2797,60 mins ago,no smoke and no flames
+5 mins ago - near cell C1034 - smoke. Confirmed.,C1034,5,smoke,high,near cell C1034,5 mins ago,smoke
+About 20 minutes back - near cell C4092 - thick smoke. Not sure.,C4092,20,smoke,low,near cell C4092,about 20 minutes back,thick smoke
+"Control, at C3784: already burnt out, seen 5 min ago. Not sure.",C3784,5,burnt,low,at C3784,5 min ago,already burnt out
+"Smoke C2373, about 5 minutes back.",C2373,5,smoke,medium,C2373,about 5 minutes back,smoke
+"Only ash left 600 m south from U4 base, 20 mins ago. Hard to see from here.",C3711,20,burnt,low,600 m south from U4 base,20 mins ago,only ash left
+10 min ago - C3238 - thick smoke. I can see it clearly.,C3238,10,smoke,high,C3238,10 min ago,thick smoke
+"Control, near cell C1479: no fire here, seen just now. I can see it clearly.",C1479,0,clear,high,near cell C1479,just now,no fire here
+"Control, at C1754: no fire here, seen about 60 minutes back. Definitely.",C1754,60,clear,high,at C1754,about 60 minutes back,no fire here
+"Active fire grid C2509, just now. Could be wrong.",C2509,0,flames,low,grid C2509,just now,active fire
+10 min ago - 2500 m south-west from U4 base - smoke. Could be wrong.,C2925,10,smoke,low,2500 m south-west from U4 base,10 min ago,smoke
+"Burnt ground, no flames 1800 m south from U6 base, 30 mins ago. Hard to see from here.",C0896,30,burnt,low,1800 m south from U6 base,30 mins ago,"burnt ground, no flames"
+"Blackened ground, fire is out 1600 m west from U4 base, just now. Could be wrong.",C4079,0,burnt,low,1600 m west from U4 base,just now,"blackened ground, fire is out"
+"Control, near cell C2375: all clear, seen 30 mins ago. I can see it clearly.",C2375,30,clear,high,near cell C2375,30 mins ago,all clear
+"A smoke column 600 m south from U4 base, about 10 minutes back. I can see it clearly.",C3711,10,smoke,high,600 m south from U4 base,about 10 minutes back,a smoke column
+Right now - near cell C1369 - a smoke column.,C1369,0,smoke,medium,near cell C1369,right now,a smoke column
+"Thick smoke 1300 m north-west from U2 base, 45 mins ago. Hard to see from here.",C0630,45,smoke,low,1300 m north-west from U2 base,45 mins ago,thick smoke
+"15 min ago - at C4094 - burnt ground, no flames. Not sure.",C4094,15,burnt,low,at C4094,15 min ago,"burnt ground, no flames"
+"Control, at C2204: active fire, seen just now. Could be wrong.",C2204,0,flames,low,at C2204,just now,active fire
+Just now - grid C2286 - thick smoke. Definitely.,C2286,0,smoke,high,grid C2286,just now,thick smoke
+"Control, grid C3022: no smoke and no flames, seen 15 mins ago. Hard to see from here.",C3022,15,clear,low,grid C3022,15 mins ago,no smoke and no flames
+"Control, grid C2931: haze and smoke, seen 10 mins ago. Could be wrong.",C2931,10,smoke,low,grid C2931,10 mins ago,haze and smoke
+About 20 minutes back - grid C0813 - thick smoke. I can see it clearly.,C0813,20,smoke,high,grid C0813,about 20 minutes back,thick smoke
+"Control, C1438: haze and smoke, seen right now. Hard to see from here.",C1438,0,smoke,low,C1438,right now,haze and smoke
+"Control, at C2725: all clear, seen about 5 minutes back. Not sure.",C2725,5,clear,low,at C2725,about 5 minutes back,all clear
+"Haze and smoke grid C2449, just now. Could be wrong.",C2449,0,smoke,low,grid C2449,just now,haze and smoke
+Right now - grid C2541 - only ash left.,C2541,0,burnt,medium,grid C2541,right now,only ash left
+"Control, grid C1729: smoke, seen about 45 minutes back. Could be wrong.",C1729,45,smoke,low,grid C1729,about 45 minutes back,smoke
+Just now - near cell C2122 - nothing burning. Confirmed.,C2122,0,clear,high,near cell C2122,just now,nothing burning
+"Thick smoke C1699, 60 min ago. Hard to see from here.",C1699,60,smoke,low,C1699,60 min ago,thick smoke
+"Control, C3994: open fire, seen 15 min ago. Confirmed.",C3994,15,flames,high,C3994,15 min ago,open fire
+"15 mins ago - grid C3448 - blackened ground, fire is out.",C3448,15,burnt,medium,grid C3448,15 mins ago,"blackened ground, fire is out"
+"Control, 1.4 km south of U6 base: all clear, seen about 60 minutes back.",C1152,60,clear,medium,1.4 km south of U6 base,about 60 minutes back,all clear
+"Control, 1400 m south-west from U4 base: burnt ground, no flames, seen about 60 minutes back. I can see it clearly.",C3445,60,burnt,high,1400 m south-west from U4 base,about 60 minutes back,"burnt ground, no flames"
+"Control, near cell C1494: nothing burning, seen right now. Over.",C1494,0,clear,medium,near cell C1494,right now,nothing burning
+"Control, 0.3 km north-east of U6 base: fire burning, seen 45 min ago. Could be wrong.",C2178,45,flames,low,0.3 km north-east of U6 base,45 min ago,fire burning
+5 min ago - near cell C1510 - trees burning. Not sure.,C1510,5,flames,low,near cell C1510,5 min ago,trees burning
+"No fire here 1.4 km north-east of U5 base, just now. Definitely.",C0682,0,clear,high,1.4 km north-east of U5 base,just now,no fire here
+"Control, grid C1032: a smoke column, seen 5 mins ago. Not sure.",C1032,5,smoke,low,grid C1032,5 mins ago,a smoke column
+30 min ago - 600 m east from U3 base - open fire. Confirmed.,C4038,30,flames,high,600 m east from U3 base,30 min ago,open fire
+5 mins ago - 0.6 km north of U5 base - open fire. Not sure.,C0416,5,flames,low,0.6 km north of U5 base,5 mins ago,open fire
+60 mins ago - C2406 - active fire. Not sure.,C2406,60,flames,low,C2406,60 mins ago,active fire
+"Already burnt out at C2334, just now.",C2334,0,burnt,medium,at C2334,just now,already burnt out
+About 10 minutes back - 0.8 km north of U2 base - fire burning.,C0575,10,flames,medium,0.8 km north of U2 base,about 10 minutes back,fire burning
+"Control, C0743: burnt ground, no flames, seen about 45 minutes back.",C0743,45,burnt,medium,C0743,about 45 minutes back,"burnt ground, no flames"
+"Thick smoke 1.9 km west of U4 base, just now. Definitely.",C4076,0,smoke,high,1.9 km west of U4 base,just now,thick smoke
+10 mins ago - C0843 - a smoke column. Over.,C0843,10,smoke,medium,C0843,10 mins ago,a smoke column
+"Control, near cell C2852: no smoke and no flames, seen about 5 minutes back. Hard to see from here.",C2852,5,clear,low,near cell C2852,about 5 minutes back,no smoke and no flames
+"Blackened ground, fire is out 600 m north-east from U5 base, just now. Hard to see from here.",C0292,0,burnt,low,600 m north-east from U5 base,just now,"blackened ground, fire is out"
+"Blackened ground, fire is out C1195, 20 min ago. Could be wrong.",C1195,20,burnt,low,C1195,20 min ago,"blackened ground, fire is out"
+30 mins ago - at C2425 - no fire here. Could be wrong.,C2425,30,clear,low,at C2425,30 mins ago,no fire here
+"Control, 1.3 km north-west of U2 base: haze and smoke, seen just now. Confirmed.",C0630,0,smoke,high,1.3 km north-west of U2 base,just now,haze and smoke
+45 mins ago - grid C2927 - already burnt out. Could be wrong.,C2927,45,burnt,low,grid C2927,45 mins ago,already burnt out
+"A smoke column near cell C2279, right now. Confirmed.",C2279,0,smoke,high,near cell C2279,right now,a smoke column
+"A smoke column at C3390, right now. Over.",C3390,0,smoke,medium,at C3390,right now,a smoke column
+"Open fire 2.4 km north-east of U6 base, about 30 minutes back. Over.",C3153,30,flames,medium,2.4 km north-east of U6 base,about 30 minutes back,open fire
+"Control, C0138: smoke, seen right now. Over.",C0138,0,smoke,medium,C0138,right now,smoke
+"Control, at C3429: fire burning, seen about 30 minutes back. Could be wrong.",C3429,30,flames,low,at C3429,about 30 minutes back,fire burning
+"All clear at C2848, 15 min ago. Definitely.",C2848,15,clear,high,at C2848,15 min ago,all clear
+"Thick smoke 0.9 km south of U3 base, 10 mins ago.",C3456,10,smoke,medium,0.9 km south of U3 base,10 mins ago,thick smoke
+"Nothing burning C2656, about 10 minutes back. Hard to see from here.",C2656,10,clear,low,C2656,about 10 minutes back,nothing burning
+60 mins ago - C2224 - fire burning. Hard to see from here.,C2224,60,flames,low,C2224,60 mins ago,fire burning
+"Control, 300 m east from U6 base: thick smoke, seen about 10 minutes back.",C2051,10,smoke,medium,300 m east from U6 base,about 10 minutes back,thick smoke
+"Control, C3967: already burnt out, seen 60 mins ago. Hard to see from here.",C3967,60,burnt,low,C3967,60 mins ago,already burnt out
+45 min ago - grid C0575 - haze and smoke.,C0575,45,smoke,medium,grid C0575,45 min ago,haze and smoke
+"No smoke and no flames C2999, 15 min ago. Could be wrong.",C2999,15,clear,low,C2999,15 min ago,no smoke and no flames
+"Control, at C2704: no fire here, seen 5 mins ago. Over.",C2704,5,clear,medium,at C2704,5 mins ago,no fire here
+"Control, grid C2945: trees burning, seen 5 mins ago. I can see it clearly.",C2945,5,flames,high,grid C2945,5 mins ago,trees burning
+"All clear grid C3983, 60 min ago.",C3983,60,clear,medium,grid C3983,60 min ago,all clear
+"Only ash left at C2020, 60 min ago. Hard to see from here.",C2020,60,burnt,low,at C2020,60 min ago,only ash left
+"Haze and smoke 3000 m north-west from U2 base, just now. Definitely.",C1386,0,smoke,high,3000 m north-west from U2 base,just now,haze and smoke
+30 min ago - 0.8 km south of U3 base - only ash left. Could be wrong.,C3520,30,burnt,low,0.8 km south of U3 base,30 min ago,only ash left
+"Control, grid C1419: flames, seen 45 min ago. Not sure.",C1419,45,flames,low,grid C1419,45 min ago,flames
+"Control, at C2081: smoke, seen 20 min ago. Not sure.",C2081,20,smoke,low,at C2081,20 min ago,smoke
+"All clear grid C2738, just now. Hard to see from here.",C2738,0,clear,low,grid C2738,just now,all clear
+"Control, grid C1332: burnt ground, no flames, seen 10 min ago. Not sure.",C1332,10,burnt,low,grid C1332,10 min ago,"burnt ground, no flames"
+45 min ago - at C0479 - open fire. I can see it clearly.,C0479,45,flames,high,at C0479,45 min ago,open fire
+30 min ago - 2.3 km north-east of U1 base - already burnt out. Not sure.,C1040,30,burnt,low,2.3 km north-east of U1 base,30 min ago,already burnt out
+About 30 minutes back - grid C1179 - active fire. I can see it clearly.,C1179,30,flames,high,grid C1179,about 30 minutes back,active fire
+"Right now - 2.6 km west of U2 base - blackened ground, fire is out. I can see it clearly.",C0037,0,burnt,high,2.6 km west of U2 base,right now,"blackened ground, fire is out"
+"No smoke and no flames grid C0953, 10 min ago. Definitely.",C0953,10,clear,high,grid C0953,10 min ago,no smoke and no flames
+15 mins ago - at C0516 - a smoke column. Over.,C0516,15,smoke,medium,at C0516,15 mins ago,a smoke column
+30 min ago - C2014 - open fire. Not sure.,C2014,30,flames,low,C2014,30 min ago,open fire
+"Open fire 2 km east of U1 base, about 60 minutes back. Confirmed.",C0020,60,flames,high,2 km east of U1 base,about 60 minutes back,open fire
+"Haze and smoke 0.9 km west of U2 base, just now. Hard to see from here.",C0054,0,smoke,low,0.9 km west of U2 base,just now,haze and smoke
+"Already burnt out grid C3630, about 20 minutes back. Hard to see from here.",C3630,20,burnt,low,grid C3630,about 20 minutes back,already burnt out
+20 min ago - at C2062 - fire burning. Over.,C2062,20,flames,medium,at C2062,20 min ago,fire burning
+"Control, C0113: a smoke column, seen 60 mins ago. Over.",C0113,60,smoke,medium,C0113,60 mins ago,a smoke column
+About 45 minutes back - 1000 m south-east from U3 base - nothing burning.,C3591,45,clear,medium,1000 m south-east from U3 base,about 45 minutes back,nothing burning
+10 mins ago - at C0620 - active fire. I can see it clearly.,C0620,10,flames,high,at C0620,10 mins ago,active fire
+15 mins ago - at C2864 - already burnt out.,C2864,15,burnt,medium,at C2864,15 mins ago,already burnt out
+"Control, 0.3 km east of U3 base: nothing burning, seen about 5 minutes back. Could be wrong.",C4035,5,clear,low,0.3 km east of U3 base,about 5 minutes back,nothing burning
+"Control, at C1795: smoke, seen 60 mins ago. Not sure.",C1795,60,smoke,low,at C1795,60 mins ago,smoke
+"Control, grid C1024: open fire, seen 30 mins ago. Could be wrong.",C1024,30,flames,low,grid C1024,30 mins ago,open fire
+"A smoke column near cell C0777, about 60 minutes back. I can see it clearly.",C0777,60,smoke,high,near cell C0777,about 60 minutes back,a smoke column
+"Control, 0.3 km north of U2 base: nothing burning, seen just now. I can see it clearly.",C0255,0,clear,high,0.3 km north of U2 base,just now,nothing burning
+About 60 minutes back - grid C1392 - all clear. Confirmed.,C1392,60,clear,high,grid C1392,about 60 minutes back,all clear
+"Control, at C3754: nothing burning, seen just now. I can see it clearly.",C3754,0,clear,high,at C3754,just now,nothing burning
+"Control, C3269: active fire, seen 45 mins ago.",C3269,45,flames,medium,C3269,45 mins ago,active fire
+60 min ago - 1.1 km north-east of U5 base - already burnt out. Definitely.,C0552,60,burnt,high,1.1 km north-east of U5 base,60 min ago,already burnt out
+"Burnt ground, no flames 2500 m south from U6 base, 45 min ago. Not sure.",C0448,45,burnt,low,2500 m south from U6 base,45 min ago,"burnt ground, no flames"
+Just now - C0623 - no smoke and no flames. Over.,C0623,0,clear,medium,C0623,just now,no smoke and no flames
+"Flames near cell C1418, just now.",C1418,0,flames,medium,near cell C1418,just now,flames
+"Only ash left 2.1 km south of U3 base, about 60 minutes back. I can see it clearly.",C2688,60,burnt,high,2.1 km south of U3 base,about 60 minutes back,only ash left
+"60 min ago - 2200 m east from U5 base - burnt ground, no flames. Not sure.",C0054,60,burnt,low,2200 m east from U5 base,60 min ago,"burnt ground, no flames"
+About 10 minutes back - C3648 - fire burning.,C3648,10,flames,medium,C3648,about 10 minutes back,fire burning
+"Control, near cell C0232: flames, seen 15 min ago. Confirmed.",C0232,15,flames,high,near cell C0232,15 min ago,flames
+"Control, at C1484: nothing burning, seen 45 mins ago. Not sure.",C1484,45,clear,low,at C1484,45 mins ago,nothing burning
+"Control, 2000 m north-west from U2 base: a smoke column, seen about 5 minutes back. I can see it clearly.",C0945,5,smoke,high,2000 m north-west from U2 base,about 5 minutes back,a smoke column
+"Control, 1 km north of U1 base: flames, seen about 5 minutes back. Confirmed.",C0640,5,flames,high,1 km north of U1 base,about 5 minutes back,flames
+"Control, at C3546: already burnt out, seen 30 min ago. Definitely.",C3546,30,burnt,high,at C3546,30 min ago,already burnt out
+60 min ago - 2400 m east from U3 base - no fire here. I can see it clearly.,C4056,60,clear,high,2400 m east from U3 base,60 min ago,no fire here
+"Control, near cell C1342: active fire, seen 45 min ago. Not sure.",C1342,45,flames,low,near cell C1342,45 min ago,active fire
+"Burnt ground, no flames C1390, 60 mins ago. Hard to see from here.",C1390,60,burnt,low,C1390,60 mins ago,"burnt ground, no flames"
+"Control, at C1718: nothing burning, seen about 30 minutes back.",C1718,30,clear,medium,at C1718,about 30 minutes back,nothing burning
+"Control, near cell C2170: only ash left, seen just now. I can see it clearly.",C2170,0,burnt,high,near cell C2170,just now,only ash left
+"Nothing burning 2700 m east from U5 base, 15 mins ago. Not sure.",C0059,15,clear,low,2700 m east from U5 base,15 mins ago,nothing burning
+15 mins ago - 2.8 km north of U6 base - a smoke column. Confirmed.,C3840,15,smoke,high,2.8 km north of U6 base,15 mins ago,a smoke column
+Right now - grid C1171 - thick smoke.,C1171,0,smoke,medium,grid C1171,right now,thick smoke
+"Control, 800 m south-west from U4 base: nothing burning, seen just now. Confirmed.",C3705,0,clear,high,800 m south-west from U4 base,just now,nothing burning
+"Control, at C0858: smoke, seen about 45 minutes back. Definitely.",C0858,45,smoke,high,at C0858,about 45 minutes back,smoke
+45 min ago - C2794 - no fire here. I can see it clearly.,C2794,45,clear,high,C2794,45 min ago,no fire here
+"Control, at C3532: open fire, seen 45 min ago. Over.",C3532,45,flames,medium,at C3532,45 min ago,open fire
+5 min ago - near cell C3518 - open fire. Definitely.,C3518,5,flames,high,near cell C3518,5 min ago,open fire
+"A smoke column 300 m south-east from U3 base, about 20 minutes back.",C3906,20,smoke,medium,300 m south-east from U3 base,about 20 minutes back,a smoke column
+"Smoke at C0901, about 45 minutes back. Not sure.",C0901,45,smoke,low,at C0901,about 45 minutes back,smoke
+"Control, grid C2727: fire burning, seen right now. Hard to see from here.",C2727,0,flames,low,grid C2727,right now,fire burning
+Right now - at C0456 - already burnt out. Confirmed.,C0456,0,burnt,high,at C0456,right now,already burnt out
+"Control, at C2730: all clear, seen about 5 minutes back. Over.",C2730,5,clear,medium,at C2730,about 5 minutes back,all clear
+"Trees burning 1.1 km east of U3 base, 20 min ago. Not sure.",C4043,20,flames,low,1.1 km east of U3 base,20 min ago,trees burning
+"Open fire 1.5 km north of U5 base, about 20 minutes back.",C0992,20,flames,medium,1.5 km north of U5 base,about 20 minutes back,open fire
+"Nothing burning 0.4 km north-west of U2 base, 5 min ago.",C0252,5,clear,medium,0.4 km north-west of U2 base,5 min ago,nothing burning
+"Active fire C3581, 10 mins ago. Definitely.",C3581,10,flames,high,C3581,10 mins ago,active fire
+"Thick smoke 3 km north-east of U5 base, 5 mins ago. Hard to see from here.",C1397,5,smoke,low,3 km north-east of U5 base,5 mins ago,thick smoke
+"Burnt ground, no flames C3106, about 60 minutes back. Confirmed.",C3106,60,burnt,high,C3106,about 60 minutes back,"burnt ground, no flames"
+About 15 minutes back - 0.7 km north of U1 base - a smoke column. I can see it clearly.,C0448,15,smoke,high,0.7 km north of U1 base,about 15 minutes back,a smoke column
+"Fire burning at C4065, about 5 minutes back. I can see it clearly.",C4065,5,flames,high,at C4065,about 5 minutes back,fire burning
+60 min ago - grid C2613 - no fire here.,C2613,60,clear,medium,grid C2613,60 min ago,no fire here
+"Control, 1600 m south from U4 base: blackened ground, fire is out, seen 10 min ago. Not sure.",C3071,10,burnt,low,1600 m south from U4 base,10 min ago,"blackened ground, fire is out"
+"Control, 2.8 km south-east of U3 base: burnt ground, no flames, seen just now. Hard to see from here.",C2772,0,burnt,low,2.8 km south-east of U3 base,just now,"burnt ground, no flames"
+"15 mins ago - at C4016 - burnt ground, no flames. I can see it clearly.",C4016,15,burnt,high,at C4016,15 mins ago,"burnt ground, no flames"
+"No smoke and no flames 1.5 km east of U1 base, 10 mins ago. Could be wrong.",C0015,10,clear,low,1.5 km east of U1 base,10 mins ago,no smoke and no flames
+About 5 minutes back - 2 km south-west of U4 base - nothing burning.,C3185,5,clear,medium,2 km south-west of U4 base,about 5 minutes back,nothing burning
+"Control, 0.8 km east of U5 base: burnt ground, no flames, seen 5 min ago.",C0040,5,burnt,medium,0.8 km east of U5 base,5 min ago,"burnt ground, no flames"
+Right now - C1494 - active fire. Over.,C1494,0,flames,medium,C1494,right now,active fire
+"Nothing burning C0653, 30 mins ago.",C0653,30,clear,medium,C0653,30 mins ago,nothing burning
+"Control, 1100 m east from U1 base: haze and smoke, seen about 10 minutes back. Not sure.",C0011,10,smoke,low,1100 m east from U1 base,about 10 minutes back,haze and smoke
+"Already burnt out near cell C2857, about 20 minutes back. Definitely.",C2857,20,burnt,high,near cell C2857,about 20 minutes back,already burnt out
+"Control, C0773: haze and smoke, seen 10 mins ago. Could be wrong.",C0773,10,smoke,low,C0773,10 mins ago,haze and smoke
+About 60 minutes back - grid C2923 - haze and smoke.,C2923,60,smoke,medium,grid C2923,about 60 minutes back,haze and smoke
+10 min ago - 1.7 km south of U6 base - haze and smoke.,C0960,10,smoke,medium,1.7 km south of U6 base,10 min ago,haze and smoke
+"Control, grid C0731: a smoke column, seen about 20 minutes back. I can see it clearly.",C0731,20,smoke,high,grid C0731,about 20 minutes back,a smoke column
+"Control, near cell C0728: trees burning, seen 5 mins ago. Not sure.",C0728,5,flames,low,near cell C0728,5 mins ago,trees burning
+"Control, 1000 m north-east from U1 base: nothing burning, seen about 20 minutes back. I can see it clearly.",C0455,20,clear,high,1000 m north-east from U1 base,about 20 minutes back,nothing burning
+"Control, C1461: no smoke and no flames, seen 45 min ago. Hard to see from here.",C1461,45,clear,low,C1461,45 min ago,no smoke and no flames
+"Control, at C3881: thick smoke, seen 45 mins ago. Not sure.",C3881,45,smoke,low,at C3881,45 mins ago,thick smoke
+60 min ago - C0710 - only ash left. I can see it clearly.,C0710,60,burnt,high,C0710,60 min ago,only ash left
+Just now - C3418 - only ash left. Not sure.,C3418,0,burnt,low,C3418,just now,only ash left
+"Control, at C3682: flames, seen 60 mins ago. I can see it clearly.",C3682,60,flames,high,at C3682,60 mins ago,flames
+About 45 minutes back - 0.3 km south of U4 base - flames. Hard to see from here.,C3903,45,flames,low,0.3 km south of U4 base,about 45 minutes back,flames
+"Haze and smoke 1.9 km north-east of U6 base, about 60 minutes back. Over.",C2893,60,smoke,medium,1.9 km north-east of U6 base,about 60 minutes back,haze and smoke
+20 min ago - 1.9 km south of U6 base - fire burning. Could be wrong.,C0832,20,flames,low,1.9 km south of U6 base,20 min ago,fire burning
+"Flames at C0953, 60 min ago. Confirmed.",C0953,60,flames,high,at C0953,60 min ago,flames
+"A smoke column 300 m east from U6 base, about 45 minutes back. Not sure.",C2051,45,smoke,low,300 m east from U6 base,about 45 minutes back,a smoke column
+"Open fire C1436, about 5 minutes back.",C1436,5,flames,medium,C1436,about 5 minutes back,open fire
+"Only ash left at C3328, 30 min ago. Confirmed.",C3328,30,burnt,high,at C3328,30 min ago,only ash left
+"Already burnt out near cell C0967, 60 mins ago. Not sure.",C0967,60,burnt,low,near cell C0967,60 mins ago,already burnt out
+"Trees burning 2.9 km north-west of U5 base, about 45 minutes back. Over.",C1355,45,flames,medium,2.9 km north-west of U5 base,about 45 minutes back,trees burning
+About 30 minutes back - near cell C0287 - thick smoke. Over.,C0287,30,smoke,medium,near cell C0287,about 30 minutes back,thick smoke
+"Burnt ground, no flames near cell C2419, about 10 minutes back. Not sure.",C2419,10,burnt,low,near cell C2419,about 10 minutes back,"burnt ground, no flames"
+"Control, near cell C3176: smoke, seen about 60 minutes back.",C3176,60,smoke,medium,near cell C3176,about 60 minutes back,smoke
+"Control, 2.2 km south of U3 base: open fire, seen 30 mins ago.",C2624,30,flames,medium,2.2 km south of U3 base,30 mins ago,open fire
+"About 10 minutes back - grid C3159 - burnt ground, no flames. I can see it clearly.",C3159,10,burnt,high,grid C3159,about 10 minutes back,"burnt ground, no flames"
+"Control, at C3987: burnt ground, no flames, seen about 45 minutes back. Confirmed.",C3987,45,burnt,high,at C3987,about 45 minutes back,"burnt ground, no flames"
+"Only ash left at C3492, right now. Hard to see from here.",C3492,0,burnt,low,at C3492,right now,only ash left
+30 mins ago - grid C3691 - a smoke column. Hard to see from here.,C3691,30,smoke,low,grid C3691,30 mins ago,a smoke column
+"Control, 1500 m south-east from U3 base: haze and smoke, seen 20 mins ago. I can see it clearly.",C3339,20,smoke,high,1500 m south-east from U3 base,20 mins ago,haze and smoke
+"Control, grid C2717: nothing burning, seen 60 min ago.",C2717,60,clear,medium,grid C2717,60 min ago,nothing burning
+Right now - grid C2839 - a smoke column. Could be wrong.,C2839,0,smoke,low,grid C2839,right now,a smoke column
+"Control, near cell C2277: no fire here, seen 10 mins ago.",C2277,10,clear,medium,near cell C2277,10 mins ago,no fire here
+"Control, at C0107: thick smoke, seen 5 mins ago. Confirmed.",C0107,5,smoke,high,at C0107,5 mins ago,thick smoke
+Just now - C3883 - nothing burning.,C3883,0,clear,medium,C3883,just now,nothing burning
+"No fire here grid C3621, right now. I can see it clearly.",C3621,0,clear,high,grid C3621,right now,no fire here
+"Already burnt out near cell C3983, right now.",C3983,0,burnt,medium,near cell C3983,right now,already burnt out
+"Control, C1358: all clear, seen 60 mins ago. Confirmed.",C1358,60,clear,high,C1358,60 mins ago,all clear

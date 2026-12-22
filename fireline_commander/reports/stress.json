@@ -1,0 +1,67 @@
+{
+ "fires": 12,
+ "brier": {
+  "affected_now": {
+   "fireline": 0.0266,
+   "no_sensors": 0.0971,
+   "sensors_trusted": 0.0277
+  },
+  "burning_now": {
+   "fireline": 0.0305,
+   "no_sensors": 0.0486,
+   "sensors_trusted": 0.0307
+  },
+  "new_affected_3": {
+   "fireline": 0.0243,
+   "no_sensors": 0.0291,
+   "sensors_trusted": 0.0244
+  },
+  "new_affected_6": {
+   "fireline": 0.04,
+   "no_sensors": 0.0532,
+   "sensors_trusted": 0.0403
+  }
+ },
+ "average_precision": {
+  "affected_now": {
+   "fireline": 0.969,
+   "no_sensors": 0.905,
+   "sensors_trusted": 0.966
+  },
+  "burning_now": {
+   "fireline": 0.621,
+   "no_sensors": 0.277,
+   "sensors_trusted": 0.613
+  },
+  "new_affected_3": {
+   "fireline": 0.329,
+   "no_sensors": 0.137,
+   "sensors_trusted": 0.323
+  },
+  "new_affected_6": {
+   "fireline": 0.508,
+   "no_sensors": 0.248,
+   "sensors_trusted": 0.498
+  }
+ },
+ "fires_better_than_no_sensors": {
+  "affected_now": 12,
+  "burning_now": 11,
+  "new_affected_3": 11,
+  "new_affected_6": 11
+ },
+ "fires_better_than_trusting": {
+  "affected_now": 6,
+  "burning_now": 5,
+  "new_affected_3": 6,
+  "new_affected_6": 5
+ },
+ "faults_found": [
+  40,
+  40
+ ],
+ "false_accusations": [
+  0,
+  197
+ ]
+}

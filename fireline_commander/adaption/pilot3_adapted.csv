@@ -1,0 +1,1501 @@
+prompt,completion,enhanced_prompt,enhanced_completion,cell,confidence,minutes_ago,observation,original_context,row_id,seen,voice,when,where
+Write the one text message this person sends to forest fire control. Place: near cell C3333. Time seen: 5 mins ago. What they saw: haze and smoke. How sure: completely sure. Voice: in a panic.,5 mins ago - near cell C3333 - haze and smoke. Definitely.,,"OH MY GOD haze and smoke near cell C3333!!! Saw it 5 mins ago, I'm positive!!",C3333,high,5,smoke,"in a panic
+
+C3333
+
+5
+
+smoke
+
+high
+
+near cell C3333
+
+5 mins ago
+
+haze and smoke",50,haze and smoke,in a panic,5 mins ago,near cell C3333
+Write the one text message this person sends to forest fire control. Place: 2.2 km south-west of U4 base. Time seen: about 15 minutes back. What they saw: active fire. How sure: completely sure. Voice: calm and brief.,"Active fire 2.2 km south-west of U4 base, about 15 minutes back. I can see it clearly.",,"Active fire 2.2 km south-west of U4 base, spotted about 15 mins back.",C3055,high,15,flames,"calm and brief
+
+C3055
+
+15
+
+flames
+
+high
+
+2.2 km south-west of U4 base
+
+about 15 minutes back
+
+active fire",17,active fire,calm and brief,about 15 minutes back,2.2 km south-west of U4 base
+Write the one text message this person sends to forest fire control. Place: 0.7 km south-east of U3 base. Time seen: 5 mins ago. What they saw: thick smoke. How sure: completely sure. Voice: mixing in a few Tamil words.,5 mins ago - 0.7 km south-east of U3 base - thick smoke. Definitely.,,"0.7 km south-east of U3 base, 5 mins ago. Thick smoke pugai parthen, completely sure.",C3717,high,5,smoke,"mixing in a few Tamil words
+
+C3717
+
+5
+
+smoke
+
+high
+
+0.7 km south-east of U3 base
+
+5 mins ago
+
+thick smoke",54,thick smoke,mixing in a few Tamil words,5 mins ago,0.7 km south-east of U3 base
+Write the one text message this person sends to forest fire control. Place: grid C3318. Time seen: 15 mins ago. What they saw: fire burning. How sure: not sure at all. Voice: mixing in a few Hindi words.,"Fire burning grid C3318, 15 mins ago. Not sure.",,"grid C3318 pe 15 mins ago fire burning dikha, par not sure at all.",C3318,low,15,flames,"mixing in a few Hindi words
+
+C3318
+
+15
+
+flames
+
+low
+
+grid C3318
+
+15 mins ago
+
+fire burning",13,fire burning,mixing in a few Hindi words,15 mins ago,grid C3318
+"Write the one text message this person sends to forest fire control. Place: grid C0193. Time seen: about 20 minutes back. What they saw: a smoke column. How sure: completely sure. Voice: chatty, texting a friend.","A smoke column grid C0193, about 20 minutes back. Definitely.",,"yo spotted a smoke column at grid C0193 about 20 mins back, totally sure!",C0193,high,20,smoke,"chatty, texting a friend
+
+C0193
+
+20
+
+smoke
+
+high
+
+grid C0193
+
+about 20 minutes back
+
+a smoke column",83,a smoke column,"chatty, texting a friend",about 20 minutes back,grid C0193
+"Write the one text message this person sends to forest fire control. Place: grid C3567. Time seen: about 15 minutes back. What they saw: nothing burning. How sure: no comment on how sure they are. Voice: tired, with typos.",About 15 minutes back - grid C3567 - nothing burning. Over.,,"grid C3567, 15 min back, nuthin burnin",C3567,medium,15,clear,"tired, with typos
+
+C3567
+
+15
+
+clear
+
+medium
+
+grid C3567
+
+about 15 minutes back
+
+nothing burning",72,nothing burning,"tired, with typos",about 15 minutes back,grid C3567
+Write the one text message this person sends to forest fire control. Place: 1800 m east from U6 base. Time seen: 5 mins ago. What they saw: fire burning. How sure: completely sure. Voice: a forest guard using short forms.,"Fire burning 1800 m east from U6 base, 5 mins ago. I can see it clearly.",,"Fire burning 1800 m east from U6 base, seen 5 mins ago.",C2066,high,5,flames,"a forest guard using short forms
+
+C2066
+
+5
+
+flames
+
+high
+
+1800 m east from U6 base
+
+5 mins ago
+
+fire burning",3,fire burning,a forest guard using short forms,5 mins ago,1800 m east from U6 base
+Write the one text message this person sends to forest fire control. Place: at C0811. Time seen: about 10 minutes back. What they saw: fire burning. How sure: no comment on how sure they are. Voice: a villager who is not trained.,About 10 minutes back - at C0811 - fire burning.,,Saw fire burning at C0811 about 10 minutes back.,C0811,medium,10,flames,"a villager who is not trained
+
+C0811
+
+10
+
+flames
+
+medium
+
+at C0811
+
+about 10 minutes back
+
+fire burning",33,fire burning,a villager who is not trained,about 10 minutes back,at C0811
+Write the one text message this person sends to forest fire control. Place: grid C2053. Time seen: 20 min ago. What they saw: open fire. How sure: not sure at all. Voice: a forest guard using short forms.,"Open fire grid C2053, 20 min ago. Could be wrong.",,"grid C2053, open fire 20 min ago, not sure at all",C2053,low,20,flames,"a forest guard using short forms
+
+C2053
+
+20
+
+flames
+
+low
+
+grid C2053
+
+20 min ago
+
+open fire",45,open fire,a forest guard using short forms,20 min ago,grid C2053
+Write the one text message this person sends to forest fire control. Place: at C0992. Time seen: right now. What they saw: thick smoke. How sure: completely sure. Voice: a forest guard using short forms.,Right now - at C0992 - thick smoke. I can see it clearly.,,"Thick smoke at C0992, 0 mins, confirmed.",C0992,high,0,smoke,"a forest guard using short forms
+
+C0992
+
+0
+
+smoke
+
+high
+
+at C0992
+
+right now
+
+thick smoke",56,thick smoke,a forest guard using short forms,right now,at C0992
+"Write the one text message this person sends to forest fire control. Place: at C3249. Time seen: about 30 minutes back. What they saw: thick smoke. How sure: not sure at all. Voice: chatty, texting a friend.","Thick smoke at C3249, about 30 minutes back. Not sure.",,"Hey, saw thick smoke at C3249 about 30 mins ago—not sure at all though",C3249,low,30,smoke,"chatty, texting a friend
+
+C3249
+
+30
+
+smoke
+
+low
+
+at C3249
+
+about 30 minutes back
+
+thick smoke",89,thick smoke,"chatty, texting a friend",about 30 minutes back,at C3249
+"Write the one text message this person sends to forest fire control. Place: 2.8 km north of U2 base. Time seen: 60 min ago. What they saw: blackened ground, fire is out. How sure: not sure at all. Voice: calm and brief.","60 min ago - 2.8 km north of U2 base - blackened ground, fire is out. Hard to see from here.",,"2.8 km north of U2 base. Blackened ground, fire is out, seen 60 min ago. Not sure at all.",C1855,low,60,burnt,"calm and brief
+
+C1855
+
+60
+
+burnt
+
+low
+
+2.8 km north of U2 base
+
+60 min ago
+
+blackened ground, fire is out",64,"blackened ground, fire is out",calm and brief,60 min ago,2.8 km north of U2 base
+"Write the one text message this person sends to forest fire control. Place: grid C1697. Time seen: 20 min ago. What they saw: fire burning. How sure: no comment on how sure they are. Voice: chatty, texting a friend.","Control, grid C1697: fire burning, seen 20 min ago. Over.",,Omg saw fire burning at grid C1697 like 20 mins ago!!,C1697,medium,20,flames,"chatty, texting a friend
+
+C1697
+
+20
+
+flames
+
+medium
+
+grid C1697
+
+20 min ago
+
+fire burning",62,fire burning,"chatty, texting a friend",20 min ago,grid C1697
+"Write the one text message this person sends to forest fire control. Place: 1300 m south-east from U6 base. Time seen: about 20 minutes back. What they saw: thick smoke. How sure: no comment on how sure they are. Voice: shouting over noise, in fragments.","Thick smoke 1300 m south-east from U6 base, about 20 minutes back. Over.",,THICK SMOKE! 1300 m south-east from U6 base! About 20 mins back!,C1481,medium,20,smoke,"shouting over noise, in fragments
+
+C1481
+
+20
+
+smoke
+
+medium
+
+1300 m south-east from U6 base
+
+about 20 minutes back
+
+thick smoke",21,thick smoke,"shouting over noise, in fragments",about 20 minutes back,1300 m south-east from U6 base
+"Write the one text message this person sends to forest fire control. Place: 1200 m north-west from U5 base. Time seen: just now. What they saw: open fire. How sure: no comment on how sure they are. Voice: tired, with typos.","Open fire 1200 m north-west from U5 base, just now. Over.",,"saw opne fire 1200 m north-west from U5 base, 0 mins ago",C0536,medium,0,flames,"tired, with typos
+
+C0536
+
+0
+
+flames
+
+medium
+
+1200 m north-west from U5 base
+
+just now
+
+open fire",95,open fire,"tired, with typos",just now,1200 m north-west from U5 base
+"Write the one text message this person sends to forest fire control. Place: 300 m south from U4 base. Time seen: 45 min ago. What they saw: blackened ground, fire is out. How sure: no comment on how sure they are. Voice: in a panic.","Control, 300 m south from U4 base: blackened ground, fire is out, seen 45 min ago. Over.",,"OMFG 300 m south from U4 base!! Blackened ground, fire is out!! Saw it 45 min ago!!",C3903,medium,45,burnt,"in a panic
+
+C3903
+
+45
+
+burnt
+
+medium
+
+300 m south from U4 base
+
+45 min ago
+
+blackened ground, fire is out",28,"blackened ground, fire is out",in a panic,45 min ago,300 m south from U4 base
+Write the one text message this person sends to forest fire control. Place: 2800 m east from U3 base. Time seen: 30 mins ago. What they saw: trees burning. How sure: not sure at all. Voice: a villager who is not trained.,"Control, 2800 m east from U3 base: trees burning, seen 30 mins ago. Could be wrong.",,"think trees burning 30 mins ago, 2800 m east from U3 base. not sure at all.",C4060,low,30,flames,"a villager who is not trained
+
+C4060
+
+30
+
+flames
+
+low
+
+2800 m east from U3 base
+
+30 mins ago
+
+trees burning",58,trees burning,a villager who is not trained,30 mins ago,2800 m east from U3 base
+Write the one text message this person sends to forest fire control. Place: near cell C2721. Time seen: 10 min ago. What they saw: a smoke column. How sure: completely sure. Voice: in a panic.,"Control, near cell C2721: a smoke column, seen 10 min ago. I can see it clearly.",,near cell C2721!! smoke column 10 min ago!!,C2721,high,10,smoke,"in a panic
+
+C2721
+
+10
+
+smoke
+
+high
+
+near cell C2721
+
+10 min ago
+
+a smoke column",46,a smoke column,in a panic,10 min ago,near cell C2721
+"Write the one text message this person sends to forest fire control. Place: near cell C3354. Time seen: 60 min ago. What they saw: all clear. How sure: completely sure. Voice: out of breath, repeating themselves.","All clear near cell C3354, 60 min ago. I can see it clearly.",,"near cell C3354... 60 min ago. all clear, all clear.",C3354,high,60,clear,"out of breath, repeating themselves
+
+C3354
+
+60
+
+clear
+
+high
+
+near cell C3354
+
+60 min ago
+
+all clear",94,all clear,"out of breath, repeating themselves",60 min ago,near cell C3354
+Write the one text message this person sends to forest fire control. Place: near cell C1954. Time seen: 5 min ago. What they saw: only ash left. How sure: completely sure. Voice: mixing in a few Hindi words.,5 min ago - near cell C1954 - only ash left. Definitely.,,"near cell C1954, 5 min ago. Sirf raakh bachi hai, bilkul pakka.",C1954,high,5,burnt,"mixing in a few Hindi words
+
+C1954
+
+5
+
+burnt
+
+high
+
+near cell C1954
+
+5 min ago
+
+only ash left",25,only ash left,mixing in a few Hindi words,5 min ago,near cell C1954
+"Write the one text message this person sends to forest fire control. Place: 2 km north-east of U1 base. Time seen: right now. What they saw: no smoke and no flames. How sure: not sure at all. Voice: shouting over noise, in fragments.","Control, 2 km north-east of U1 base: no smoke and no flames, seen right now. Not sure.",,2 km north-east of U1 base!! 0 mins!! NO SMOKE!! NO FLAMES!! Not sure at all!!,C0910,low,0,clear,"shouting over noise, in fragments
+
+C0910
+
+0
+
+clear
+
+low
+
+2 km north-east of U1 base
+
+right now
+
+no smoke and no flames",36,no smoke and no flames,"shouting over noise, in fragments",right now,2 km north-east of U1 base
+Write the one text message this person sends to forest fire control. Place: 2200 m south-east from U3 base. Time seen: about 20 minutes back. What they saw: a smoke column. How sure: no comment on how sure they are. Voice: calm and brief.,"A smoke column 2200 m south-east from U3 base, about 20 minutes back.",,"Smoke column seen about 20 minutes ago, 2200 m south-east from U3 base.",C3024,medium,20,smoke,"calm and brief
+
+C3024
+
+20
+
+smoke
+
+medium
+
+2200 m south-east from U3 base
+
+about 20 minutes back
+
+a smoke column",15,a smoke column,calm and brief,about 20 minutes back,2200 m south-east from U3 base
+Write the one text message this person sends to forest fire control. Place: near cell C2057. Time seen: right now. What they saw: active fire. How sure: completely sure. Voice: calm and brief.,"Control, near cell C2057: active fire, seen right now. Definitely.",,"Active fire near cell C2057, seen 0 mins ago. Completely sure.",C2057,high,0,flames,"calm and brief
+
+C2057
+
+0
+
+flames
+
+high
+
+near cell C2057
+
+right now
+
+active fire",2,active fire,calm and brief,right now,near cell C2057
+"Write the one text message this person sends to forest fire control. Place: 2.6 km north-west of U5 base. Time seen: 60 mins ago. What they saw: flames. How sure: completely sure. Voice: chatty, texting a friend.","Flames 2.6 km north-west of U5 base, 60 mins ago. I can see it clearly.",,omg totally saw flames 60 mins ago at 2.6 km north-west of U5 base!!,C1166,high,60,flames,"chatty, texting a friend
+
+C1166
+
+60
+
+flames
+
+high
+
+2.6 km north-west of U5 base
+
+60 mins ago
+
+flames",30,flames,"chatty, texting a friend",60 mins ago,2.6 km north-west of U5 base
+"Write the one text message this person sends to forest fire control. Place: grid C2057. Time seen: 45 mins ago. What they saw: no smoke and no flames. How sure: no comment on how sure they are. Voice: shouting over noise, in fragments.",45 mins ago - grid C2057 - no smoke and no flames.,,GRID C2057!! 45 mins ago! no smoke! no flames!,C2057,medium,45,clear,"shouting over noise, in fragments
+
+C2057
+
+45
+
+clear
+
+medium
+
+grid C2057
+
+45 mins ago
+
+no smoke and no flames",34,no smoke and no flames,"shouting over noise, in fragments",45 mins ago,grid C2057
+Write the one text message this person sends to forest fire control. Place: near cell C2204. Time seen: 45 min ago. What they saw: thick smoke. How sure: completely sure. Voice: a forest guard using short forms.,45 min ago - near cell C2204 - thick smoke. Confirmed.,,"Thick smoke near cell C2204. Spotted 45 min ago, confirmed.",C2204,high,45,smoke,"a forest guard using short forms
+
+C2204
+
+45
+
+smoke
+
+high
+
+near cell C2204
+
+45 min ago
+
+thick smoke",1,thick smoke,a forest guard using short forms,45 min ago,near cell C2204
+"Write the one text message this person sends to forest fire control. Place: C0252. Time seen: about 20 minutes back. What they saw: no smoke and no flames. How sure: not sure at all. Voice: shouting over noise, in fragments.","No smoke and no flames C0252, about 20 minutes back. Hard to see from here.",,C0252! 20 mins back! No smoke and no flames! Not sure at all!,C0252,low,20,clear,"shouting over noise, in fragments
+
+C0252
+
+20
+
+clear
+
+low
+
+C0252
+
+about 20 minutes back
+
+no smoke and no flames",49,no smoke and no flames,"shouting over noise, in fragments",about 20 minutes back,C0252
+Write the one text message this person sends to forest fire control. Place: at C0808. Time seen: about 10 minutes back. What they saw: active fire. How sure: not sure at all. Voice: a forest guard using short forms.,"Active fire at C0808, about 10 minutes back. Could be wrong.",,"Not sure at all, but active fire at C0808 about 10 mins back.",C0808,low,10,flames,"a forest guard using short forms
+
+C0808
+
+10
+
+flames
+
+low
+
+at C0808
+
+about 10 minutes back
+
+active fire",55,active fire,a forest guard using short forms,about 10 minutes back,at C0808
+"Write the one text message this person sends to forest fire control. Place: grid C0228. Time seen: 60 min ago. What they saw: trees burning. How sure: not sure at all. Voice: chatty, texting a friend.",60 min ago - grid C0228 - trees burning. Not sure.,,think i saw trees burning at grid C0228 60 min ago? not sure at all though,C0228,low,60,flames,"chatty, texting a friend
+
+C0228
+
+60
+
+flames
+
+low
+
+grid C0228
+
+60 min ago
+
+trees burning",96,trees burning,"chatty, texting a friend",60 min ago,grid C0228
+Write the one text message this person sends to forest fire control. Place: grid C4090. Time seen: 5 min ago. What they saw: only ash left. How sure: no comment on how sure they are. Voice: mixing in a few Hindi words.,5 min ago - grid C4090 - only ash left.,,"grid C4090 pe sirf raakh hai, only ash left. 5 min pehle dekha.",C4090,medium,5,burnt,"mixing in a few Hindi words
+
+C4090
+
+5
+
+burnt
+
+medium
+
+grid C4090
+
+5 min ago
+
+only ash left",81,only ash left,mixing in a few Hindi words,5 min ago,grid C4090
+"Write the one text message this person sends to forest fire control. Place: C0081. Time seen: 45 min ago. What they saw: flames. How sure: no comment on how sure they are. Voice: chatty, texting a friend.",45 min ago - C0081 - flames.,,"Hey, saw flames at C0081 45 min ago!",C0081,medium,45,flames,"chatty, texting a friend
+
+C0081
+
+45
+
+flames
+
+medium
+
+C0081
+
+45 min ago
+
+flames",61,flames,"chatty, texting a friend",45 min ago,C0081
+Write the one text message this person sends to forest fire control. Place: at C2190. Time seen: about 20 minutes back. What they saw: thick smoke. How sure: completely sure. Voice: mixing in a few Hindi words.,"Thick smoke at C2190, about 20 minutes back. Definitely.",,"Bhai, thick smoke dekha at C2190, about 20 mins pehle. Pakka hai.",C2190,high,20,smoke,"mixing in a few Hindi words
+
+C2190
+
+20
+
+smoke
+
+high
+
+at C2190
+
+about 20 minutes back
+
+thick smoke",67,thick smoke,mixing in a few Hindi words,about 20 minutes back,at C2190
+"Write the one text message this person sends to forest fire control. Place: near cell C1979. Time seen: 15 min ago. What they saw: blackened ground, fire is out. How sure: no comment on how sure they are. Voice: chatty, texting a friend.","Control, near cell C1979: blackened ground, fire is out, seen 15 min ago.",,"near cell C1979—saw blackened ground 15 min ago, fire is out!",C1979,medium,15,burnt,"chatty, texting a friend
+
+C1979
+
+15
+
+burnt
+
+medium
+
+near cell C1979
+
+15 min ago
+
+blackened ground, fire is out",84,"blackened ground, fire is out","chatty, texting a friend",15 min ago,near cell C1979
+"Write the one text message this person sends to forest fire control. Place: near cell C3956. Time seen: just now. What they saw: a smoke column. How sure: no comment on how sure they are. Voice: out of breath, repeating themselves.","A smoke column near cell C3956, just now.",,near cell C3956 0 mins a smoke column... a smoke column near cell C3956 0 mins,C3956,medium,0,smoke,"out of breath, repeating themselves
+
+C3956
+
+0
+
+smoke
+
+medium
+
+near cell C3956
+
+just now
+
+a smoke column",99,a smoke column,"out of breath, repeating themselves",just now,near cell C3956
+"Write the one text message this person sends to forest fire control. Place: 1.5 km south-east of U3 base. Time seen: 5 min ago. What they saw: already burnt out. How sure: not sure at all. Voice: tired, with typos.","Already burnt out 1.5 km south-east of U3 base, 5 min ago. Hard to see from here.",,"1.5 km south-east of U3 base. 5 min ago loked alredy burnt out, not sure at all",C3339,low,5,burnt,"tired, with typos
+
+C3339
+
+5
+
+burnt
+
+low
+
+1.5 km south-east of U3 base
+
+5 min ago
+
+already burnt out",85,already burnt out,"tired, with typos",5 min ago,1.5 km south-east of U3 base
+"Write the one text message this person sends to forest fire control. Place: C0535. Time seen: 60 min ago. What they saw: no smoke and no flames. How sure: no comment on how sure they are. Voice: out of breath, repeating themselves.","Control, C0535: no smoke and no flames, seen 60 min ago.",,C0535... 60 min ago... no smoke and no flames. No smoke and no flames.,C0535,medium,60,clear,"out of breath, repeating themselves
+
+C0535
+
+60
+
+clear
+
+medium
+
+C0535
+
+60 min ago
+
+no smoke and no flames",68,no smoke and no flames,"out of breath, repeating themselves",60 min ago,C0535
+"Write the one text message this person sends to forest fire control. Place: 500 m north-west from U2 base. Time seen: 5 min ago. What they saw: haze and smoke. How sure: not sure at all. Voice: tired, with typos.","Control, 500 m north-west from U2 base: haze and smoke, seen 5 min ago. Not sure.",,500m north-west from U2 base. haze n smok 5 min ago. nt sure at all.,C0315,low,5,smoke,"tired, with typos
+
+C0315
+
+5
+
+smoke
+
+low
+
+500 m north-west from U2 base
+
+5 min ago
+
+haze and smoke",26,haze and smoke,"tired, with typos",5 min ago,500 m north-west from U2 base
+Write the one text message this person sends to forest fire control. Place: 1200 m east from U5 base. Time seen: about 20 minutes back. What they saw: already burnt out. How sure: no comment on how sure they are. Voice: mixing in a few Tamil words.,About 20 minutes back - 1200 m east from U5 base - already burnt out.,,"1200 m east from U5 base, 20 mins back paathen — already burnt out.",C0044,medium,20,burnt,"mixing in a few Tamil words
+
+C0044
+
+20
+
+burnt
+
+medium
+
+1200 m east from U5 base
+
+about 20 minutes back
+
+already burnt out",5,already burnt out,mixing in a few Tamil words,about 20 minutes back,1200 m east from U5 base
+Write the one text message this person sends to forest fire control. Place: near cell C3298. Time seen: about 20 minutes back. What they saw: no smoke and no flames. How sure: not sure at all. Voice: calm and brief.,"Control, near cell C3298: no smoke and no flames, seen about 20 minutes back. Hard to see from here.",,"near cell C3298, no smoke and no flames, about 20 minutes back. Not sure at all.",C3298,low,20,clear,"calm and brief
+
+C3298
+
+20
+
+clear
+
+low
+
+near cell C3298
+
+about 20 minutes back
+
+no smoke and no flames",59,no smoke and no flames,calm and brief,about 20 minutes back,near cell C3298
+Write the one text message this person sends to forest fire control. Place: C0654. Time seen: 30 min ago. What they saw: no smoke and no flames. How sure: completely sure. Voice: a forest guard using short forms.,"No smoke and no flames C0654, 30 min ago. I can see it clearly.",,"C0654, 30 min ago. No smoke & no flames.",C0654,high,30,clear,"a forest guard using short forms
+
+C0654
+
+30
+
+clear
+
+high
+
+C0654
+
+30 min ago
+
+no smoke and no flames",51,no smoke and no flames,a forest guard using short forms,30 min ago,C0654
+Write the one text message this person sends to forest fire control. Place: 1.3 km north of U1 base. Time seen: just now. What they saw: haze and smoke. How sure: completely sure. Voice: mixing in a few Tamil words.,"Haze and smoke 1.3 km north of U1 base, just now. I can see it clearly.",,Kandippa haze and pugai ippo. 0 mins. 1.3 km north of U1 base.,C0832,high,0,smoke,"mixing in a few Tamil words
+
+C0832
+
+0
+
+smoke
+
+high
+
+1.3 km north of U1 base
+
+just now
+
+haze and smoke",41,haze and smoke,mixing in a few Tamil words,just now,1.3 km north of U1 base
+"Write the one text message this person sends to forest fire control. Place: 2400 m north from U2 base. Time seen: 15 min ago. What they saw: trees burning. How sure: no comment on how sure they are. Voice: tired, with typos.","Control, 2400 m north from U2 base: trees burning, seen 15 min ago. Over.",,trees burnin 2400 m north from U2 base. seen 15 min ago,C1599,medium,15,flames,"tired, with typos
+
+C1599
+
+15
+
+flames
+
+medium
+
+2400 m north from U2 base
+
+15 min ago
+
+trees burning",10,trees burning,"tired, with typos",15 min ago,2400 m north from U2 base
+"Write the one text message this person sends to forest fire control. Place: grid C1118. Time seen: about 5 minutes back. What they saw: burnt ground, no flames. How sure: no comment on how sure they are. Voice: shouting over noise, in fragments.","Control, grid C1118: burnt ground, no flames, seen about 5 minutes back. Over.",,GRID C1118! 5 MINS BACK! BURNT GROUND! NO FLAMES!,C1118,medium,5,burnt,"shouting over noise, in fragments
+
+C1118
+
+5
+
+burnt
+
+medium
+
+grid C1118
+
+about 5 minutes back
+
+burnt ground, no flames",0,"burnt ground, no flames","shouting over noise, in fragments",about 5 minutes back,grid C1118
+"Write the one text message this person sends to forest fire control. Place: 900 m south-east from U3 base. Time seen: 60 min ago. What they saw: already burnt out. How sure: completely sure. Voice: tired, with typos.",60 min ago - 900 m south-east from U3 base - already burnt out. I can see it clearly.,,"900 m south-east from U3 base, 60 min ago. alredy burnt out.",C3654,high,60,burnt,"tired, with typos
+
+C3654
+
+60
+
+burnt
+
+high
+
+900 m south-east from U3 base
+
+60 min ago
+
+already burnt out",69,already burnt out,"tired, with typos",60 min ago,900 m south-east from U3 base
+Write the one text message this person sends to forest fire control. Place: grid C3938. Time seen: 15 mins ago. What they saw: no smoke and no flames. How sure: no comment on how sure they are. Voice: mixing in a few Tamil words.,"No smoke and no flames grid C3938, 15 mins ago. Over.",,"grid C3938 la 15 mins ago parthen, no smoke and no flames, onnum illa.",C3938,medium,15,clear,"mixing in a few Tamil words
+
+C3938
+
+15
+
+clear
+
+medium
+
+grid C3938
+
+15 mins ago
+
+no smoke and no flames",90,no smoke and no flames,mixing in a few Tamil words,15 mins ago,grid C3938
+"Write the one text message this person sends to forest fire control. Place: 1.4 km north-west of U5 base. Time seen: 60 mins ago. What they saw: smoke. How sure: completely sure. Voice: tired, with typos.","Control, 1.4 km north-west of U5 base: smoke, seen 60 mins ago. I can see it clearly.",,"smok 1.4 km north-west of U5 base, 60 mins ago, definetly smoke",C0662,high,60,smoke,"tired, with typos
+
+C0662
+
+60
+
+smoke
+
+high
+
+1.4 km north-west of U5 base
+
+60 mins ago
+
+smoke",24,smoke,"tired, with typos",60 mins ago,1.4 km north-west of U5 base
+Write the one text message this person sends to forest fire control. Place: 2.6 km north-east of U6 base. Time seen: about 60 minutes back. What they saw: haze and smoke. How sure: no comment on how sure they are. Voice: in a panic.,About 60 minutes back - 2.6 km north-east of U6 base - haze and smoke.,,HELP!! Haze and smoke 2.6 km north-east of U6 base!! Seen about 60 minutes back!!,C3218,medium,60,smoke,"in a panic
+
+C3218
+
+60
+
+smoke
+
+medium
+
+2.6 km north-east of U6 base
+
+about 60 minutes back
+
+haze and smoke",74,haze and smoke,in a panic,about 60 minutes back,2.6 km north-east of U6 base
+Write the one text message this person sends to forest fire control. Place: at C0832. Time seen: 5 mins ago. What they saw: a smoke column. How sure: not sure at all. Voice: calm and brief.,"Control, at C0832: a smoke column, seen 5 mins ago. Could be wrong.",,"Not sure at all, but saw a smoke column at C0832 5 mins ago.",C0832,low,5,smoke,"calm and brief
+
+C0832
+
+5
+
+smoke
+
+low
+
+at C0832
+
+5 mins ago
+
+a smoke column",16,a smoke column,calm and brief,5 mins ago,at C0832
+"Write the one text message this person sends to forest fire control. Place: near cell C3713. Time seen: about 15 minutes back. What they saw: haze and smoke. How sure: no comment on how sure they are. Voice: shouting over noise, in fragments.","Control, near cell C3713: haze and smoke, seen about 15 minutes back.",,HAZE AND SMOKE near cell C3713! 15 mins back!!,C3713,medium,15,smoke,"shouting over noise, in fragments
+
+C3713
+
+15
+
+smoke
+
+medium
+
+near cell C3713
+
+about 15 minutes back
+
+haze and smoke",38,haze and smoke,"shouting over noise, in fragments",about 15 minutes back,near cell C3713
+"Write the one text message this person sends to forest fire control. Place: 2.4 km north-east of U6 base. Time seen: 15 mins ago. What they saw: burnt ground, no flames. How sure: no comment on how sure they are. Voice: out of breath, repeating themselves.","Control, 2.4 km north-east of U6 base: burnt ground, no flames, seen 15 mins ago.",,"2.4 km north-east of U6 base... 15 mins ago. burnt ground, no flames. burnt ground, no flames.",C3153,medium,15,burnt,"out of breath, repeating themselves
+
+C3153
+
+15
+
+burnt
+
+medium
+
+2.4 km north-east of U6 base
+
+15 mins ago
+
+burnt ground, no flames",27,"burnt ground, no flames","out of breath, repeating themselves",15 mins ago,2.4 km north-east of U6 base
+Write the one text message this person sends to forest fire control. Place: 1400 m south-east from U3 base. Time seen: 20 mins ago. What they saw: trees burning. How sure: no comment on how sure they are. Voice: calm and brief.,"Control, 1400 m south-east from U3 base: trees burning, seen 20 mins ago. Over.",,"Trees burning, 1400 m south-east from U3 base, seen 20 mins ago.",C3402,medium,20,flames,"calm and brief
+
+C3402
+
+20
+
+flames
+
+medium
+
+1400 m south-east from U3 base
+
+20 mins ago
+
+trees burning",9,trees burning,calm and brief,20 mins ago,1400 m south-east from U3 base
+Write the one text message this person sends to forest fire control. Place: 2.5 km east of U3 base. Time seen: 10 min ago. What they saw: thick smoke. How sure: completely sure. Voice: mixing in a few Tamil words.,"Thick smoke 2.5 km east of U3 base, 10 min ago. Confirmed.",,"Thick smoke theriyuthu 2.5 km east of U3 base, 10 min ago paarthen. Kandipa.",C4057,high,10,smoke,"mixing in a few Tamil words
+
+C4057
+
+10
+
+smoke
+
+high
+
+2.5 km east of U3 base
+
+10 min ago
+
+thick smoke",70,thick smoke,mixing in a few Tamil words,10 min ago,2.5 km east of U3 base
+Write the one text message this person sends to forest fire control. Place: C0731. Time seen: right now. What they saw: thick smoke. How sure: no comment on how sure they are. Voice: a villager who is not trained.,Right now - C0731 - thick smoke.,,C0731 - thick smoke right now.,C0731,medium,0,smoke,"a villager who is not trained
+
+C0731
+
+0
+
+smoke
+
+medium
+
+C0731
+
+right now
+
+thick smoke",11,thick smoke,a villager who is not trained,right now,C0731
+Write the one text message this person sends to forest fire control. Place: grid C1573. Time seen: right now. What they saw: no smoke and no flames. How sure: no comment on how sure they are. Voice: in a panic.,"No smoke and no flames grid C1573, right now. Over.",,grid C1573 right now no smoke and no flames!!!,C1573,medium,0,clear,"in a panic
+
+C1573
+
+0
+
+clear
+
+medium
+
+grid C1573
+
+right now
+
+no smoke and no flames",76,no smoke and no flames,in a panic,right now,grid C1573
+Write the one text message this person sends to forest fire control. Place: at C3577. Time seen: 45 mins ago. What they saw: only ash left. How sure: not sure at all. Voice: calm and brief.,"Only ash left at C3577, 45 mins ago. Could be wrong.",,"Not sure at all, but only ash left at C3577 45 mins ago.",C3577,low,45,burnt,"calm and brief
+
+C3577
+
+45
+
+burnt
+
+low
+
+at C3577
+
+45 mins ago
+
+only ash left",63,only ash left,calm and brief,45 mins ago,at C3577
+"Write the one text message this person sends to forest fire control. Place: C2157. Time seen: about 15 minutes back. What they saw: burnt ground, no flames. How sure: no comment on how sure they are. Voice: a villager who is not trained.","About 15 minutes back - C2157 - burnt ground, no flames.",,"Saw burnt ground, no flames at C2157 about 15 mins back.",C2157,medium,15,burnt,"a villager who is not trained
+
+C2157
+
+15
+
+burnt
+
+medium
+
+C2157
+
+about 15 minutes back
+
+burnt ground, no flames",71,"burnt ground, no flames",a villager who is not trained,about 15 minutes back,C2157
+"Write the one text message this person sends to forest fire control. Place: 2900 m east from U6 base. Time seen: about 5 minutes back. What they saw: burnt ground, no flames. How sure: completely sure. Voice: a villager who is not trained.","Control, 2900 m east from U6 base: burnt ground, no flames, seen about 5 minutes back. I can see it clearly.",,"Saw burnt ground, no flames, about 5 mins back. 2900 m east from U6 base.",C2077,high,5,burnt,"a villager who is not trained
+
+C2077
+
+5
+
+burnt
+
+high
+
+2900 m east from U6 base
+
+about 5 minutes back
+
+burnt ground, no flames",44,"burnt ground, no flames",a villager who is not trained,about 5 minutes back,2900 m east from U6 base
+"Write the one text message this person sends to forest fire control. Place: at C1395. Time seen: 60 mins ago. What they saw: burnt ground, no flames. How sure: not sure at all. Voice: mixing in a few Tamil words.","Control, at C1395: burnt ground, no flames, seen 60 mins ago. Could be wrong.",,"C1395 la 60 mins ago burnt ground, no flames. Not sure at all, theriyala.",C1395,low,60,burnt,"mixing in a few Tamil words
+
+C1395
+
+60
+
+burnt
+
+low
+
+at C1395
+
+60 mins ago
+
+burnt ground, no flames",91,"burnt ground, no flames",mixing in a few Tamil words,60 mins ago,at C1395
+Write the one text message this person sends to forest fire control. Place: 2800 m east from U3 base. Time seen: right now. What they saw: trees burning. How sure: no comment on how sure they are. Voice: a forest guard using short forms.,"Trees burning 2800 m east from U3 base, right now.",,"Trees burning, 2800 m east from U3 base. 0 mins.",C4060,medium,0,flames,"a forest guard using short forms
+
+C4060
+
+0
+
+flames
+
+medium
+
+2800 m east from U3 base
+
+right now
+
+trees burning",57,trees burning,a forest guard using short forms,right now,2800 m east from U3 base
+Write the one text message this person sends to forest fire control. Place: at C0902. Time seen: about 15 minutes back. What they saw: no fire here. How sure: no comment on how sure they are. Voice: in a panic.,About 15 minutes back - at C0902 - no fire here.,,NO FIRE HERE!! at C0902!! about 15 minutes back!!,C0902,medium,15,clear,"in a panic
+
+C0902
+
+15
+
+clear
+
+medium
+
+at C0902
+
+about 15 minutes back
+
+no fire here",77,no fire here,in a panic,about 15 minutes back,at C0902
+"Write the one text message this person sends to forest fire control. Place: near cell C1242. Time seen: about 30 minutes back. What they saw: haze and smoke. How sure: not sure at all. Voice: chatty, texting a friend.","Haze and smoke near cell C1242, about 30 minutes back. Hard to see from here.",,Not sure at all but saw haze and smoke near cell C1242 about 30 mins back.,C1242,low,30,smoke,"chatty, texting a friend
+
+C1242
+
+30
+
+smoke
+
+low
+
+near cell C1242
+
+about 30 minutes back
+
+haze and smoke",60,haze and smoke,"chatty, texting a friend",about 30 minutes back,near cell C1242
+"Write the one text message this person sends to forest fire control. Place: at C2484. Time seen: 10 mins ago. What they saw: burnt ground, no flames. How sure: completely sure. Voice: in a panic.","Burnt ground, no flames at C2484, 10 mins ago. Confirmed.",,"OMG burnt ground, no flames at C2484!! 10 mins ago!!",C2484,high,10,burnt,"in a panic
+
+C2484
+
+10
+
+burnt
+
+high
+
+at C2484
+
+10 mins ago
+
+burnt ground, no flames",32,"burnt ground, no flames",in a panic,10 mins ago,at C2484
+Write the one text message this person sends to forest fire control. Place: grid C3878. Time seen: about 30 minutes back. What they saw: fire burning. How sure: not sure at all. Voice: a villager who is not trained.,"Fire burning grid C3878, about 30 minutes back. Not sure.",,"Not sure at all, but saw fire burning at grid C3878 about 30 mins back.",C3878,low,30,flames,"a villager who is not trained
+
+C3878
+
+30
+
+flames
+
+low
+
+grid C3878
+
+about 30 minutes back
+
+fire burning",75,fire burning,a villager who is not trained,about 30 minutes back,grid C3878
+Write the one text message this person sends to forest fire control. Place: near cell C0637. Time seen: about 60 minutes back. What they saw: fire burning. How sure: no comment on how sure they are. Voice: calm and brief.,"Fire burning near cell C0637, about 60 minutes back.",,"Fire burning near cell C0637, about 60 minutes back.",C0637,medium,60,flames,"calm and brief
+
+C0637
+
+60
+
+flames
+
+medium
+
+near cell C0637
+
+about 60 minutes back
+
+fire burning",47,fire burning,calm and brief,about 60 minutes back,near cell C0637
+"Write the one text message this person sends to forest fire control. Place: near cell C1831. Time seen: 15 mins ago. What they saw: thick smoke. How sure: completely sure. Voice: tired, with typos.","Control, near cell C1831: thick smoke, seen 15 mins ago. Confirmed.",,"thik smoke near cell C1831, saw it 15 mins ago im sure",C1831,high,15,smoke,"tired, with typos
+
+C1831
+
+15
+
+smoke
+
+high
+
+near cell C1831
+
+15 mins ago
+
+thick smoke",53,thick smoke,"tired, with typos",15 mins ago,near cell C1831
+Write the one text message this person sends to forest fire control. Place: grid C0375. Time seen: about 60 minutes back. What they saw: already burnt out. How sure: no comment on how sure they are. Voice: a villager who is not trained.,"Control, grid C0375: already burnt out, seen about 60 minutes back.",,"grid C0375 already burnt out, saw it about 60 mins ago",C0375,medium,60,burnt,"a villager who is not trained
+
+C0375
+
+60
+
+burnt
+
+medium
+
+grid C0375
+
+about 60 minutes back
+
+already burnt out",52,already burnt out,a villager who is not trained,about 60 minutes back,grid C0375
+Write the one text message this person sends to forest fire control. Place: 2.9 km north of U6 base. Time seen: just now. What they saw: fire burning. How sure: not sure at all. Voice: in a panic.,"Control, 2.9 km north of U6 base: fire burning, seen just now. Not sure.",,"FIRE BURNING!!! not sure at all!! 2.9 km north of U6 base, 0 mins ago",C3904,low,0,flames,"in a panic
+
+C3904
+
+0
+
+flames
+
+low
+
+2.9 km north of U6 base
+
+just now
+
+fire burning",88,fire burning,in a panic,just now,2.9 km north of U6 base
+Write the one text message this person sends to forest fire control. Place: grid C3656. Time seen: right now. What they saw: nothing burning. How sure: completely sure. Voice: mixing in a few Hindi words.,"Control, grid C3656: nothing burning, seen right now. I can see it clearly.",,"grid C3656, 0. Kuch nahi jal raha, bilkul clear. Pakka sure hu.",C3656,high,0,clear,"mixing in a few Hindi words
+
+C3656
+
+0
+
+clear
+
+high
+
+grid C3656
+
+right now
+
+nothing burning",35,nothing burning,mixing in a few Hindi words,right now,grid C3656
+Write the one text message this person sends to forest fire control. Place: C0100. Time seen: about 15 minutes back. What they saw: fire burning. How sure: no comment on how sure they are. Voice: mixing in a few Tamil words.,"Fire burning C0100, about 15 minutes back. Over.",,"C0100 la neruppu burning, 15 mins back kandu.",C0100,medium,15,flames,"mixing in a few Tamil words
+
+C0100
+
+15
+
+flames
+
+medium
+
+C0100
+
+about 15 minutes back
+
+fire burning",12,fire burning,mixing in a few Tamil words,about 15 minutes back,C0100
+Write the one text message this person sends to forest fire control. Place: near cell C4006. Time seen: 5 min ago. What they saw: active fire. How sure: completely sure. Voice: in a panic.,"Active fire near cell C4006, 5 min ago. Confirmed.",,ACTIVE FIRE near cell C4006!!! Saw it 5 min ago!!!,C4006,high,5,flames,"in a panic
+
+C4006
+
+5
+
+flames
+
+high
+
+near cell C4006
+
+5 min ago
+
+active fire",82,active fire,in a panic,5 min ago,near cell C4006
+"Write the one text message this person sends to forest fire control. Place: at C3663. Time seen: 10 mins ago. What they saw: burnt ground, no flames. How sure: not sure at all. Voice: a villager who is not trained.","Control, at C3663: burnt ground, no flames, seen 10 mins ago. Not sure.",,"Not sure at all, but saw burnt ground, no flames at C3663 10 mins ago.",C3663,low,10,burnt,"a villager who is not trained
+
+C3663
+
+10
+
+burnt
+
+low
+
+at C3663
+
+10 mins ago
+
+burnt ground, no flames",98,"burnt ground, no flames",a villager who is not trained,10 mins ago,at C3663
+"Write the one text message this person sends to forest fire control. Place: grid C2274. Time seen: 10 min ago. What they saw: smoke. How sure: completely sure. Voice: shouting over noise, in fragments.","Control, grid C2274: smoke, seen 10 min ago. Definitely.",,"SMOKE!! grid C2274, 10 min ago, definitely!!",C2274,high,10,smoke,"shouting over noise, in fragments
+
+C2274
+
+10
+
+smoke
+
+high
+
+grid C2274
+
+10 min ago
+
+smoke",6,smoke,"shouting over noise, in fragments",10 min ago,grid C2274
+Write the one text message this person sends to forest fire control. Place: 2.1 km east of U1 base. Time seen: 30 min ago. What they saw: already burnt out. How sure: completely sure. Voice: a forest guard using short forms.,"Already burnt out 2.1 km east of U1 base, 30 min ago. Definitely.",,"2.1 km east of U1 base, alrdy burnt out. Seen 30 min ago. Definitely.",C0021,high,30,burnt,"a forest guard using short forms
+
+C0021
+
+30
+
+burnt
+
+high
+
+2.1 km east of U1 base
+
+30 min ago
+
+already burnt out",31,already burnt out,a forest guard using short forms,30 min ago,2.1 km east of U1 base
+Write the one text message this person sends to forest fire control. Place: at C1517. Time seen: about 30 minutes back. What they saw: a smoke column. How sure: not sure at all. Voice: mixing in a few Tamil words.,"Control, at C1517: a smoke column, seen about 30 minutes back. Could be wrong.",,"at C1517 smoke column kanden, 30 mins back. theriyala, sure illa.",C1517,low,30,smoke,"mixing in a few Tamil words
+
+C1517
+
+30
+
+smoke
+
+low
+
+at C1517
+
+about 30 minutes back
+
+a smoke column",65,a smoke column,mixing in a few Tamil words,about 30 minutes back,at C1517
+Write the one text message this person sends to forest fire control. Place: grid C0039. Time seen: about 60 minutes back. What they saw: no fire here. How sure: not sure at all. Voice: calm and brief.,"No fire here grid C0039, about 60 minutes back. Could be wrong.",,"grid C0039, no fire here about 60 minutes back. Not sure at all.",C0039,low,60,clear,"calm and brief
+
+C0039
+
+60
+
+clear
+
+low
+
+grid C0039
+
+about 60 minutes back
+
+no fire here",97,no fire here,calm and brief,about 60 minutes back,grid C0039
+"Write the one text message this person sends to forest fire control. Place: C3280. Time seen: 10 min ago. What they saw: active fire. How sure: not sure at all. Voice: tired, with typos.",10 min ago - C3280 - active fire. Not sure.,,thik saw active fir at C3280 10 min ago. nt sure at all.,C3280,low,10,flames,"tired, with typos
+
+C3280
+
+10
+
+flames
+
+low
+
+C3280
+
+10 min ago
+
+active fire",92,active fire,"tired, with typos",10 min ago,C3280
+"Write the one text message this person sends to forest fire control. Place: grid C3706. Time seen: about 5 minutes back. What they saw: no fire here. How sure: no comment on how sure they are. Voice: tired, with typos.",About 5 minutes back - grid C3706 - no fire here. Over.,,"grid C3706 no fire hre, 5 mins ago",C3706,medium,5,clear,"tired, with typos
+
+C3706
+
+5
+
+clear
+
+medium
+
+grid C3706
+
+about 5 minutes back
+
+no fire here",23,no fire here,"tired, with typos",about 5 minutes back,grid C3706
+Write the one text message this person sends to forest fire control. Place: grid C1772. Time seen: 10 min ago. What they saw: no smoke and no flames. How sure: not sure at all. Voice: a villager who is not trained.,"No smoke and no flames grid C1772, 10 min ago. Hard to see from here.",,"grid C1772 10 min ago, no smoke and no flames but im not sure at all.",C1772,low,10,clear,"a villager who is not trained
+
+C1772
+
+10
+
+clear
+
+low
+
+grid C1772
+
+10 min ago
+
+no smoke and no flames",87,no smoke and no flames,a villager who is not trained,10 min ago,grid C1772
+"Write the one text message this person sends to forest fire control. Place: C0662. Time seen: 10 min ago. What they saw: nothing burning. How sure: completely sure. Voice: tired, with typos.","Nothing burning C0662, 10 min ago. I can see it clearly.",,"C0662 10 min ago, definatly nothin burnin.",C0662,high,10,clear,"tired, with typos
+
+C0662
+
+10
+
+clear
+
+high
+
+C0662
+
+10 min ago
+
+nothing burning",43,nothing burning,"tired, with typos",10 min ago,C0662
+"Write the one text message this person sends to forest fire control. Place: 2.4 km south of U6 base. Time seen: 15 min ago. What they saw: active fire. How sure: not sure at all. Voice: shouting over noise, in fragments.","Active fire 2.4 km south of U6 base, 15 min ago. Hard to see from here.",,ACTIVE FIRE?? 2.4 km south of U6 base! 15 min ago! not sure at all!!,C0512,low,15,flames,"shouting over noise, in fragments
+
+C0512
+
+15
+
+flames
+
+low
+
+2.4 km south of U6 base
+
+15 min ago
+
+active fire",37,active fire,"shouting over noise, in fragments",15 min ago,2.4 km south of U6 base
+Write the one text message this person sends to forest fire control. Place: C4012. Time seen: 15 mins ago. What they saw: a smoke column. How sure: completely sure. Voice: a villager who is not trained.,"A smoke column C4012, 15 mins ago. Definitely.",,C4012. Saw a smoke column 15 mins ago. I'm completely sure.,C4012,high,15,smoke,"a villager who is not trained
+
+C4012
+
+15
+
+smoke
+
+high
+
+C4012
+
+15 mins ago
+
+a smoke column",48,a smoke column,a villager who is not trained,15 mins ago,C4012
+"Write the one text message this person sends to forest fire control. Place: grid C2457. Time seen: 45 min ago. What they saw: already burnt out. How sure: not sure at all. Voice: chatty, texting a friend.",45 min ago - grid C2457 - already burnt out. Could be wrong.,,"grid C2457, 45 min ago, already burnt out? honestly not sure at all though.",C2457,low,45,burnt,"chatty, texting a friend
+
+C2457
+
+45
+
+burnt
+
+low
+
+grid C2457
+
+45 min ago
+
+already burnt out",22,already burnt out,"chatty, texting a friend",45 min ago,grid C2457
+Write the one text message this person sends to forest fire control. Place: at C1131. Time seen: just now. What they saw: flames. How sure: not sure at all. Voice: a forest guard using short forms.,Just now - at C1131 - flames. Hard to see from here.,,"at C1131 0 mins, flames? not sure at all",C1131,low,0,flames,"a forest guard using short forms
+
+C1131
+
+0
+
+flames
+
+low
+
+at C1131
+
+just now
+
+flames",29,flames,a forest guard using short forms,just now,at C1131
+Write the one text message this person sends to forest fire control. Place: 1900 m north-west from U5 base. Time seen: 15 min ago. What they saw: trees burning. How sure: no comment on how sure they are. Voice: in a panic.,"Trees burning 1900 m north-west from U5 base, 15 min ago. Over.",,"TREES BURNING!! 1900 m north-west from U5 base, 15 min ago!!",C0851,medium,15,flames,"in a panic
+
+C0851
+
+15
+
+flames
+
+medium
+
+1900 m north-west from U5 base
+
+15 min ago
+
+trees burning",20,trees burning,in a panic,15 min ago,1900 m north-west from U5 base
+Write the one text message this person sends to forest fire control. Place: 1900 m east from U3 base. Time seen: about 20 minutes back. What they saw: fire burning. How sure: not sure at all. Voice: a forest guard using short forms.,"Fire burning 1900 m east from U3 base, about 20 minutes back. Could be wrong.",,"Not sure at all but fire burning 1900 m east from U3 base, 20 mins back.",C4051,low,20,flames,"a forest guard using short forms
+
+C4051
+
+20
+
+flames
+
+low
+
+1900 m east from U3 base
+
+about 20 minutes back
+
+fire burning",73,fire burning,a forest guard using short forms,about 20 minutes back,1900 m east from U3 base
+Write the one text message this person sends to forest fire control. Place: near cell C2095. Time seen: 45 mins ago. What they saw: smoke. How sure: no comment on how sure they are. Voice: calm and brief.,"Smoke near cell C2095, 45 mins ago.",,"Smoke seen near cell C2095, 45 mins ago.",C2095,medium,45,smoke,"calm and brief
+
+C2095
+
+45
+
+smoke
+
+medium
+
+near cell C2095
+
+45 mins ago
+
+smoke",39,smoke,calm and brief,45 mins ago,near cell C2095
+"Write the one text message this person sends to forest fire control. Place: grid C0359. Time seen: about 15 minutes back. What they saw: blackened ground, fire is out. How sure: completely sure. Voice: in a panic.","Control, grid C0359: blackened ground, fire is out, seen about 15 minutes back. Confirmed.",,"OMG grid C0359!! blackened ground, fire is out!! saw it about 15 minutes back!!",C0359,high,15,burnt,"in a panic
+
+C0359
+
+15
+
+burnt
+
+high
+
+grid C0359
+
+about 15 minutes back
+
+blackened ground, fire is out",18,"blackened ground, fire is out",in a panic,about 15 minutes back,grid C0359
+Write the one text message this person sends to forest fire control. Place: 2.1 km north-east of U1 base. Time seen: about 30 minutes back. What they saw: no fire here. How sure: not sure at all. Voice: mixing in a few Tamil words.,"Control, 2.1 km north-east of U1 base: no fire here, seen about 30 minutes back. Hard to see from here.",,"2.1 km north-east of U1 base, 30 mins back paathu—no fire here. Theriyala, not sure at all.",C0975,low,30,clear,"mixing in a few Tamil words
+
+C0975
+
+30
+
+clear
+
+low
+
+2.1 km north-east of U1 base
+
+about 30 minutes back
+
+no fire here",93,no fire here,mixing in a few Tamil words,about 30 minutes back,2.1 km north-east of U1 base
+"Write the one text message this person sends to forest fire control. Place: C3590. Time seen: 5 mins ago. What they saw: trees burning. How sure: not sure at all. Voice: tired, with typos.","Control, C3590: trees burning, seen 5 mins ago. Hard to see from here.",,"C3590 trees burnin 5 mins ago, not sure at al.",C3590,low,5,flames,"tired, with typos
+
+C3590
+
+5
+
+flames
+
+low
+
+C3590
+
+5 mins ago
+
+trees burning",7,trees burning,"tired, with typos",5 mins ago,C3590
+Write the one text message this person sends to forest fire control. Place: 1300 m south-east from U3 base. Time seen: 30 mins ago. What they saw: a smoke column. How sure: completely sure. Voice: mixing in a few Hindi words.,30 mins ago - 1300 m south-east from U3 base - a smoke column. Definitely.,,"1300 m south-east from U3 base. 30 mins ago dhuan column dekha, pakka sure hu.",C3465,high,30,smoke,"mixing in a few Hindi words
+
+C3465
+
+30
+
+smoke
+
+high
+
+1300 m south-east from U3 base
+
+30 mins ago
+
+a smoke column",4,a smoke column,mixing in a few Hindi words,30 mins ago,1300 m south-east from U3 base
+"Write the one text message this person sends to forest fire control. Place: near cell C1094. Time seen: about 45 minutes back. What they saw: burnt ground, no flames. How sure: not sure at all. Voice: out of breath, repeating themselves.","Control, near cell C1094: burnt ground, no flames, seen about 45 minutes back. Hard to see from here.",,"near cell C1094, burnt ground, no flames, about 45 minutes back. not sure at all, not sure at all, burnt ground no flames near cell C1094",C1094,low,45,burnt,"out of breath, repeating themselves
+
+C1094
+
+45
+
+burnt
+
+low
+
+near cell C1094
+
+about 45 minutes back
+
+burnt ground, no flames",42,"burnt ground, no flames","out of breath, repeating themselves",about 45 minutes back,near cell C1094
+"Write the one text message this person sends to forest fire control. Place: grid C3004. Time seen: 10 mins ago. What they saw: fire burning. How sure: completely sure. Voice: out of breath, repeating themselves.","Control, grid C3004: fire burning, seen 10 mins ago. Definitely.",,Fire burning! Grid C3004! Fire burning! 10 mins ago!,C3004,high,10,flames,"out of breath, repeating themselves
+
+C3004
+
+10
+
+flames
+
+high
+
+grid C3004
+
+10 mins ago
+
+fire burning",19,fire burning,"out of breath, repeating themselves",10 mins ago,grid C3004
+Write the one text message this person sends to forest fire control. Place: 0.8 km west of U4 base. Time seen: about 10 minutes back. What they saw: flames. How sure: not sure at all. Voice: a villager who is not trained.,"Flames 0.8 km west of U4 base, about 10 minutes back. Not sure.",,"Not sure at all, but saw flames 0.8 km west of U4 base about 10 mins back.",C4087,low,10,flames,"a villager who is not trained
+
+C4087
+
+10
+
+flames
+
+low
+
+0.8 km west of U4 base
+
+about 10 minutes back
+
+flames",66,flames,a villager who is not trained,about 10 minutes back,0.8 km west of U4 base
+Write the one text message this person sends to forest fire control. Place: grid C3729. Time seen: 20 mins ago. What they saw: no fire here. How sure: not sure at all. Voice: calm and brief.,20 mins ago - grid C3729 - no fire here. Could be wrong.,,"grid C3729, 20 mins ago. No fire here, not sure at all.",C3729,low,20,clear,"calm and brief
+
+C3729
+
+20
+
+clear
+
+low
+
+grid C3729
+
+20 mins ago
+
+no fire here",86,no fire here,calm and brief,20 mins ago,grid C3729
+"Write the one text message this person sends to forest fire control. Place: grid C0213. Time seen: right now. What they saw: nothing burning. How sure: completely sure. Voice: out of breath, repeating themselves.","Nothing burning grid C0213, right now. Confirmed.",,"grid C0213, 0 mins. nothing burning, nothing burning.",C0213,high,0,clear,"out of breath, repeating themselves
+
+C0213
+
+0
+
+clear
+
+high
+
+grid C0213
+
+right now
+
+nothing burning",40,nothing burning,"out of breath, repeating themselves",right now,grid C0213
+"Write the one text message this person sends to forest fire control. Place: C0154. Time seen: about 15 minutes back. What they saw: no fire here. How sure: no comment on how sure they are. Voice: tired, with typos.","No fire here C0154, about 15 minutes back.",,"C0154 no fire heer, saw it 15 mins bak",C0154,medium,15,clear,"tired, with typos
+
+C0154
+
+15
+
+clear
+
+medium
+
+C0154
+
+about 15 minutes back
+
+no fire here",78,no fire here,"tired, with typos",about 15 minutes back,C0154
+"Write the one text message this person sends to forest fire control. Place: 1.8 km south of U6 base. Time seen: 20 min ago. What they saw: haze and smoke. How sure: no comment on how sure they are. Voice: shouting over noise, in fragments.","Control, 1.8 km south of U6 base: haze and smoke, seen 20 min ago.",,SMOKE! HAZE! 1.8 km south of U6 base — 20 min ago!,C0896,medium,20,smoke,"shouting over noise, in fragments
+
+C0896
+
+20
+
+smoke
+
+medium
+
+1.8 km south of U6 base
+
+20 min ago
+
+haze and smoke",79,haze and smoke,"shouting over noise, in fragments",20 min ago,1.8 km south of U6 base
+"Write the one text message this person sends to forest fire control. Place: at C1925. Time seen: about 30 minutes back. What they saw: no smoke and no flames. How sure: not sure at all. Voice: out of breath, repeating themselves.","No smoke and no flames at C1925, about 30 minutes back. Could be wrong.",,"at C1925, 30 mins back. No smoke, no flames. Not sure, not sure at all.",C1925,low,30,clear,"out of breath, repeating themselves
+
+C1925
+
+30
+
+clear
+
+low
+
+at C1925
+
+about 30 minutes back
+
+no smoke and no flames",8,no smoke and no flames,"out of breath, repeating themselves",about 30 minutes back,at C1925
+Write the one text message this person sends to forest fire control. Place: near cell C3677. Time seen: 60 mins ago. What they saw: trees burning. How sure: not sure at all. Voice: in a panic.,"Trees burning near cell C3677, 60 mins ago. Not sure.",,near cell C3677!! trees burning 60 mins ago!! not sure at all!!,C3677,low,60,flames,"in a panic
+
+C3677
+
+60
+
+flames
+
+low
+
+near cell C3677
+
+60 mins ago
+
+trees burning",14,trees burning,in a panic,60 mins ago,near cell C3677
+Write the one text message this person sends to forest fire control. Place: 1.5 km south-west of U4 base. Time seen: 20 mins ago. What they saw: nothing burning. How sure: not sure at all. Voice: mixing in a few Tamil words.,"Nothing burning 1.5 km south-west of U4 base, 20 mins ago. Hard to see from here.",,"Nothing burning 1.5 km south-west of U4 base, 20 mins ago. Theriyala, not sure at all.",C3380,low,20,clear,"mixing in a few Tamil words
+
+C3380
+
+20
+
+clear
+
+low
+
+1.5 km south-west of U4 base
+
+20 mins ago
+
+nothing burning",80,nothing burning,mixing in a few Tamil words,20 mins ago,1.5 km south-west of U4 base

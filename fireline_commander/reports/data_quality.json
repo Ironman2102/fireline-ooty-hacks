@@ -1,0 +1,87 @@
+{
+  "terrain": {
+    "raw_rows": 4186,
+    "exact_duplicates_removed": 90,
+    "feet_converted": 180,
+    "fuel_density": {
+      "missing": 70,
+      "method": "global_median",
+      "leave_one_out_mae": {
+        "global_median": 0.2241,
+        "neighbours_3x3": 0.2454,
+        "neighbours_5x5": 0.2324
+      }
+    },
+    "fuel_moisture": {
+      "missing": 130,
+      "method": "global_median",
+      "leave_one_out_mae": {
+        "global_median": 0.0798,
+        "neighbours_3x3": 0.0863,
+        "neighbours_5x5": 0.0822
+      }
+    },
+    "clean_rows": 4096
+  },
+  "weather_normal": {
+    "raw_rows": 1571,
+    "exact_duplicates_removed": 35,
+    "wind_ms": {
+      "ok": 1461,
+      "missing": 75
+    },
+    "wind_from_deg": {
+      "ok": 1536
+    },
+    "temp_c": {
+      "ok": 1536
+    },
+    "humidity_pct": {
+      "ok": 1536
+    },
+    "clean_rows": 1536
+  },
+  "weather_packets": {
+    "raw_rows": 4087,
+    "exact_duplicates_removed": 171,
+    "wind_ms": {
+      "ok": 3603,
+      "missing": 229,
+      "impossible": 84
+    },
+    "wind_from_deg": {
+      "ok": 3573,
+      "missing": 214,
+      "impossible": 129
+    },
+    "temp_c": {
+      "ok": 3668,
+      "missing": 248
+    },
+    "humidity_pct": {
+      "ok": 3601,
+      "missing": 220,
+      "impossible": 95
+    },
+    "clean_rows": 3916
+  },
+  "thermal": {
+    "raw_rows": 60533,
+    "exact_duplicates_removed": 1354,
+    "status": {
+      "ok": 54167,
+      "sentinel": 2049,
+      "missing": 1923,
+      "impossible": 1040
+    },
+    "percent_converted": 27162,
+    "clean_rows": 59179
+  },
+  "transitions": {
+    "raw_rows": 12120,
+    "exact_duplicates_removed": 120,
+    "moisture_missing_left_for_model": 300,
+    "fires": 120,
+    "clean_rows": 12000
+  }
+}

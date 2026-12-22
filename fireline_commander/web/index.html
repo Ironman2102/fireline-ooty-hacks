@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fireline</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <h1>Fireline</h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="command" aria-selected="true">Blackout</button>
+    <button role="tab" data-tab="sim">Simulate</button>
+    <button role="tab" data-tab="reports">Field reports</button>
+    <button role="tab" data-tab="compare">Compare</button>
+    <button role="tab" data-tab="proof">Proof</button>
+  </nav>
+  <span id="net" class="note">Runs offline. Synthetic benchmark data.</span>
+</header>
+
+<main id="command">
+  <section class="side left">
+    <div class="row"><label>Scenario <select id="sc"><option>CAL01</option><option>BLIND01</option><option>BLIND02</option></select></label></div>
+    <div id="posture"></div>
+    <label class="chk"><input type="checkbox" id="auto">Approve safe orders automatically</label>
+    <h2>Orders <small>advice for a first wave from base</small></h2>
+    <button id="brief">Save crew briefing</button>
+    <ol id="orders"></ol>
+  </section>
+  <section class="mid">
+    <div class="row bar">
+      <label>Show <select id="layer">
+        <option value="burning_now">Chance it is burning now</option><option value="affected_now">Chance fire has reached it</option>
+        <option value="new_affected_3">Chance fire reaches it in 30 min</option><option value="new_affected_6">Chance fire reaches it in 60 min</option><option value="unsure">Where we are least sure</option>
+      </select></label>
+      <fieldset id="when"><legend>View this moment as</legend>
+        <label><input type="radio" name="when" value="then" checked>Known then</label>
+        <label><input type="radio" name="when" value="now">Known 2 h later</label></fieldset>
+      <label><input type="checkbox" id="hatch" checked>Shade unseen ground</label>
+      <label><input type="checkbox" id="tilt">3D view</label>
+      <label><input type="checkbox" id="front">Fire edge now, 30 and 60 min</label>
+      <label id="truthbox"><input type="checkbox" id="truth">Outline real fire</label>
+    </div>
+    <div class="mapwrap"><canvas id="map" width="1024" height="1024" tabindex="0" aria-label="Fire map, north at the top"></canvas><div id="tip" hidden></div></div>
+    <div class="legend"><span>0%</span><i class="ramp"></i><span>100%</span><i class="hatchkey"></i><span>not seen for 1 h or more</span><i class="crit"></i><span>would change an order</span></div>
+    <div class="legend" id="edgekey" hidden><i class="ln" style="border-color:#fff"></i>fire edge now<i class="ln" style="border-color:#7cc4ff;border-style:dashed"></i>in 30 min<i class="ln" style="border-color:#c9b6ff;border-style:dotted"></i>in 60 min (each where it is more likely than not)</div>
+    <div class="row time"><button id="play">Play</button><input type="range" id="t" min="0" max="20" value="4" aria-label="Time"><output id="clock"></output></div>
+  </section>
+  <section class="side right">
+    <h2>Sensors on trial</h2><div id="trial"></div>
+    <h2>Conflicting readings</h2><div id="disputes"></div>
+    <h2>Selected cell</h2><div id="cell"><p class="note">Click the map to see every reading for that cell.</p></div>
+  </section>
+</main>
+
+<main id="sim" hidden>
+  <section class="side left">
+    <h2>Start a fire</h2><p class="note">Click the map to move the start point.</p>
+    <label>Strategy <select id="s_strat"><option value="optimised">Our planner</option><option value="trained_rule">Trained rule</option><option value="threat_rule">Threat rule</option><option value="nearest_fire">Nearest fire</option><option value="no_action">No action</option></select></label>
+    <label>Fires <select id="s_two"><option value="1">One</option><option value="2">Two</option></select></label>
+    <label>Wind from <output id="o_dir"></output><input type="range" id="s_dir" min="0" max="350" step="10" value="90"></label>
+    <label>Wind speed <output id="o_spd"></output><input type="range" id="s_spd" min="0" max="16" value="6"></label>
+    <label>Wind turns after 1 h by <output id="o_turn"></output><input type="range" id="s_turn" min="0" max="180" step="15" value="0"></label>
+    <label>Crews leave after <output id="o_delay"></output><input type="range" id="s_delay" min="0" max="12" value="0"></label>
+    <label>Treatment works <output id="o_suc"></output><input type="range" id="s_suc" min="40" max="100" step="10" value="100"></label>
+    <label>Crews <select id="s_crews"><option value="1">6 (ours)</option><option value="2">12</option><option value="3">18</option></select></label>
+    <label>Crews wait at <select id="s_wait"><option value="">Their bases</option><option value="1">Stand-by points</option></select></label>
+    <label class="chk"><input type="checkbox" id="s_ember">Flying embers</label><label class="chk"><input type="checkbox" id="s_flare">Flare-ups after a fire is put out</label>
+    <label>Luck (same number, same fire) <input type="number" id="s_seed" min="0" max="999" value="3"></label>
+    <button id="run" class="primary">Run simulation</button><button id="win">What would stop this fire?</button><p id="s_msg" class="note" role="status"></p>
+  </section>
+  <section class="mid">
+    <div class="row bar"><label>Ground <select id="s_base"><option value="">Terrain</option><option value="fuel">Vegetation density</option><option value="moisture">Fuel moisture</option><option value="ignition">Where a new fire is likeliest</option><option value="exposure">Where a fire would do most damage</option><option value="vulnerable">Most vulnerable (both together)</option></select></label></div>
+    <div class="mapwrap"><canvas id="smap" width="1024" height="1024" aria-label="Simulation map, north at the top"></canvas></div>
+    <div class="legend"><i class="k" style="background:#ff9d4d"></i>burning<i class="k" style="background:#4a3a34"></i>burnt or put out<i class="k" style="background:#7cc4ff"></i>fire line<i class="k ring"></i>unit</div>
+    <div class="row time"><button id="s_play">Play</button><input type="range" id="s_t" min="0" max="71" value="0" aria-label="Time"><output id="s_clock"></output></div>
+  </section>
+  <section class="side right"><h2>Result</h2><div id="s_res"><p class="note">Run a simulation to see its result.</p></div><div id="s_grow"></div><div id="s_win"></div><h2>Units</h2><div id="s_units"></div></section>
+</main>
+
+<main id="reports" class="page" hidden><h2>Read a field report</h2>
+  <p>Type what a guard or villager might send. Fireline turns it into the same kind of record a sensor gives. You confirm it before it goes on the map.</p>
+  <form id="r_form"><label for="r_msg">Message</label><div class="row"><input id="r_msg" type="text" maxlength="400" value="lots of smoke 1.2 km north of U5 base, 10 mins ago, not sure"><button class="primary">Read message</button></div></form>
+  <div id="r_out" role="status"></div><h2>Confirmed reports</h2><div id="r_list"></div>
+  <div id="r_proof" style="margin-top:28px"></div>
+  <p class="note">Confirmed reports appear on the Blackout map as white diamonds. They never change the forecasts, because the organisers supplied no field messages to test them on.</p></main>
+
+<main id="compare" class="page" hidden><h2>Same fires, same luck, five strategies</h2>
+  <p>Every strategy meets identical fires. Our planner cannot see that luck or any future wind change.</p>
+  <label>Situation <select id="c_case"></select></label><div id="c_body"></div></main>
+<main id="proof" class="page" hidden></main>
+<script src="app.js"></script></body></html>
