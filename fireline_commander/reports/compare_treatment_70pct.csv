@@ -23,6 +23,14 @@ world,strategy,burned_ha,contained_min,distance_km,deployments,cells_treated,cas
 5,threat_rule,3025,,78.382324,66.0,597.0,treatment_70pct
 6,threat_rule,16,140.0,23.394478,10.0,38.0,treatment_70pct
 7,threat_rule,51,140.0,24.994907,11.0,60.0,treatment_70pct
+0,trained_rule,12,120.0,22.752575,7.0,31.0,treatment_70pct
+1,trained_rule,109,250.0,37.96724,22.0,156.0,treatment_70pct
+2,trained_rule,47,150.0,27.26672,14.0,79.0,treatment_70pct
+3,trained_rule,36,150.0,26.910942,12.0,65.0,treatment_70pct
+4,trained_rule,160,370.0,38.842705,31.0,223.0,treatment_70pct
+5,trained_rule,2018,,77.93343,69.0,567.0,treatment_70pct
+6,trained_rule,13,110.0,22.543606,6.0,30.0,treatment_70pct
+7,trained_rule,78,220.0,34.457695,21.0,142.0,treatment_70pct
 0,optimised,11,120.0,23.556425,6.0,33.0,treatment_70pct
 1,optimised,27,110.0,23.912773,9.0,43.0,treatment_70pct
 2,optimised,30,130.0,25.691868,9.0,54.0,treatment_70pct
@@ -31,11 +39,3 @@ world,strategy,burned_ha,contained_min,distance_km,deployments,cells_treated,cas
 5,optimised,50,140.0,25.535389,12.0,86.0,treatment_70pct
 6,optimised,10,80.0,23.14067,6.0,20.0,treatment_70pct
 7,optimised,43,130.0,26.988583,12.0,63.0,treatment_70pct
-0,trained_rule,12,120.0,22.752574920654297,7.0,31.0,treatment_70pct
-1,trained_rule,109,250.0,37.96723937988281,22.0,156.0,treatment_70pct
-2,trained_rule,47,150.0,27.266719818115234,14.0,79.0,treatment_70pct
-3,trained_rule,36,150.0,26.91094207763672,12.0,65.0,treatment_70pct
-4,trained_rule,160,370.0,38.84270477294922,31.0,223.0,treatment_70pct
-5,trained_rule,2018,,77.93343353271484,69.0,567.0,treatment_70pct
-6,trained_rule,13,110.0,22.54360580444336,6.0,30.0,treatment_70pct
-7,trained_rule,78,220.0,34.45769500732422,21.0,142.0,treatment_70pct

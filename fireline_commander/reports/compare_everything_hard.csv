@@ -23,6 +23,14 @@ world,strategy,burned_ha,contained_min,distance_km,deployments,cells_treated,cas
 5,threat_rule,3088,,80.48348,61.0,523.0,everything_hard
 6,threat_rule,3038,,79.19929,64.0,535.0,everything_hard
 7,threat_rule,3353,,85.17479,60.0,533.0,everything_hard
+0,trained_rule,1476,,82.142746,63.0,511.0,everything_hard
+1,trained_rule,3246,,67.86313,66.0,541.0,everything_hard
+2,trained_rule,3336,,77.57182,64.0,511.0,everything_hard
+3,trained_rule,2123,,67.83633,65.0,530.0,everything_hard
+4,trained_rule,2662,,65.67174,65.0,557.0,everything_hard
+5,trained_rule,3100,,62.33382,65.0,571.0,everything_hard
+6,trained_rule,2815,,61.060913,66.0,576.0,everything_hard
+7,trained_rule,3162,,72.81232,66.0,567.0,everything_hard
 0,optimised,1033,620.0,63.145508,54.0,404.0,everything_hard
 1,optimised,3123,,103.6808,57.0,463.0,everything_hard
 2,optimised,3130,,82.885254,58.0,476.0,everything_hard
@@ -31,11 +39,3 @@ world,strategy,burned_ha,contained_min,distance_km,deployments,cells_treated,cas
 5,optimised,2763,,77.59445,61.0,451.0,everything_hard
 6,optimised,2103,,79.83179,60.0,504.0,everything_hard
 7,optimised,3157,,91.56023,58.0,485.0,everything_hard
-0,trained_rule,1476,,82.14274597167969,63.0,511.0,everything_hard
-1,trained_rule,3246,,67.86312866210938,66.0,541.0,everything_hard
-2,trained_rule,3336,,77.57182312011719,64.0,511.0,everything_hard
-3,trained_rule,2123,,67.8363265991211,65.0,530.0,everything_hard
-4,trained_rule,2662,,65.67173767089844,65.0,557.0,everything_hard
-5,trained_rule,3100,,62.33382034301758,65.0,571.0,everything_hard
-6,trained_rule,2815,,61.0609130859375,66.0,576.0,everything_hard
-7,trained_rule,3162,,72.81231689453125,66.0,567.0,everything_hard
