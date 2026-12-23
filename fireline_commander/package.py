@@ -11,7 +11,7 @@ BAD = re.compile(r"pt_live_[0-9a-f]{8}|[A-Za-z0-9._%+-]+@gmail\.com|[\\/]Users[\
 
 def main():
     files = [p for p in ROOT.rglob("*") if p.is_file() and p.name != "PITCH.md" and not SKIP & set(p.parts) and not (p.parent.name == "raw" and p.suffix == ".zip")]
-    files += [TOP / "datasets/README.md", TOP / "datasets/17_nilgiris_weather/weather_daily.csv", *TOP.glob("datasets/02_nasa_firms/modis_*_India.csv"), *TOP.glob("datasets/04_uci_algeria/*.csv")]   # what risk.py reads
+    files += [TOP / "datasets/README.md", TOP / "datasets/17_nilgiris_weather/weather_daily.csv", *TOP.glob("datasets/02_nasa_firms/modis_*_India.csv"), *TOP.glob("datasets/04_uci_algeria/*.csv"), *TOP.glob("datasets/18_blackout_synthetic/*")]   # what risk.py reads
     bad = [str(p) for p in files if p.suffix in TEXT and p.stat().st_size < 3e7 and BAD.search(p.read_text(encoding="utf8", errors="ignore"))]
     if bad:
         raise SystemExit("Stopped. A key, address or home path is in:\n" + "\n".join(bad))

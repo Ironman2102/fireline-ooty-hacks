@@ -1,10 +1,12 @@
 """Local dashboard server; standard library only, no internet.  Run: python -m fireline.server"""
 import json
+import re
 import threading
 import time
 import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 import numpy as np
 import torch
 from .command import rotate
@@ -21,6 +23,8 @@ def setup(q):
     global ENGINE
     cells = [int(c) for c in q["cells"]][:2]
     assert q["strategy"] in STRATEGIES and cells and all(0 <= c < N * N for c in cells), "unknown strategy or cell"
+    bad = [k for k in ("wind_ms", "wind_from", "turn", "delay", "success", "world") if not isinstance(q.get(k), (int, float)) or not np.isfinite(q[k])]
+    assert not bad, "please give a number for " + ", ".join(bad)
     ms, frm, turn = float(np.clip(q["wind_ms"], 0, 20)), np.radians(float(q["wind_from"])), np.radians(float(q["turn"]))
     ang = np.where(np.arange(73) >= 6, frm + turn, frm)
     wind = np.stack([-ms * np.sin(ang), -ms * np.cos(ang)], 1)
@@ -72,6 +76,23 @@ class Handler(SimpleHTTPRequestHandler):
             code, out = 400, {"error": str(e) or type(e).__name__}
         b = json.dumps(out).encode()
         self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+
+    def do_GET(self):
+        """Browsers ask for a film in parts; without this a viewer cannot skip ahead."""
+        p, m = Path(self.translate_path(self.path)), re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+        if not m or p.suffix != ".mp4" or not p.is_file():
+            return super().do_GET()
+        size = p.stat().st_size; a = int(m[1]); b = min(int(m[2] or size - 1), size - 1)
+        if a > b:
+            self.send_response(416); self.send_header("Content-Range", f"bytes */{size}"); self.send_header("Content-Length", "0"); return self.end_headers()
+        self.send_response(206); self.send_header("Content-Type", "video/mp4"); self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {a}-{b}/{size}"); self.send_header("Content-Length", str(b - a + 1)); self.end_headers()
+        try:
+            with open(p, "rb") as f:
+                f.seek(a); left = b - a + 1
+                while left and (x := f.read(min(left, 262144))): self.wfile.write(x); left -= len(x)
+        except ConnectionError:
+            pass                                                   # the viewer skipped to another place
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store"); super().end_headers()

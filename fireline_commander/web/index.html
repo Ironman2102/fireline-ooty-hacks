@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fireline</title><link rel="stylesheet" href="style.css"></head>
-<body>
+<body class="onhome">
 <header>
   <h1>Fireline</h1>
   <nav role="tablist">
-    <button role="tab" data-tab="command" aria-selected="true">Blackout</button>
+    <button role="tab" data-tab="home" aria-selected="true">Home</button>
     <button role="tab" data-tab="sim">Simulate</button>
+    <button role="tab" data-tab="command">Blackout</button>
     <button role="tab" data-tab="reports">Field reports</button>
     <button role="tab" data-tab="compare">Compare</button>
     <button role="tab" data-tab="proof">Proof</button>
@@ -14,7 +15,26 @@
   <span id="net" class="note">Runs offline. Synthetic benchmark data.</span>
 </header>
 
-<main id="command">
+<main id="home">
+  <section class="hero"><canvas id="hero_gl" aria-label="A simulated wildfire on the terrain, with six crews putting it out"></canvas><canvas id="hero_ov" aria-hidden="true"></canvas>
+    <div class="heroText"><h2>Find the fire you cannot see. Send crews where they can get back out.</h2>
+      <p>Fireline works out where a wildfire really is from late, missing and wrong readings. Then it tests every order before a crew moves.</p>
+      <div class="cta"><button class="primary" data-go="sim">Start a fire</button><button data-go="command">Open the Blackout</button></div></div>
+    <div class="heroStat"><div><span id="h_state"></span><b id="h_clock"></b></div><div><span>Burning</span><b id="h_burn"></b></div><div><span>Reached</span><b id="h_reach"></b></div><i id="h_bar"></i></div>
+  </section>
+  <section class="film reveal"><h2>How it works</h2><video id="h_film" controls preload="metadata" poster="film.jpg" src="film.mp4"></video></section>
+  <section class="feat reveal"><div><h2>Every sensor goes on trial</h2><p>Each source is judged by the other three. A faulty one is corrected, and you are told which.</p><button data-go="command">See the trial</button></div>
+    <svg viewBox="0 0 520 330" role="img" aria-label="Three sensors judge the fourth"><g class="beams"><path d="M110 70L400 165"/><path d="M110 165H400"/><path d="M110 260L400 165"/></g>
+      <g class="node"><circle cx="90" cy="70" r="24"/><g class="ic" transform="translate(90 70) scale(1)"><path d="M-8-6L8 6M8-6L-8 6"/><circle cx="-9" cy="-6.5" r="4"/><circle cx="9" cy="-6.5" r="4"/><circle cx="-9" cy="6.5" r="4"/><circle cx="9" cy="6.5" r="4"/></g><text x="90" y="118">Drone A</text></g><g class="node"><circle cx="90" cy="165" r="24"/><g class="ic" transform="translate(90 165) rotate(-35)"><path d="M-3-5H3V5H-3ZM-15-4H-6V4H-15ZM6-4H15V4H6Z"/></g><text x="90" y="213">Satellite</text></g><g class="node"><circle cx="90" cy="260" r="24"/><g class="ic" transform="translate(90 260)"><path d="M0 12V-2M-6 12H6M-5-7A7 7 0 0 1 5-7M-9-11A13 13 0 0 1 9-11"/></g><text x="90" y="308">Ground</text></g>
+      <g class="node bad"><circle class="halo" cx="420" cy="165" r="34"/><circle cx="420" cy="165" r="34"/><g class="ic" transform="translate(420 165) scale(1.4)"><path d="M-8-6L8 6M8-6L-8 6"/><circle cx="-9" cy="-6.5" r="4"/><circle cx="9" cy="-6.5" r="4"/><circle cx="-9" cy="6.5" r="4"/><circle cx="9" cy="6.5" r="4"/></g><text x="420" y="226">Drone B reads too hot</text></g></svg></section>
+  <section class="feat flip2 reveal"><svg viewBox="0 0 520 330" role="img" aria-label="The straight road crosses the fire, so a way round is chosen"><defs><radialGradient id="gf"><stop offset="0" stop-color="#ffe3c4"/><stop offset=".4" stop-color="#ff9d4d"/><stop offset="1" stop-color="#a4521a" stop-opacity="0"/></radialGradient></defs>
+      <ellipse class="blaze" cx="265" cy="165" rx="92" ry="74" fill="url(#gf)"/><path class="no" d="M60 165H452"/><path class="yes" d="M60 165C130 20 390 10 452 165"/><circle class="base" cx="60" cy="165" r="9"/><circle class="goal" cx="452" cy="165" r="15"/><circle class="mover" r="8"/></svg>
+    <div><h2>No road through the fire</h2><p>Each route and work spot is tested on imagined fires, with the wind turned four ways. If the straight road is unsafe, Fireline looks for a way round or keeps the crew back.</p><p id="h_safe" class="note"></p></div></section>
+  <section class="feat reveal"><div><h2>Less ground lost</h2><p>Same fires, same luck, crews leaving one hour late. Average hectares burned.</p><button data-go="compare">Compare all situations</button></div><div id="h_bars"></div></section>
+  <p class="note end">Team 245, Ooty Hacks 2026. Synthetic benchmark, not for use on real fires.</p>
+</main>
+
+<main id="command" hidden>
   <section class="side left">
     <div class="row"><label>Scenario <select id="sc"><option>CAL01</option><option>BLIND01</option><option>BLIND02</option></select></label></div>
     <div id="posture"></div>
@@ -85,4 +105,4 @@
   <p>Every strategy meets identical fires. Our planner cannot see that luck or any future wind change.</p>
   <label>Situation <select id="c_case"></select></label><div id="c_body"></div></main>
 <main id="proof" class="page" hidden></main>
-<script src="app.js"></script></body></html>
+<script src="scene.js"></script><script src="home.js"></script><script src="app.js"></script></body></html>

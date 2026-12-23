@@ -20,11 +20,11 @@ Adaption's own quality score rose from 6.0 to 8.2 out of 10 (grade C to B). Esti
 
 | Reader | 340 Adaption messages kept back | 30 messages not written by Adaption |
 |---|---|---|
-| Simple rules | 74% | 47% |
-| Model trained on our own wording | 81% | 63% |
-| Model trained on Adaption wording | 99% | 77% |
+| Simple rules | 74% | 53% |
+| Model trained on our own wording | 80% | 63% |
+| Model trained on Adaption wording | 98% | 77% |
 
-The first column is easier for the last model, because it learned from the same writer. The second column is the fairer test, but it is small and our AI assistant wrote those messages, not field staff.
+The first column is easier for the last model, because it learned from the same writer. The second column is the fairer test, but it is small, and our AI assistant wrote those messages, not field staff. We also fixed some reading rules after seeing which of them failed.
 
 **Limits.** Invented messages, not real reports. Hindi and Tamil use is light and has not been checked by native speakers. Messages our checker could not read were dropped, so the set is slightly too clean. No personal data. Never used in the Blackout forecasts.
 

@@ -1,0 +1,262 @@
+{
+ "fires": 108,
+ "all": {
+  "affected_now": {
+   "corrected": 0.0289,
+   "simulation": 0.0383,
+   "change_pct": -24.7468
+  },
+  "burning_now": {
+   "corrected": 0.0321,
+   "simulation": 0.0361,
+   "change_pct": -11.1273
+  },
+  "new_affected_3": {
+   "corrected": 0.025,
+   "simulation": 0.0273,
+   "change_pct": -8.6466
+  },
+  "new_affected_6": {
+   "corrected": 0.0378,
+   "simulation": 0.0453,
+   "change_pct": -16.7077
+  }
+ },
+ "never_seen_kinds": {
+  "affected_now": {
+   "corrected": 0.0327,
+   "simulation": 0.0408,
+   "change_pct": -20.055
+  },
+  "burning_now": {
+   "corrected": 0.034,
+   "simulation": 0.0369,
+   "change_pct": -7.8528
+  },
+  "new_affected_3": {
+   "corrected": 0.0265,
+   "simulation": 0.028,
+   "change_pct": -5.6733
+  },
+  "new_affected_6": {
+   "corrected": 0.04,
+   "simulation": 0.0456,
+   "change_pct": -12.3679
+  }
+ },
+ "kinds": {
+  "ordinary": {
+   "corrected": 0.0321,
+   "simulation": 0.0349,
+   "change_pct": -8.2333,
+   "failures_before": 1,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "dead_region": {
+   "corrected": 0.0327,
+   "simulation": 0.0361,
+   "change_pct": -9.3654,
+   "failures_before": 0,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "two_liars": {
+   "corrected": 0.0305,
+   "simulation": 0.0348,
+   "change_pct": -12.4008,
+   "failures_before": 0,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "three_liars": {
+   "corrected": 0.0354,
+   "simulation": 0.0384,
+   "change_pct": -7.9565,
+   "failures_before": 0,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "stuck_sensor": {
+   "corrected": 0.0377,
+   "simulation": 0.0422,
+   "change_pct": -10.6456,
+   "failures_before": 2,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "hot_ground": {
+   "corrected": 0.0273,
+   "simulation": 0.0302,
+   "change_pct": -9.8425,
+   "failures_before": 4,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "very_late": {
+   "corrected": 0.0323,
+   "simulation": 0.0361,
+   "change_pct": -10.4558,
+   "failures_before": 4,
+   "failures_after": 2,
+   "forecasts": 120
+  },
+  "few_packets": {
+   "corrected": 0.0378,
+   "simulation": 0.0508,
+   "change_pct": -25.4901,
+   "failures_before": 10,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "wind_lies": {
+   "corrected": 0.0302,
+   "simulation": 0.0332,
+   "change_pct": -8.7742,
+   "failures_before": 0,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "no_wind": {
+   "corrected": 0.0299,
+   "simulation": 0.0334,
+   "change_pct": -10.6154,
+   "failures_before": 8,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "turn_after": {
+   "corrected": 0.027,
+   "simulation": 0.0304,
+   "change_pct": -11.4151,
+   "failures_before": 7,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "embers": {
+   "corrected": 0.0358,
+   "simulation": 0.0454,
+   "change_pct": -21.2346,
+   "failures_before": 4,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "second_fire": {
+   "corrected": 0.0332,
+   "simulation": 0.0391,
+   "change_pct": -15.0488,
+   "failures_before": 0,
+   "failures_after": 0,
+   "forecasts": 120
+  },
+  "fast_fire": {
+   "corrected": 0.0254,
+   "simulation": 0.0471,
+   "change_pct": -46.0543,
+   "failures_before": 24,
+   "failures_after": 4,
+   "forecasts": 120
+  },
+  "slow_fire": {
+   "corrected": 0.0223,
+   "simulation": 0.0251,
+   "change_pct": -10.9802,
+   "failures_before": 22,
+   "failures_after": 6,
+   "forecasts": 120
+  },
+  "wrong_start": {
+   "corrected": 0.0302,
+   "simulation": 0.0329,
+   "change_pct": -8.2845,
+   "failures_before": 0,
+   "failures_after": 1,
+   "forecasts": 120
+  },
+  "other_equation": {
+   "corrected": 0.0246,
+   "simulation": 0.0274,
+   "change_pct": -10.1302,
+   "failures_before": 4,
+   "failures_after": 2,
+   "forecasts": 120
+  },
+  "everything": {
+   "corrected": 0.0321,
+   "simulation": 0.0444,
+   "change_pct": -27.6739,
+   "failures_before": 16,
+   "failures_after": 3,
+   "forecasts": 120
+  }
+ },
+ "fires_improved": {
+  "affected_now": 106,
+  "burning_now": 107,
+  "new_affected_3": 105,
+  "new_affected_6": 105
+ },
+ "overall_change_pct": -15.9,
+ "overall_change_pct_95": [
+  -19.7,
+  -12.5
+ ],
+ "cal01": {
+  "affected_now": {
+   "corrected": 0.0258,
+   "simulation": 0.0272,
+   "change_pct": -5.295
+  },
+  "burning_now": {
+   "corrected": 0.0342,
+   "simulation": 0.0349,
+   "change_pct": -2.027
+  },
+  "new_affected_3": {
+   "corrected": 0.0304,
+   "simulation": 0.0306,
+   "change_pct": -0.8701
+  },
+  "new_affected_6": {
+   "corrected": 0.0432,
+   "simulation": 0.0448,
+   "change_pct": -3.4904
+  }
+ },
+ "average_precision": {
+  "affected_now": {
+   "corrected": 0.968,
+   "simulation": 0.963
+  },
+  "burning_now": {
+   "corrected": 0.649,
+   "simulation": 0.592
+  },
+  "new_affected_3": {
+   "corrected": 0.389,
+   "simulation": 0.323
+  },
+  "new_affected_6": {
+   "corrected": 0.594,
+   "simulation": 0.499
+  }
+ },
+ "log_loss": {
+  "affected_now": {
+   "corrected": 0.0959,
+   "simulation": 0.1303
+  },
+  "burning_now": {
+   "corrected": 0.1015,
+   "simulation": 0.1187
+  },
+  "new_affected_3": {
+   "corrected": 0.0824,
+   "simulation": 0.0961
+  },
+  "new_affected_6": {
+   "corrected": 0.1192,
+   "simulation": 0.1494
+  }
+ }
+}

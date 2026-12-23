@@ -1,8 +1,8 @@
 """Orders under uncertainty: the Blackout belief drives the units.
 
 Many possible fires are drawn from the belief. Every candidate order is tried on all of them.
-- Safety gate   an order is refused if fire could reach the crew before it has finished and left,
-                under the present wind OR the wind turned by 90, 180 or 270 degrees.
+- Safety gate   an order is refused if fire could be on the crew's route or at its work spot before it has finished
+                and left, under the present wind OR the wind turned by 90, 180 or 270 degrees (see ops.py).
 - Posture       CONTAIN / PROTECT, from how many possible fires the plan actually stops.
 - Critical cell an unseen cell whose true state would change the order; its value is the expected
                 hectares saved by looking there first (value of one perfect look).
@@ -12,17 +12,8 @@ forecasts, which assume no firefighting.
 import numpy as np
 import torch
 from .engine import NEVER, masks
-from .ops import Operations, REACH, SET_MIN, State
+from .ops import LEAVE_MIN, MAX_RISK, SET_MIN, TURNS, Operations, State, length, rotate, stand_spot, rc
 from .preprocess import N
-
-TURNS = {"present wind": 0, "turned 90": 90, "reversed": 180, "turned 270": 270}
-MAX_RISK, LEAVE_MIN = .10, 10.0
-
-
-def rotate(w, deg):
-    a = np.radians(deg); c, s = float(np.cos(a)), float(np.sin(a))
-    return torch.stack([c * w[..., 0] - s * w[..., 1], s * w[..., 0] + c * w[..., 1]], -1)
-
 
 def draw_fires(st, cutoff, k, gen):
     """k possible fires from the regionally weighted belief, using each fire's weight where fires disagree."""
@@ -34,55 +25,38 @@ def draw_fires(st, cutoff, k, gen):
 
 
 class Commander(Operations):
-    def stand_cell(self, u, cell):
-        """Crews work from the near edge of the treated disc, on the side they came from."""
-        t = self.grid[cell]; d = self.home[u] - t
-        return (t + d / d.norm().clamp_min(1) * min(REACH, float(d.norm()))).round().long()
-
-    def fire_clock(self, arrival, burn, step, wind, gen, horizon=16):
-        """Arrival maps with no firefighting under each wind turn: {name: [k, N, N]}."""
-        out, k = {}, len(arrival)
-        for name, deg in TURNS.items():
-            a = arrival.clone()
-            for h in range(horizon):
-                self.e.step(a, step + h, rotate(wind, deg).expand(k, 2), burn, gen)
-            out[name] = a
-        return out
-
-    def safety(self, u, cell, step, clock):
-        r, c = self.stand_cell(u, cell)
-        travel = float((self.grid[cell] - self.home[u]).norm() * 100 / self.speed[u])
-        leave = step * 10 + travel + SET_MIN * float(self.capacity[u]) + LEAVE_MIN
-        ok, rows = True, {}
-        for name, a in clock.items():
-            t = a[:, r, c].float() * 10
-            risk = float((t <= leave).float().mean())
-            rows[name] = {"risk": round(risk, 3), "margin_min": None if float(t.quantile(.1)) > 9e4 else round(float(t.quantile(.1)) - leave)}
-            ok &= risk < MAX_RISK
-        return {"safe": ok, "arrive_min": round(travel), "leave_min": round(leave - step * 10), "checks": rows}
+    def safety(self, u, cell, step, A, B):
+        """Shortest safe route, and how close fire comes to the work spot under each wind."""
+        start = self.home[u].cpu().numpy().astype(float); via, risk = self.safe_route(u, start, cell, step * 10.0, A, B); w = -1 if via is None else via
+        r, c = stand_spot(start if w < 0 else rc(w), cell); travel = length(start, cell, w) / float(self.speed[u])
+        leave = step * 10 + travel + SET_MIN * float(self.capacity[u]) + LEAVE_MIN; rows = {}
+        for i, name in enumerate(TURNS):
+            t = np.where((A[i, :, r, c] + B[:, r, c]) * 10.0 > step * 10 + travel, A[i, :, r, c] * 10.0, 1e5); q = float(np.quantile(t, .1))     # ground already burnt out is no danger
+            rows[name] = {"risk": round(float(risk[i]), 3), "margin_min": None if q > 9e4 else round(q - leave)}
+        return {"safe": via is not None, "via": w, "arrive_min": round(travel), "leave_min": round(leave - step * 10), "checks": rows}
 
     @torch.no_grad()
     def plan(self, st, step, wind, seed=0, fires=96, horizon=18, tail=.2):
         d = self.e.device; gen = torch.Generator(d).manual_seed(900 + seed)
         w = torch.tensor(wind, dtype=torch.float32, device=d)[None]
         arrival, burn = draw_fires(st, step, fires, gen)
-        clock = self.fire_clock(arrival, burn, step, w[0], gen)
+        A, B = self.fire_clock(arrival, burn, step, w[0], gen), burn.cpu().numpy()
         z = lambda v=0.0: torch.full((fires, self.U), v, device=d)
         s = State(step, arrival, burn, torch.zeros_like(arrival, dtype=torch.bool), self.home.expand(fires, -1, -1).clone(),
-                  z(step * 10.0), torch.full((fires, self.U), -1, device=d), z(1e9), z(), z(), z(), torch.zeros_like(arrival, dtype=torch.bool))
+                  z(step * 10.0), torch.full((fires, self.U), -1, device=d), z(1e9), z(), z(), z(), torch.zeros_like(arrival, dtype=torch.bool), torch.full((fires, self.U), -1, device=d))
         luck = torch.rand(horizon, fires, N, N, device=d, generator=gen)
         burning, _ = masks(arrival, step, burn); p = burning.float().mean(0).flatten()
         orders, everyone = [], torch.arange(fires, device=d)
         for u in self.capacity.argsort(descending=True).tolist():
             cand, refused = self._places(s, u, w, p), []
-            checks = {c: self.safety(u, c, step, clock) for c in cand}
+            checks = {c: self.safety(u, c, step, A, B) for c in cand}
             refused = [c for c in cand if not checks[c]["safe"]]
             cand = [c for c in cand if checks[c]["safe"]] + [-1]; C = len(cand)
             r = s.expand(everyone.repeat(C))
             for i, c in enumerate(cand):
                 b = torch.arange(i * fires, (i + 1) * fires, device=d)
                 if c >= 0:
-                    self.order(r, u, b, torch.full((fires,), c, device=d))
+                    self.order(r, u, b, torch.full((fires,), c, device=d), checks[c]["via"])
                 else:
                     r.ready[b, u] = 1e9
             W = w.expand(C * fires, 2)
@@ -97,7 +71,7 @@ class Commander(Operations):
             m = max(1, int(tail * fires)); score = .5 * loss.mean(1) + .5 * loss.sort(1).values[:, -m:].mean(1)
             best = int(score.argmin()); cell = cand[best]
             if cell >= 0:
-                self.order(s, u, everyone, torch.full((fires,), cell, device=d))
+                self.order(s, u, everyone, torch.full((fires,), cell, device=d), checks[cell]["via"])
             else:
                 s.ready[:, u] = 1e9
             orders.append({"unit": self.names[u], "cell": cell, "score": round(float(score[best]), 1),
@@ -106,8 +80,11 @@ class Commander(Operations):
                            "refused_unsafe": [{"cell": c, **checks[c]} for c in refused[:3]],
                            "safety": checks.get(cell), "stopped": float(stopped[best]),
                            "critical": self._critical(loss, burning.flatten(1), p, cand, best)})
-        stop = orders[-1]["stopped"]
-        return {"posture": "CONTAIN" if stop >= .5 else "PROTECT", "chance_fire_stopped": round(stop, 2), "orders": orders}
+        stop = orders[-1]["stopped"]; after = (r.arrival < NEVER).sum((1, 2)).view(C, fires)[best].float().mean()
+        r = s.expand(everyone); r.target[:] = -1; r.ready[:] = 1e9                    # the same fires with nobody sent
+        for h in range(horizon): self.spread(r, w.expand(fires, 2), luck[h])
+        saved = float((r.arrival < NEVER).sum((1, 2)).float().mean() - after)
+        return {"saved_ha": round(saved), "posture": "CONTAIN" if stop >= .5 else "PROTECT", "chance_fire_stopped": round(stop, 2), "orders": orders}
 
     def _places(self, s, u, w, p, k=7):
         v = self.threat_map(s, w.expand(len(s.arrival), 2)).mean(0)

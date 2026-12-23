@@ -42,21 +42,50 @@ def make(n, seed):
     return pd.DataFrame(rows).drop_duplicates("message")
 
 
+SHORT = {"ne": "north-east", "nw": "north-west", "se": "south-east", "sw": "south-west", "n": "north", "s": "south", "e": "east", "w": "west"}
+NUM = {"one": 1, "an": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
+
+
+def tidy(msg):
+    """Lower case, with directions, distances and spoken times written in one standard way."""
+    m = re.sub(r"\b(north|south)[ -]?(east|west)\b", r"\1-\2", str(msg).lower())
+    m = re.sub(r"(\d\s*(?:km|m|metres|meters)\s+)(ne|nw|se|sw|n|s|e|w)\b", lambda x: x[1] + SHORT[x[2]], m)
+    m = re.sub(r"\bhalf (?:an )?hour\b", "30 min", m); m = re.sub(r"\b(?:an|one|1) and a half hours?\b|\b(?:an|one|1) hour and a half\b", "90 min", m)
+    m = re.sub(r"\b(" + "|".join(NUM) + r")\b(?=\s*(?:-\s*)?(?:hours?|hrs?|min|mins|minutes?)\b)", lambda x: str(NUM[x[1]]), m)
+    return re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ghante|ghanta)\b(?:\s*(?:and\s*)?(\d+)\s*(?:mins?|minutes?))?", lambda x: f"{round(float(x[1]) * 60) + int(x[2] or 0)} min", m)
+
+
+def minutes(m):
+    """Minutes ago; 0 when no time is given, None when the time cannot be used (a clock time, or minutes in the future)."""
+    if re.search(r"(?<!\d)-\s?\d+\s*min|\bin \d+\s*min|\b\d{1,2}:\d{2}\b|\b\d{1,2}\s?(?:am|pm)\b", m): return None
+    t = re.search(r"(\d+)\s*(?:min|minute)", m); return int(t[1]) if t else 0
+
+
+def says_fire(m):
+    """True for 'no smoke but big flames' and 'fire is not out', where a 'no' does not belong to the fire."""
+    fire = r"(?:flames?|fire|aag|thee|neruppu)"
+    if re.search(r"\b(?:fire|flames?|it)(?: is| are|'s)? (?:still )?not (?:yet )?(?:out|over|finished|under control)|\bnot out yet|still burning", m): return True
+    kept = re.sub(rf"\bno (?:more |sign of |signs of |visible |active )*(?:smoke|{fire})(?:(?:,| or| and| nor)? (?:no )?(?:smoke|{fire}))*|\bnot (?:burning|on fire)|nothing burning", " ", m)
+    return bool(re.search(r"\bno\b", m) and re.search(rf"\bbut\b.*\b{fire}|\b{fire}.*\bbut no\b", kept if "but no" not in m else m))
+
+
 def parse(msg):
     """Offline rule parser, the default. Returns None for anything it cannot place on the map."""
-    m, B = msg.lower(), bases(); x = re.search(r"\bc\s?(\d{4})\b", m); cell = int(x[1]) if x else None
+    m, B = tidy(msg), bases()
+    if len(set(re.findall(r"\bc\s?(\d{4})\b", m))) > 1: return None                    # two places: a person must decide which
+    x = re.search(r"\bc\s?(\d{4})\b", m); cell = int(x[1]) if x else None
     if cell is None:
         x = re.search(r"([\d.]+)\s*(km|m|metres|meters)\s+(north-east|north-west|south-east|south-west|north|south|east|west)\s+(?:of|from)\s+(u[1-6])", m)
         if x:
             k = float(x[1]) * (10 if x[2] == "km" else .01) / (np.sqrt(2) if "-" in x[3] else 1); b, d = B[x[4].upper()], DIRS8[x[3]]
             r, c = b // N + round(d[0] * k), b % N + round(d[1] * k); cell = r * N + c if 0 <= r < N and 0 <= c < N else None
     if cell is None or cell >= N * N: return None
-    t = re.search(r"(\d+)\s*(?:min|minute)", m)
-    o = ("burnt" if re.search(r"ash|burnt|blackened|fire is out", m) else "clear" if re.search(r"\bno (fire|smoke|flames)|nothing|all clear", m)
+    ago = minutes(m)
+    o = ("burnt" if re.search(r"ash|burnt|blackened|fire is out", m) else "flames" if says_fire(m) else "clear" if re.search(r"\bno (fire|smoke|flames)|nothing|all clear", m)
          else "flames" if re.search(r"flame|fire|burning", m) else "smoke" if re.search(r"smoke|haze", m) else None)
     if o is None: return None
     c = "low" if re.search(r"not sure|hard to see|wrong|maybe|might", m) else "high" if re.search(r"confirmed|clearly|definitely", m) else "medium"
-    return {"cell": f"C{cell:04d}", "minutes_ago": int(t[1]) if t else 0, "observation": o, "confidence": c}
+    return {"cell": f"C{cell:04d}", "minutes_ago": ago, "observation": o, "confidence": c}
 
 
 def score(d):

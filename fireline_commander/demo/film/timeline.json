@@ -1,0 +1,249 @@
+{
+ "scenes": [
+  {
+   "name": "spark",
+   "start": 0.0,
+   "length": 8.35,
+   "say": [
+    [
+     0.55,
+     1.45,
+     "It starts with one spark."
+    ],
+    [
+     2.26,
+     3.48,
+     "Twelve hours later, more than three thousand hectares are gone."
+    ]
+   ]
+  },
+  {
+   "name": "blind",
+   "start": 8.35,
+   "length": 9.554,
+   "say": [
+    [
+     0.55,
+     1.174,
+     "You have six crews."
+    ],
+    [
+     1.984,
+     1.575,
+     "And you cannot trust what you see."
+    ],
+    [
+     3.82,
+     1.355,
+     "Readings arrive late."
+    ],
+    [
+     5.435,
+     1.15,
+     "Some never arrive."
+    ],
+    [
+     6.845,
+     1.699,
+     "Some sensors are simply wrong."
+    ]
+   ]
+  },
+  {
+   "name": "title",
+   "start": 17.904,
+   "length": 5.264,
+   "say": [
+    [
+     0.55,
+     1.104,
+     "This is Fireline."
+    ]
+   ]
+  },
+  {
+   "name": "possible",
+   "start": 23.168,
+   "length": 9.927,
+   "say": [
+    [
+     0.55,
+     1.88,
+     "First, it finds the hidden fire."
+    ],
+    [
+     2.69,
+     6.227,
+     "It imagines two thousand possible fires, and keeps the ones that fit the readings that have really arrived."
+    ]
+   ]
+  },
+  {
+   "name": "truth",
+   "start": 33.094,
+   "length": 6.891,
+   "say": [
+    [
+     0.55,
+     1.669,
+     "Orange is Fireline's answer."
+    ],
+    [
+     2.479,
+     1.902,
+     "The white line is the real fire."
+    ]
+   ]
+  },
+  {
+   "name": "trial",
+   "start": 39.985,
+   "length": 11.313,
+   "say": [
+    [
+     0.55,
+     3.102,
+     "Every sensor goes on trial, judged by the other three."
+    ],
+    [
+     3.912,
+     1.507,
+     "This drone reads too hot."
+    ],
+    [
+     5.679,
+     1.895,
+     "The ground sensors read too cold."
+    ],
+    [
+     7.834,
+     2.469,
+     "Fireline corrects them, and tells you which."
+    ]
+   ]
+  },
+  {
+   "name": "routes",
+   "start": 51.298,
+   "length": 14.386,
+   "say": [
+    [
+     0.55,
+     0.997,
+     "Then, it plans."
+    ],
+    [
+     1.807,
+     4.586,
+     "Every order is tested on imagined futures, with the wind turned four ways."
+    ],
+    [
+     6.653,
+     6.723,
+     "If fire could catch the crew, on the road or at work, the order is refused, and Fireline looks for a way round."
+    ]
+   ]
+  },
+  {
+   "name": "run",
+   "start": 65.684,
+   "length": 10.199,
+   "say": [
+    [
+     0.55,
+     2.284,
+     "A person approves, and the crews move in."
+    ],
+    [
+     3.094,
+     4.094,
+     "They put out the edge, cut lines ahead of it, and the fire runs out of ground."
+    ]
+   ]
+  },
+  {
+   "name": "bars",
+   "start": 75.883,
+   "length": 14.23,
+   "say": [
+    [
+     0.55,
+     5.621,
+     "On the same fires, with crews an hour late, a simple rule lost about two thousand hectares."
+    ],
+    [
+     6.431,
+     2.329,
+     "Fireline lost about two hundred and forty."
+    ],
+    [
+     9.02,
+     3.199,
+     "And fire met a crew in about one of every hundred orders."
+    ]
+   ]
+  },
+  {
+   "name": "message",
+   "start": 90.112,
+   "length": 10.669,
+   "say": [
+    [
+     0.55,
+     3.387,
+     "People can report too, even in mixed Hindi or Tamil."
+    ],
+    [
+     4.197,
+     5.461,
+     "Adaption wrote two thousand practice messages, and a small offline model learned to read them."
+    ]
+   ]
+  },
+  {
+   "name": "break",
+   "start": 100.781,
+   "length": 10.92,
+   "say": [
+    [
+     0.55,
+     2.999,
+     "We also invented a hundred and eight fires to break it."
+    ],
+    [
+     3.809,
+     2.82,
+     "When six crews cannot win, Fireline says so."
+    ],
+    [
+     6.889,
+     3.02,
+     "And it shows what would: more crews, or an earlier start."
+    ]
+   ]
+  },
+  {
+   "name": "end",
+   "start": 111.701,
+   "length": 9.318,
+   "say": [
+    [
+     0.55,
+     0.806,
+     "Fireline."
+    ],
+    [
+     1.616,
+     1.212,
+     "Find the hidden fire."
+    ],
+    [
+     3.088,
+     1.22,
+     "Keep the crews out of it."
+    ]
+   ]
+  }
+ ],
+ "length": 121.019
+}

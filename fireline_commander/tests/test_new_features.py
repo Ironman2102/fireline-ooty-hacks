@@ -68,3 +68,32 @@ def test_standby_points_are_only_used_when_asked():
     q = dict(cells=[2015], strategy="trained_rule", wind_ms=6, wind_from=90, turn=0, success=1, world=3, delay=0)
     a, b = simulate(q), simulate(q | {"standby": True}); home = [[0, 0], [0, 63], [63, 0], [63, 63], [0, 32], [32, 0]]
     assert [u[:2] for u in a["units"][0]] == home and [u[:2] for u in b["units"][0]] != home
+
+
+@pytest.mark.parametrize("text,want", [("no smoke but big flames at C2015", ("flames", 0)), ("fire is not out at C2015", ("flames", 0)), ("There is NO fire at C2015", ("clear", 0)),
+    ("Fire at C2015 1 hour ago", ("flames", 60)), ("Smoke 1.2 km north of U5 base two hours ago", ("smoke", 120)), ("smoke at C2015 half an hour ago", ("smoke", 30)), ("Fire at C2015 at 14:30", ("flames", None)),
+    ("My cat is at C2015", None), ("fire at C2015 and C1000", None), ("Fire at C9999", None), ("C2015", None)])
+def test_awkward_messages(text, want):
+    from fireline.message_model import read
+    r = read(text); assert r is None if want is None else (r["observation"], r["minutes_ago"]) == want
+
+def test_dashboard_refuses_numbers_that_are_not_numbers():
+    from fireline.server import setup
+    q = dict(strategy="threat_rule", cells=[2015], wind_from=90, wind_ms=6, turn=0, delay=0, success=1, world=3)
+    for bad in (dict(wind_ms=float("nan")), dict(wind_from=float("inf")), dict(world="abc")):
+        with pytest.raises(AssertionError): setup(q | bad)
+
+
+def test_film_can_be_skipped_and_nothing_outside_web_is_served(tmp_path):
+    import threading, urllib.error, urllib.request
+    from functools import partial
+    from http.server import ThreadingHTTPServer
+    from fireline.server import Handler
+    (tmp_path / "web").mkdir(); (tmp_path / "web/a.mp4").write_bytes(bytes(range(200))); (tmp_path / "secret.mp4").write_bytes(b"x" * 50)
+    s = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(tmp_path / "web"))); threading.Thread(target=s.serve_forever, daemon=True).start()
+    get = lambda path, r: urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{s.server_port}{path}", headers={"Range": r}))
+    x = get("/a.mp4", "bytes=150-"); assert x.status == 206 and x.read() == bytes(range(150, 200)); assert get("/a.mp4", "bytes=3-5").read() == bytes([3, 4, 5])
+    for path, r, code in (("/a.mp4", "bytes=500-", 416), ("/../secret.mp4", "bytes=0-", 404)):
+        try: get(path, r); assert False
+        except urllib.error.HTTPError as e: assert e.code == code
+    s.shutdown()

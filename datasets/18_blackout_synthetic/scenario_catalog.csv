@@ -1,0 +1,19 @@
+scenario_id,kind,meaning,used_in_training,initial_ignition_cell,cells_reached_by_step_72,faults
+SYN90000,ordinary,"Different fire, wind and sensors, nothing special",True,C2575,2754,"{'DRONE_B': {'bias': -0.18, 'start': 20, 'last': 41}}"
+SYN90001,dead_region,All sensors go silent over part of the map,True,C2015,3353,"{'DRONE_B': {'bias': 0.3, 'start': 28, 'last': 47}, 'GROUND_A': {'bias': -0.13, 'start': 29, 'last': 61}}"
+SYN90002,two_liars,Two sources report the same false reading in the same place,True,C1773,3822,"{'SAT_A': {'bias': 0.23, 'start': 13, 'last': 46}, 'DRONE_A': {'bias': 0.23, 'start': 13, 'last': 46}}"
+SYN90003,three_liars,Three of the four sources are wrong in the same place,False,C1635,3698,"{'GROUND_A': {'bias': 0.22, 'start': 11, 'last': 34}, 'DRONE_B': {'bias': 0.22, 'start': 11, 'last': 34}, 'DRONE_A': {'bias': 0.22, 'start': 11, 'last': 34}}"
+SYN90004,stuck_sensor,One source repeats almost the same value everywhere,False,C2015,3558,"{'GROUND_A': {'bias': 0.33, 'start': 40, 'last': 74}, 'DRONE_A': {'bias': None, 'start': 32, 'last': 72}}"
+SYN90005,hot_ground,Patches of unburnt ground look warm to every sensor,False,C2015,3786,"{'GROUND_A': {'bias': -0.18, 'start': 27, 'last': 43}, 'DRONE_A': {'bias': -0.15, 'start': 30, 'last': 61}}"
+SYN90006,very_late,Packets take about three times longer to arrive,True,C2835,2448,"{'GROUND_A': {'bias': 0.29, 'start': 28, 'last': 42}, 'SAT_A': {'bias': -0.13, 'start': 46, 'last': 80}}"
+SYN90007,few_packets,Four of every five thermal packets are lost,True,C1388,2380,"{'DRONE_B': {'bias': 0.29, 'start': 28, 'last': 40}, 'SAT_A': {'bias': -0.16, 'start': 11, 'last': 38}}"
+SYN90008,wind_lies,Four in ten weather stations report a wrong wind,True,C2015,3175,"{'DRONE_B': {'bias': 0.25, 'start': 38, 'last': 64}}"
+SYN90009,no_wind,Weather packets stop part way through,True,C1190,3428,"{'GROUND_A': {'bias': -0.25, 'start': 22, 'last': 37}, 'SAT_A': {'bias': 0.19, 'start': 43, 'last': 66}}"
+SYN90010,turn_after,"The wind turns just after a checkpoint, so nobody can see it coming",True,C2015,3860,"{'DRONE_A': {'bias': 0.31, 'start': 32, 'last': 56}}"
+SYN90011,embers,Embers start new fires 300 to 800 m downwind,False,C3163,3256,{}
+SYN90012,second_fire,A second fire starts that nobody reported,True,C1069,3397,"{'DRONE_B': {'bias': 0.31, 'start': 30, 'last': 68}}"
+SYN90013,fast_fire,The fire spreads much faster than our equation says,True,C2015,3847,{}
+SYN90014,slow_fire,The fire spreads much slower than our equation says,True,C2015,928,"{'DRONE_B': {'bias': -0.16, 'start': 10, 'last': 27}, 'DRONE_A': {'bias': -0.19, 'start': 11, 'last': 25}}"
+SYN90015,wrong_start,The reported starting place is 300 to 600 m wrong,False,C1107,2625,{}
+SYN90016,other_equation,Spread follows a different published style of equation,True,C2015,1971,"{'DRONE_A': {'bias': -0.33, 'start': 6, 'last': 19}, 'DRONE_B': {'bias': -0.15, 'start': 22, 'last': 37}}"
+SYN90017,everything,Several of these at once,True,C1066,3169,"{'DRONE_A': {'bias': -0.21, 'start': 33, 'last': 65}, 'GROUND_A': {'bias': -0.21, 'start': 33, 'last': 65}}"

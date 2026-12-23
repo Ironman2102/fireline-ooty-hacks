@@ -11,9 +11,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from .preprocess import REPORTS, ROOT
-from .reports_text import FIELDS, OUT, make, parse, to_adaption, verify
+from .reports_text import FIELDS, OUT, W_ASH, W_FIRE, W_NONE, W_SMOKE, make, parse, says_fire, tidy, to_adaption, verify
 
-FILE, WORDS = ROOT / "models/messages.joblib", {"five": 5, "ten": 10, "fifteen": 15, "twenty": 20, "thirty": 30, "half an hour": 30, "half hour": 30, "forty": 40, "an hour": 60, "one hour": 60}
+FILE = ROOT / "models/messages.joblib"
+SEEN = "|".join((W_FIRE, W_ASH, W_SMOKE, W_NONE, r"spark|quiet|ember|glow|blaze|\blit\b|\bhot\b|orange|\bout\b|आग|धुआ|தீ|புகை"))
 _model = None
 
 
@@ -23,10 +24,7 @@ def clean(m):
 
 
 def place_time(m):
-    low = str(m).lower()
-    for k, v in WORDS.items():
-        low = re.sub(rf"\b{k}\b(?! ?%)", f"{v} min" if "hour" in k else str(v), low)
-    r = parse(low + " smoke") or {}                                     # any sighting word lets the rules return place and time
+    r = parse(tidy(m) + " smoke") or {}                                    # any sighting word lets the rules return place and time
     return {"cell": r.get("cell"), "minutes_ago": r.get("minutes_ago")}
 
 
@@ -44,12 +42,15 @@ def read(m, model=None):
             _model = joblib.load(FILE)
         model = _model
     r = place_time(m)
-    if r["cell"] is None:
+    if r["cell"] is None or not re.search(SEEN, str(m).lower()):           # no place, two places, or nothing about a fire
         return None
     if model is None:
         return parse(m)
     p = {f: model[f].predict_proba([str(m)])[0] for f in model}
-    return r | {f: str(model[f].classes_[p[f].argmax()]) for f in model} | {"model_certainty": round(float(min(q.max() for q in p.values())), 2)}
+    out = r | {f: str(model[f].classes_[p[f].argmax()]) for f in model} | {"model_certainty": round(float(min(q.max() for q in p.values())), 2)}
+    if says_fire(tidy(m)) and out["observation"] != "flames":              # never let a "no" hide a fire
+        out.update(observation="flames", model_certainty=min(out["model_certainty"], .5))
+    return out
 
 
 def score(d, reader):

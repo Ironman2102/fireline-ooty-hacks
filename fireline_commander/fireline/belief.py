@@ -104,13 +104,13 @@ def evidence(packets, cutoff, sensor, faults=None, burn=BURN_STEPS):
     """[N*N, cutoff + 2] log-likelihood table; the last column means 'not reached by the cutoff'."""
     p = usable(packets, cutoff)
     ll, e, cell = packet_loglik(p, sensor, faults), p.event_step.to_numpy(), p.cell.to_numpy()
-    k, tabs = np.arange(len(p)), []
+    tabs, w = [], cutoff + 2
+    # Each reading is a step function of the arrival step s: burnt (s <= e-d), burning (e-d < s <= e), unburnt (s > e).
+    # Adding only the jumps and summing along s once gives the same table much faster than looping over s.
+    add = lambda col, v: np.bincount(cell * w + col, weights=v, minlength=N * N * w)
+    late = add(np.zeros(len(p), int), ll[:, 2]) + add(e + 1, ll[:, 0] - ll[:, 1])
     for d in burn:
-        L = np.zeros((N * N, cutoff + 2))
-        for s in range(cutoff + 2):
-            arrive = s if s <= cutoff else NEVER
-            np.add.at(L[:, s], cell, ll[k, np.where(e < arrive, 0, np.where(e < arrive + d, 1, 2))])
-        tabs.append(L)
+        tabs.append((late + add(np.maximum(e - d + 1, 0), ll[:, 1] - ll[:, 2])).reshape(N * N, w).cumsum(1))
     return np.logaddexp.reduce(tabs, 0) - np.log(len(burn))
 
 
@@ -130,10 +130,12 @@ def put_on_trial(engine, packets, wind, cutoff, sensor, start_cell, rounds=2, me
     p, faults, verdict = usable(packets, cutoff), {}, {}
     for _ in range(rounds):
         verdict = {}
+        # the four "everyone except this source" beliefs are simulated together: same method, far fewer GPU calls
+        others = np.stack([evidence(packets[packets.source_id != s], cutoff, sensor, faults) for s in SOURCES])
+        st = reconstruct(engine, others, wind, cutoff, start_cell, members=members, **kw)
         for i, s in enumerate(SOURCES):
-            x = p[p.source_id == s]
-            others = evidence(packets[packets.source_id != s], cutoff, sensor, faults)
-            belief = np.log(phase_belief(reconstruct(engine, others, wind, cutoff, start_cell, members=members, **kw), x))
+            x, mine = p[p.source_id == s], slice(i * members, (i + 1) * members)
+            belief = np.log(phase_belief({k: st[k][mine] for k in ("arrival", "weight", "burn")}, x))
             mix = lambda bias: np.logaddexp.reduce(belief + sensor.density(i, bias)[:, heat_bin(x.heat)].T, 1)
             h0 = mix(0.0)
             verdict[s] = scan(x.cell.to_numpy() // N, x.cell.to_numpy() % N, x.event_step.to_numpy(),
@@ -177,9 +179,12 @@ def _regional(x, radius):
 
 def reconstruct(engine, L, wind, cutoff, start_cell, members=512, burn=BURN_STEPS, bias=0.0, wind_gain=1.0,
                 wind_sd=0.6, bias_sd=0.0, guide=1.0, hold=0.03, radius=4, temper=0.3, seed=0, moist=None):
+    """L: one evidence table, or a stack of G tables, which gives G separate groups of `members` fires each."""
     dev = engine.device
     gen = torch.Generator(dev).manual_seed(seed)
-    ev = torch.tensor(L, dtype=torch.float32, device=dev).T.reshape(cutoff + 2, N, N) * guide
+    L = np.asarray(L)[None] if np.ndim(L) == 2 else np.asarray(L)
+    G, each, members = len(L), members, members * len(L)
+    ev = torch.tensor(L, dtype=torch.float32, device=dev).permute(2, 0, 1).reshape(cutoff + 2, G, N, N) * guide
     V = ev.clone()                                     # V[s]: value of being unburnt just before step s
     for s in range(cutoff, 0, -1):
         V[s] = torch.logaddexp(np.log(hold) + ev[s], np.log1p(-hold) + V[s + 1])
@@ -195,15 +200,16 @@ def reconstruct(engine, L, wind, cutoff, start_cell, members=512, burn=BURN_STEP
     for s in range(cutoff):
         lam = engine.hazard(a, s, w[s] + drift, burn_steps, bias=bias + m[s], wind_gain=wind_gain)
         p = -torch.expm1(-lam)
-        yes, no = torch.log(p.clamp_min(1e-12)) + ev[s + 1], -lam + V[s + 2 if s + 1 < cutoff else cutoff + 1]
+        own = lambda x: x.repeat_interleave(each, 0) if G > 1 else x                # each group reads its own table
+        yes, no = torch.log(p.clamp_min(1e-12)) + own(ev[s + 1]), -lam + own(V[s + 2 if s + 1 < cutoff else cutoff + 1])
         total = torch.logaddexp(yes, no)
         free = a == NEVER
-        logw += torch.where(free, total - V[s + 1], 0.0)
+        logw += torch.where(free, total - own(V[s + 1]), 0.0)
         a[free & (lam > 0) & (torch.rand(p.shape, device=dev, generator=gen) < torch.exp(yes - total))] = s + 1
     local = _regional(logw, radius) * temper
-    weight = torch.softmax(local, 0)
+    weight = torch.softmax(local.view(G, each, N, N), 1).view(members, N, N)
     return {"arrival": a, "weight": weight, "drift": drift, "bias": bias, "burn": burn_steps, "gen": gen,
-            "ess": float((1 / (weight ** 2).sum(0)).median())}
+            "ess": float((G / (weight ** 2).sum(0)).median())}
 
 
 def forecast(engine, st, wind, cutoff, wind_gain=1.0, turn_chance=0.02, horizons=(3, 6), moist=None):

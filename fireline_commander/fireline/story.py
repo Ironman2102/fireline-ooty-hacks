@@ -54,9 +54,10 @@ def disputes(p, st, cutoff, top=6):
 def scenario(sc):
     b = Blackout(); c = Commander(b.engine); full, runs, frames = SensorModel(), {}, []
     for q in FRAMES + [72]:
-        f, st, w = b.run(sc, q, SensorModel(exclude_cutoff=q) if sc == "CAL01" and q in CHECKPOINTS else full, members=1024)
+        sen = SensorModel(exclude_cutoff=q) if sc == "CAL01" and q in CHECKPOINTS else full
+        f, st, w = b.run(sc, q, sen, members=1024); f = b.correct(sc, q, sen, f, st, w)
         if q in CHECKPOINTS:                                 # show exactly what is in the submitted forecasts
-            f = b.average(sc, q, SensorModel(exclude_cutoff=q) if sc == "CAL01" else full)[0]
+            f = b.average(sc, q, sen)[0]
         runs[q] = (f, {k: v for k, v in st.items() if k != "future"}, w)
     T = b.thermal[b.thermal.scenario_id == sc]
     for q in FRAMES:
@@ -83,18 +84,18 @@ def scenario(sc):
 def replay(o, strategy, world, cells, wind, delay=0, steps=72, **kw):
     """One fire, compact: when each cell caught, went out or became fire line, and where units were."""
     rec, log = [], []
-    k = o.run(strategy, [world], cells, wind, steps=steps, record=rec, dispatch_from=delay, log=log if strategy == "optimised" else None, **kw)
+    k = o.run(strategy, [world], cells, wind, steps=steps, record=rec, dispatch_from=delay, audit=True, log=log if strategy == "optimised" else None, **kw)
     last = rec[-1]; line, out = np.full((N, N), 255), np.full((N, N), 255); units = []
     for s in rec:
         x = s.blocked[0].cpu().numpy(); line[x & (line == 255)] = s.step
         dead = ((s.arrival[0] <= s.step) & ~o.burning(s)[0]).cpu().numpy(); out[dead & (out == 255)] = s.step
         units.append([[*map(int, s.pos[0, u].tolist()), int(s.target[0, u]), round(min(float(s.done[0, u]), 9999)), round(float(s.ready[0, u])), round(float(s.km[0, u]), 1),
-                       int(s.trips[0, u])] for u in range(o.U)])
+                       int(s.trips[0, u]), int(s.via[0, u])] for u in range(o.U)])
     a = last.arrival[0].cpu().numpy(); b64 = lambda x: base64.b64encode(np.minimum(x, 255).astype(np.uint8).tobytes()).decode()
     r = k.iloc[0].to_dict(); r["contained_min"] = None if pd.isna(r["contained_min"]) else float(r["contained_min"])
     return {"arrival": b64(a), "out": b64(out), "line": b64(line), "units": units, "names": o.names, "steps": len(rec),
             "result": {k2: (v if isinstance(v, (str, type(None))) else round(float(v), 1)) for k2, v in r.items()},
-            "orders": [{"step": x["step"], "unit": x["unit"], "cell": x["cell"]} for x in log]}
+            "orders": [{"step": x["step"], "unit": x["unit"], "cell": x["cell"], "via": x["via"]} for x in log]}
 
 
 def static():
@@ -115,11 +116,12 @@ def static():
     ex *= e.burnable.cpu().numpy(); vul = ig * ex
     n = lambda x: pack(x / x.max())
     cmp_ = {c: pd.read_csv(REPORTS / f"compare_{c}.csv").to_dict("records") for c in CASES if (REPORTS / f"compare_{c}.csv").exists()}
-    d = {"elevation": pack((t.elevation_m - t.elevation_m.min()) / np.ptp(t.elevation_m)), "elevation_range": [float(t.elevation_m.min()), float(t.elevation_m.max())],
+    first = replay(Operations(e), "optimised", 3, [2015], np.repeat([[-6.0, 0.0]], 73, 0), 3) | {"wind": np.repeat([[-6.0, 0.0]], 73, 0).tolist()}     # shown when the page opens
+    d = {"first": first, "elevation": pack((t.elevation_m - t.elevation_m.min()) / np.ptp(t.elevation_m)), "elevation_range": [float(t.elevation_m.min()), float(t.elevation_m.max())],
          "fuel": pack(t.fuel_density), "moisture": pack(t.fuel_moisture / .4), "cover": [["forest", "grass", "shrub", "rock"].index(x) for x in t.land_cover],
          "ignition": n(ig), "exposure": n(ex), "exposure_max_ha": float(ex.max()), "vulnerable": n(vul), "average_day_risk": float(base),
          "units": load_units().drop(columns="start_cell").to_dict("records"), "compare": cmp_,
-         "standby": json.loads((REPORTS / "standby.json").read_text()), "field": json.loads((REPORTS / "field_reports.json").read_text()), "stress": json.loads((REPORTS / "stress.json").read_text()), "limits": json.loads((REPORTS / "limits.json").read_text()),
+         "standby": json.loads((REPORTS / "standby.json").read_text()), "field": json.loads((REPORTS / "field_reports.json").read_text()), "hard": json.loads((REPORTS / "hard_tests.json").read_text()), "stress": json.loads((REPORTS / "stress.json").read_text()), "limits": json.loads((REPORTS / "limits.json").read_text()),
          "scores": pd.read_csv(REPORTS / "blackout_cal01_scores.csv").to_dict("records"),
          "ignition_model": json.loads((REPORTS / "ignition_model.json").read_text()), "risk_model": json.loads((REPORTS / "ignition_risk.json").read_text()),
          "quality": json.loads((REPORTS / "data_quality.json").read_text())}

@@ -51,10 +51,10 @@
   "new_affected_6": 11
  },
  "fires_better_than_trusting": {
-  "affected_now": 6,
+  "affected_now": 7,
   "burning_now": 5,
-  "new_affected_3": 6,
-  "new_affected_6": 5
+  "new_affected_3": 7,
+  "new_affected_6": 6
  },
  "faults_found": [
   40,

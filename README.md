@@ -4,7 +4,10 @@ Team 245, Ooty Hacks 2026. Mission 1 (The Fireline) and the bonus mission (The B
 
 Fireline finds a wildfire it cannot fully see, says which sensor is wrong, and sends crews only where they can get back out.
 
-- **Video (2 minutes):** [`fireline_commander/demo/demo_video.mp4`](fireline_commander/demo/demo_video.mp4)
+[![Watch the film](fireline_commander/web/film.jpg)](fireline_commander/web/film.mp4)
+
+- **Film (2 minutes):** [`fireline_commander/web/film.mp4`](fireline_commander/web/film.mp4)
+- **Slides:** [`fireline_commander/demo/slides.pdf`](fireline_commander/demo/slides.pdf)
 - **Methods, results and limits:** [`fireline_commander/README.md`](fireline_commander/README.md)
 - **Blind forecasts for The Blackout:** [`fireline_commander/outputs/blind_predictions.csv`](fireline_commander/outputs/blind_predictions.csv)
 - **How we used Adaption:** [`fireline_commander/adaption/DATA_CARD.md`](fireline_commander/adaption/DATA_CARD.md)

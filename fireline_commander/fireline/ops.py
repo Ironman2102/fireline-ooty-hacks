@@ -6,6 +6,11 @@ Assumptions (the brief does not define these; each is a setting)
 - A deployment treats cells within REACH of its target: burning cells are put out first, then the most
   threatened unburnt cells become fire line. Each cell treatment works with probability `success` (1.0 = upper bound).
 - A unit on its way is committed; it cannot be redirected.
+- A crew works from the near edge of the treated area, on the side it came from, and waits there afterwards.
+
+Safety (our planner only): an order is refused if, in 10% or more of imagined fires, fire would be on the route while the
+crew passes or at its work spot before it has finished and left. This is checked for the present wind and for the wind
+turned by 90, 180 and 270 degrees. If the straight route is unsafe, longer routes round the fire are tried.
 
 Fairness: the luck of world w is a fixed random number for every (step, cell). Every strategy meets the
 same luck. The optimiser plans on DIFFERENT random numbers and assumes the present wind persists, so it
@@ -22,7 +27,49 @@ from .preprocess import CLEAN, RAW, ROOT, N
 MODELS = ROOT / "models"
 
 SET_MIN, REACH = 1.0, 3
+TURNS = {"present wind": 0, "turned 90": 90, "reversed": 180, "turned 270": 270}
+MAX_RISK, LEAVE_MIN = .10, 10.0
+DETOURS = (0, 6, -6, 12, -12, 20, -20, 28, -28)      # cells to the side of the straight line
 STRATEGIES = ("no_action", "nearest_fire", "threat_rule", "trained_rule", "optimised")
+
+
+def rotate(w, deg):
+    a = np.radians(deg); c, s = float(np.cos(a)), float(np.sin(a))
+    return torch.stack([c * w[..., 0] - s * w[..., 1], s * w[..., 0] + c * w[..., 1]], -1)
+
+
+def rc(cell):
+    return np.array([cell // N, cell % N], float)
+
+
+def stand_spot(frm, cell):
+    """Where the crew works: the near edge of the treated disc, seen from where it comes from."""
+    d = frm - rc(cell); L = np.hypot(*d)
+    return np.round(rc(cell) + d / max(L, 1) * min(REACH, L)).astype(int)
+
+
+def path(start, cell, via=-1):
+    """Cells passed and metres walked at each, from `start` to the work spot, one point per cell."""
+    pts = [start] + ([rc(via)] if via >= 0 else []); pts.append(stand_spot(pts[-1], cell).astype(float)); out, m, far = [], [], 0.0
+    for a, b in zip(pts, pts[1:]):
+        L = float(np.hypot(*(b - a))); k = max(1, int(np.ceil(L))); f = np.arange(k + 1) / k
+        out.append(a + (b - a) * f[:, None]); m.append((far + L * f) * 100); far += L
+    return np.round(np.concatenate(out)).astype(int), np.concatenate(m)
+
+
+def length(start, cell, via=-1):
+    """Metres from start to the target cell, by way of `via` if there is one."""
+    return 100 * float(np.hypot(*(rc(cell) - start)) if via < 0 else np.hypot(*(rc(via) - start)) + np.hypot(*(rc(cell) - rc(via))))
+
+
+def in_danger(A, B, start, cell, via, now, speed, capacity):
+    """Which fires ([..., N, N] arrival steps A, burning time B in steps) catch the crew on the way or at work. Times in minutes."""
+    p, m = path(start, cell, via); t = now + m / speed; on, off = A * 10.0, (A + B) * 10.0
+    r, c = p[1:, 0], p[1:, 1]                                                # it is already leaving its present place
+    way = ((on[..., r, c] <= t[1:]) & (t[1:] < off[..., r, c])).any(-1)
+    r, c = p[-1]; done = now + length(start, cell, via) / speed + SET_MIN * capacity
+    work = (on[..., r, c] <= done + LEAVE_MIN) & (off[..., r, c] > t[-1])
+    return way | work
 
 
 def load_units():
@@ -54,6 +101,7 @@ class State:
     trips: torch.Tensor        # [B, U]
     treated: torch.Tensor      # [B, U]
     doused: torch.Tensor       # [B, N, N] put out by a crew
+    via: torch.Tensor          # [B, U] cell passed on the way round the fire, -1 when straight
 
     def expand(self, index):
         return State(self.step, *(getattr(self, f)[index].clone() for f in list(self.__dataclass_fields__)[1:]))
@@ -106,7 +154,7 @@ class Operations:
             a[:, c // N, c % N] = 0
         z = lambda v=0.0: torch.full((B, self.U), v, device=d)
         return State(step, a, burn.clone(), torch.zeros_like(a, dtype=torch.bool), self.home.expand(B, -1, -1).clone(),
-                     z(step * 10.0), torch.full((B, self.U), -1, device=d), z(1e9), z(), z(), z(), torch.zeros_like(a, dtype=torch.bool))
+                     z(step * 10.0), torch.full((B, self.U), -1, device=d), z(1e9), z(), z(), z(), torch.zeros_like(a, dtype=torch.bool), torch.full((B, self.U), -1, device=d))
 
     # ---- physics of one step -------------------------------------------------------------------------
     def burning(self, s):
@@ -143,15 +191,19 @@ class Operations:
             hf, hl = (hit & fire).view(-1, N, N), (hit & ~fire).view(-1, N, N)
             s.burn[b] = torch.where(hf, (s.step - sub.arrival).to(s.burn.dtype), s.burn[b])
             s.blocked[b] |= hl; s.doused[b] |= hf
-            s.treated[b, u] += used; s.pos[b, u] = g; s.target[b, u] = -1
+            s.treated[b, u] += used; s.target[b, u] = -1
+            frm = torch.where(s.via[b, u, None] >= 0, self.grid[s.via[b, u].clamp_min(0)], s.pos[b, u]) - g; L = frm.norm(dim=1, keepdim=True)
+            s.pos[b, u] = (g + frm / L.clamp_min(1) * L.clamp_max(REACH)).round(); s.via[b, u] = -1
             s.ready[b, u] = s.done[b, u] + self.cooldown[u]; s.done[b, u] = 1e9
 
     def free(self, s):
         return (s.target < 0) & (s.ready <= s.step * 10.0)
 
-    def order(self, s, u, b, cells):
+    def order(self, s, u, b, cells, via=-1):
         d = (self.grid[cells] - s.pos[b, u]).norm(dim=1) * 100
-        s.target[b, u] = cells; s.km[b, u] += d / 1000; s.trips[b, u] += 1
+        if via >= 0:
+            d = ((self.grid[via] - s.pos[b, u]).norm(dim=1) + (self.grid[cells] - self.grid[via]).norm(dim=1)) * 100
+        s.target[b, u] = cells; s.via[b, u] = via; s.km[b, u] += d / 1000; s.trips[b, u] += 1
         s.done[b, u] = s.step * 10.0 + d / self.speed[u] + SET_MIN * self.capacity[u]
 
     def spread(self, s, wind, luck):
@@ -236,6 +288,29 @@ class Operations:
             self._par = torch.tensor([x], dtype=torch.float32, device=self.e.device)
         return self._par
 
+    # ---- crew safety ---------------------------------------------------------------------------------------
+    def fire_clock(self, arrival, burn, step, wind, gen, horizon=16, blocked=None):
+        """Arrival maps with no more firefighting, for each wind turn: [4, k, N, N] on the CPU."""
+        k = len(arrival); a = arrival.repeat(len(TURNS), 1, 1); b = burn.repeat(len(TURNS), 1, 1)
+        w = torch.cat([rotate(wind, deg).expand(k, 2) for deg in TURNS.values()])
+        for h in range(horizon):
+            self.e.step(a, step + h, w, b, gen, blocked=None if blocked is None else blocked)
+        return a.view(len(TURNS), k, N, N).cpu().numpy()
+
+    def safe_route(self, u, start, cell, now, A, B):
+        """(way round, risk for each wind) of the shortest route that passes the safety test, or (None, risks of the straight route)."""
+        mid, d = (start + rc(cell)) / 2, rc(cell) - start; L = max(float(np.hypot(*d)), 1e-9); side, first = np.array([-d[1], d[0]]) / L, None
+        for k in DETOURS:
+            v = np.round(mid + side * k)
+            if k and (L < 4 or (v < 0).any() or (v >= N).any()):
+                continue
+            via = int(v[0] * N + v[1]) if k else -1
+            risk = in_danger(A, B, start, cell, via, now, float(self.speed[u]), float(self.capacity[u])).mean(-1)
+            first = risk if first is None else first
+            if risk.max() < MAX_RISK:
+                return via, risk
+        return None, first
+
     # ---- the optimiser ------------------------------------------------------------------------------------
     def candidates(self, s, u, wind, k=7):
         """Different places worth testing: high-threat areas, the same places moved downwind, nearest fire."""
@@ -252,7 +327,7 @@ class Operations:
         return list(dict.fromkeys(out + [int(x[0] * N + x[1]) for x in lead] + [near]))
 
     def optimise(self, s, wind, gen, futures=24, horizon=24, tail=.25, burn_choices=(4, 5, 6, 7), log=None,
-                 bases=("threat_rule", "nearest_fire")):
+                 bases=("threat_rule", "nearest_fire"), safe=True):
         """One world.  Choose orders unit by unit; each candidate is judged on the same imagined futures."""
         free = self.free(s)[0]
         if not self.burning(s).any():
@@ -260,17 +335,27 @@ class Operations:
         d = self.e.device
         luck = torch.rand(horizon, futures, N, N, device=d, generator=gen)
         life = torch.tensor(burn_choices, dtype=torch.int16, device=d)[torch.randint(len(burn_choices), (futures, N, N), device=d, generator=gen)]
+        age, put_out = s.step - s.arrival[0], (s.arrival[0] <= s.step) & ~self.burning(s)[0]
+        lives = torch.where(put_out, s.burn[0], torch.maximum(life, (age.clamp_min(0) + 1).to(torch.int16)))      # what burns now goes on burning
+        if safe and free.any():
+            A = self.fire_clock(s.arrival.repeat(futures, 1, 1), lives, s.step, wind[0], gen, blocked=s.blocked); B = lives.cpu().numpy()
         for u in torch.nonzero(free)[:, 0].tolist():
-            cand = self.candidates(s, u, wind) + [-1]; C = len(cand)
+            cand, way, refused = self.candidates(s, u, wind, 12 if safe else 7), {}, []
+            if safe:
+                start = s.pos[0, u].cpu().numpy().astype(float)
+                for c in cand:
+                    v, _ = self.safe_route(u, start, c, s.step * 10.0, A, B)
+                    if v is None: refused.append(c)
+                    else: way[c] = v
+                cand = list(way)[:14]
+            cand = cand + [-1]; C = len(cand)
             C1, C = C, C * len(bases)                                      # each place is tried with each follow-up rule
             r = s.expand(torch.zeros(C * futures, dtype=torch.long, device=d))
-            age, put_out = s.step - s.arrival[0], (s.arrival[0] <= s.step) & ~self.burning(s)[0]
-            fresh_life = torch.maximum(life, (age.clamp_min(0) + 1).to(torch.int16))              # it is still burning now
-            r.burn = torch.where(put_out, s.burn[0], fresh_life).repeat(C, 1, 1)
+            r.burn = lives.repeat(C, 1, 1)
             for i, c in enumerate(cand * len(bases)):
                 b = torch.arange(i * futures, (i + 1) * futures, device=d)
                 if c >= 0:
-                    self.order(r, u, b, torch.full((futures,), c, device=d))
+                    self.order(r, u, b, torch.full((futures,), c, device=d), way.get(c, -1))
                 else:
                     r.ready[b, u] = s.step * 10.0 + 10
             w = wind.expand(C * futures, 2)
@@ -289,9 +374,9 @@ class Operations:
             score = score.view(len(bases), C1).min(0).values
             best = int(score.argmin())
             if log is not None:
-                log.append(dict(step=s.step, unit=self.names[u], cell=cand[best], options=dict(zip(cand, score.tolist()))))
+                log.append(dict(step=s.step, unit=self.names[u], cell=cand[best], via=way.get(cand[best], -1), refused_unsafe=refused, options=dict(zip(cand, score.tolist()))))
             if cand[best] >= 0:
-                self.order(s, u, torch.zeros(1, dtype=torch.long, device=d), torch.tensor([cand[best]], device=d))
+                self.order(s, u, torch.zeros(1, dtype=torch.long, device=d), torch.tensor([cand[best]], device=d), way.get(cand[best], -1))
             else:
                 s.ready[0, u] = s.step * 10.0 + 10
 
@@ -302,13 +387,14 @@ class Operations:
         life = torch.tensor(burn_choices, dtype=torch.int16, device=self.e.device)[torch.randint(len(burn_choices), (N, N), device=self.e.device, generator=g)]
         return x, life
 
-    def run(self, strategy, worlds, start_cell, wind, steps=72, log=None, record=None, dispatch_from=0, par=None, embers=0.0, flare=0.0, **opt):
+    def run(self, strategy, worlds, start_cell, wind, steps=72, log=None, record=None, dispatch_from=0, par=None, embers=0.0, flare=0.0, audit=False, **opt):
         d = self.e.device; L, life = zip(*(self.luck(w, steps) for w in worlds)); L = torch.stack(L, 1)
         s = self.initial(len(worlds), start_cell, torch.stack(life))
         W = torch.tensor(wind, dtype=torch.float32, device=d)
         self._treat = torch.stack([torch.rand(steps, N, N, device=d, generator=torch.Generator(d).manual_seed(50_000 + w)) for w in worlds], 1) if self.success < 1 else None
         end = torch.full((len(worlds),), float("nan"), device=d)
-        gen = torch.Generator(d).manual_seed(77 + worlds[0]); extra = [torch.Generator(d).manual_seed(90_000 + w) for w in worlds]
+        gen = torch.Generator(d).manual_seed(77 + worlds[0]); spark = [torch.Generator(d).manual_seed(90_000 + w) for w in worlds]
+        seen, sent = torch.zeros(len(worlds), self.U, device=d), []
         for t in range(steps):
             w = W[t].expand(len(worlds), 2)
             self.finish_work(s, w)
@@ -324,14 +410,24 @@ class Operations:
                 self.trained_rule(s, w, par=par)
             elif strategy != "no_action":
                 getattr(self, strategy)(s, w)
+            if audit:                                                            # note every order as it is given
+                for b, u in torch.nonzero(s.trips > seen).tolist():
+                    sent.append((b, u, t * 10.0, s.pos[b, u].cpu().numpy().astype(float), int(s.target[b, u]), int(s.via[b, u])))
+                seen = s.trips.clone()
             if record is not None:
                 record.append(s.expand(torch.arange(len(worlds), device=d)))
             if embers or flare:
-                self.surprises(s, w, embers, flare, extra)
+                self.surprises(s, w, embers, flare, spark)
             self.spread(s, w, L[t])
             if not end.isnan().any() and not flare:
                 break
         end[~self.burning(s).any(2).any(1) & end.isnan()] = steps * 10.0
+        extra = {}
+        if audit:                                                                # judged afterwards on the true fire
+            A, B, bad = s.arrival.cpu().numpy(), s.burn.cpu().numpy(), np.zeros(len(worlds), int)
+            for b, u, now, start, cell, via in sent:
+                bad[b] += bool(in_danger(A[b], B[b], start, cell, via, now, float(self.speed[u]), float(self.capacity[u])))
+            extra = {"orders_into_fire": bad}
         return pd.DataFrame({"world": worlds, "strategy": strategy, "burned_ha": (s.arrival < NEVER).sum((1, 2)).cpu().numpy(),
                              "contained_min": end.cpu().numpy(), "distance_km": s.km.sum(1).cpu().numpy(),
-                             "deployments": s.trips.sum(1).cpu().numpy(), "cells_treated": s.treated.sum(1).cpu().numpy()})
+                             "deployments": s.trips.sum(1).cpu().numpy(), "cells_treated": s.treated.sum(1).cpu().numpy()} | extra)

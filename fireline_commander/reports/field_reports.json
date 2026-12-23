@@ -14,35 +14,35 @@
         "messages": 340,
         "cell": 0.95,
         "minutes_ago": 0.95,
-        "observation": 0.944,
+        "observation": 0.941,
         "confidence": 0.744,
-        "all_correct": 0.738
+        "all_correct": 0.735
       },
       "model, our own wording": {
         "messages": 340,
         "cell": 1.0,
         "minutes_ago": 1.0,
-        "observation": 0.974,
+        "observation": 0.971,
         "confidence": 0.821,
-        "all_correct": 0.806
+        "all_correct": 0.803
       },
       "model, Adaption wording": {
         "messages": 340,
         "cell": 1.0,
         "minutes_ago": 1.0,
-        "observation": 1.0,
+        "observation": 0.997,
         "confidence": 0.985,
-        "all_correct": 0.985
+        "all_correct": 0.982
       }
     },
     "written outside Adaption": {
       "rules only": {
         "messages": 30,
         "cell": 0.733,
-        "minutes_ago": 0.633,
+        "minutes_ago": 0.733,
         "observation": 0.7,
         "confidence": 0.567,
-        "all_correct": 0.467
+        "all_correct": 0.533
       },
       "model, our own wording": {
         "messages": 30,

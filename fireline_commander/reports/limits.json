@@ -2,98 +2,98 @@
  {
   "crews": 6,
   "delay_min": 0,
-  "stopped": 39,
+  "stopped": 42,
   "fires": 64,
-  "burned_ha": 909,
-  "median_ha": 319
+  "burned_ha": 821,
+  "median_ha": 220
  },
  {
   "crews": 6,
   "delay_min": 10,
   "stopped": 22,
   "fires": 64,
-  "burned_ha": 1526,
-  "median_ha": 1502
+  "burned_ha": 1641,
+  "median_ha": 1720
  },
  {
   "crews": 6,
   "delay_min": 20,
-  "stopped": 9,
+  "stopped": 12,
   "fires": 64,
-  "burned_ha": 2181,
-  "median_ha": 2524
+  "burned_ha": 2028,
+  "median_ha": 2360
  },
  {
   "crews": 6,
   "delay_min": 30,
   "stopped": 6,
   "fires": 64,
-  "burned_ha": 2448,
-  "median_ha": 2746
+  "burned_ha": 2351,
+  "median_ha": 2602
  },
  {
   "crews": 6,
   "delay_min": 40,
-  "stopped": 4,
+  "stopped": 3,
   "fires": 64,
-  "burned_ha": 2433,
-  "median_ha": 2626
+  "burned_ha": 2401,
+  "median_ha": 2676
  },
  {
   "crews": 6,
   "delay_min": 60,
-  "stopped": 0,
+  "stopped": 1,
   "fires": 64,
-  "burned_ha": 2789,
-  "median_ha": 2921
+  "burned_ha": 2620,
+  "median_ha": 2778
  },
  {
   "crews": 12,
   "delay_min": 0,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 75,
-  "median_ha": 60
+  "burned_ha": 79,
+  "median_ha": 62
  },
  {
   "crews": 12,
   "delay_min": 10,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 125,
-  "median_ha": 100
+  "burned_ha": 124,
+  "median_ha": 106
  },
  {
   "crews": 12,
   "delay_min": 20,
-  "stopped": 60,
+  "stopped": 62,
   "fires": 64,
-  "burned_ha": 265,
-  "median_ha": 139
+  "burned_ha": 234,
+  "median_ha": 136
  },
  {
   "crews": 12,
   "delay_min": 30,
-  "stopped": 61,
+  "stopped": 58,
   "fires": 64,
-  "burned_ha": 317,
-  "median_ha": 216
+  "burned_ha": 377,
+  "median_ha": 233
  },
  {
   "crews": 12,
   "delay_min": 40,
-  "stopped": 48,
+  "stopped": 53,
   "fires": 64,
-  "burned_ha": 757,
-  "median_ha": 446
+  "burned_ha": 686,
+  "median_ha": 500
  },
  {
   "crews": 12,
   "delay_min": 60,
-  "stopped": 36,
+  "stopped": 38,
   "fires": 64,
-  "burned_ha": 1197,
-  "median_ha": 998
+  "burned_ha": 1178,
+  "median_ha": 1122
  },
  {
   "crews": 18,
@@ -101,14 +101,14 @@
   "stopped": 64,
   "fires": 64,
   "burned_ha": 75,
-  "median_ha": 68
+  "median_ha": 71
  },
  {
   "crews": 18,
   "delay_min": 10,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 101,
+  "burned_ha": 97,
   "median_ha": 94
  },
  {
@@ -116,31 +116,31 @@
   "delay_min": 20,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 119,
-  "median_ha": 112
+  "burned_ha": 112,
+  "median_ha": 105
  },
  {
   "crews": 18,
   "delay_min": 30,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 152,
-  "median_ha": 140
+  "burned_ha": 144,
+  "median_ha": 130
  },
  {
   "crews": 18,
   "delay_min": 40,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 182,
-  "median_ha": 170
+  "burned_ha": 181,
+  "median_ha": 162
  },
  {
   "crews": 18,
   "delay_min": 60,
   "stopped": 64,
   "fires": 64,
-  "burned_ha": 334,
-  "median_ha": 293
+  "burned_ha": 332,
+  "median_ha": 312
  }
 ]

@@ -22,6 +22,7 @@ Re-download with `download_datasets.py` and `fetch_weather.py` (a few sources ne
 | 15_us_wildfire_containment | US wildfires of 10+ acres with containment time | 12,000 | Containment time | Crew size known for only 2,165 |
 | 16_firefighting_fleet_planning | Drone fleet + fire zones -> mission plan | 25,000 | Coordination, Adaption text model | 24,068 plans are rule-generated |
 | 17_nilgiris_weather | Daily weather, Dec-Jun 2021-24, 18 points | 14,202 | Joining to 01 and 02 | Modelled weather, coarse grid |
+| 18_blackout_synthetic | 18 invented fires, one per kind of trouble, in the organisers' Blackout format, with answers | 18 fires | Trying the Blackout model on hard cases | Invented by our own generator (`fireline/synth.py`) |
 
 Large set kept outside OneDrive so it does not sync over mobile data:
 `%USERPROFILE%\OotyHacks\big_datasets\next_day_wildfire_spread` - real fire maps on 64 x 64 grids

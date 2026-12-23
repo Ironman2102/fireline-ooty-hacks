@@ -40,6 +40,7 @@ class FireEngine:
                  + k["slope_deg"] * slope + k["distance_m"] * dist)
             static.append(torch.nan_to_num(z, nan=-50.0))
         self.static = torch.stack(static)                                     # [8, N, N]
+        self.static_pad = torch.nn.functional.pad(self.static, (1, 1, 1, 1), value=-50.0).flatten(1)
         self.unit = torch.tensor([[dc, dr] for dr, dc in DIRS], dtype=torch.float32, device=device)
         self.unit /= self.unit.norm(dim=1, keepdim=True)
 
@@ -52,10 +53,22 @@ class FireEngine:
         """Summed ignition hazard on every cell at `step`.  wind: [M, 2] m/s (east, north)."""
         burning = (arrival <= step) & (step < arrival + burn_steps)
         along = (wind @ self.unit.T) * self.coef["wind_toward_target_ms"] * wind_gain   # [M, 8]
-        lam = torch.zeros(arrival.shape, device=self.device)
+        # Only cells beside a fire matter. A one-cell border catches spread off the map, so no edge checks are needed.
+        P, M = N + 2, len(arrival)
+        lam = torch.zeros(M * P * P, device=self.device)
+        m, r, c = burning.nonzero(as_tuple=True)
+        here, cell = (m * P + r + 1) * P + c + 1, (r + 1) * P + c + 1
+        maps = torch.is_tensor(bias) and bias.dim() and bias.shape[-1] > 1                # bias differs from cell to cell
+        if maps:
+            bias = torch.nn.functional.pad(bias.expand(arrival.shape), (1, 1, 1, 1)).reshape(-1)
+        elif torch.is_tensor(bias) and bias.dim():
+            along = along + bias.reshape(-1, 1)
+            bias = 0.0
         for i, (dr, dc) in enumerate(DIRS):
-            z = self.static[i] + along[:, i, None, None] + bias
-            lam += shift(burning, dr, dc, False) * torch.nn.functional.softplus(z)      # -log(1-p) for logistic p
+            move = dr * P + dc
+            z = self.static_pad[i][cell + move] + along[:, i][m] + (bias[here + move] if maps else bias)
+            lam.index_add_(0, here + move, torch.nn.functional.softplus(z))              # -log(1-p) for logistic p
+        lam = lam.view(M, P, P)[:, 1:-1, 1:-1]
         return lam * self.burnable
 
     def step(self, arrival, step, wind, burn_steps, gen=None, blocked=None, **kw):
