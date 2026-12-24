@@ -1,4 +1,4 @@
-"""Fills demo/slides.html with the real numbers and prints it to PDF.  Run: python demo/make_slides.py FOLDER_WITH_SCREENSHOTS"""
+"""Fills demo/slides.html with the real numbers and prints the earlier, plain slides to slides_plain.pdf (the final slides are Fireline_Team245.pptx and slides.pdf).  Run: python demo/make_slides.py FOLDER_WITH_SCREENSHOTS"""
 import re
 import subprocess
 import sys
@@ -14,5 +14,5 @@ n["rows"] = "".join(f'<tr><td>{t}<td class="r">{n[c + ".threat_rule.ha"]}<td cla
 n["shots"] = S.as_uri(); h = re.sub(r"\{([a-z0-9_.]+)\}", lambda x: str(n[x[1]]), (HERE / "slides.html").read_text(encoding="utf8").split("</style>")[1]); css = (HERE / "slides.html").read_text(encoding="utf8").split("</style>")[0] + "</style>"
 f = S / "slides_filled.html"; f.write_text(css + h, encoding="utf8")
 exe = next(p for p in ("C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe") if Path(p).exists())
-subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={S / 'pdfprof'}", "--no-pdf-header-footer", f"--print-to-pdf={HERE / 'slides.pdf'}", f.as_uri()], check=True)
-print("made", HERE / "slides.pdf")
+subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={S / 'pdfprof'}", "--no-pdf-header-footer", f"--print-to-pdf={HERE / 'slides_plain.pdf'}", f.as_uri()], check=True)
+print("made", HERE / "slides_plain.pdf")

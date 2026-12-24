@@ -1,4 +1,5 @@
-"""Mission 1 comparison on identical fires.  Run: python -m fireline.compare [case] [worlds]"""
+"""Mission 1 comparison on identical fires.  Run: python -m fireline.compare [case] [worlds]
+python -m fireline.compare intervals     how sure the saved averages are (reads the saved tables, changes nothing)"""
 import sys
 import numpy as np
 import pandas as pd
@@ -27,7 +28,19 @@ def start(world):
     global _spots
     if "_spots" not in globals():
         _spots = np.random.default_rng(2026).permutation(np.flatnonzero(FireEngine().burnable.cpu().numpy().ravel()))
+    if not 0 <= world < len(_spots): raise ValueError(f"fire number must be 0 to {len(_spots) - 1}")
     return [int(_spots[world])]
+
+
+def intervals(case, draws=20000):
+    """Planner against every other strategy on the same fires: mean difference in hectares with a 95% range (whole fires resampled)."""
+    p = pd.read_csv(REPORTS / f"compare_{case}.csv").pivot(index="world", columns="strategy", values="burned_ha"); rows, n = [], len(p)
+    pick = np.random.default_rng(0).integers(0, n, (draws, n))
+    for s in STRATEGIES[:-1]:
+        x = (p.optimised - p[s]).to_numpy(float); b = x[pick].mean(1); less = 100 * (1 - p.optimised.to_numpy(float)[pick].mean(1) / p[s].to_numpy(float)[pick].mean(1))
+        rows.append(dict(case=case, against=s, fires=n, planner_ha=p.optimised.mean(), other_ha=p[s].mean(), difference_ha=x.mean(), low=np.percentile(b, 2.5), high=np.percentile(b, 97.5),
+                         less_burned_pct=100 * (1 - p.optimised.mean() / p[s].mean()), pct_low=np.percentile(less, 2.5), pct_high=np.percentile(less, 97.5), better=int((x < 0).sum()), worse=int((x > 0).sum())))
+    return pd.DataFrame(rows)
 
 
 def add_rule(case):
@@ -41,6 +54,8 @@ def add_rule(case):
 
 
 def run_case(case, worlds=12):
+    if case not in CASES: raise SystemExit(f"unknown case '{case}'. Choose one of: {', '.join(CASES)}")
+    if worlds < 1: raise SystemExit("at least 1 fire (world) is needed")
     cells, delay, change, success = CASES[case]
     o, w = Operations(success=success), core_wind(12, 72)
     w = change(w) if change else w
@@ -62,4 +77,6 @@ def run_case(case, worlds=12):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["add_rule"]:
         sys.exit([add_rule(c) for c in CASES] and None)
+    if sys.argv[1:2] == ["intervals"]:
+        sys.exit(print(pd.concat([intervals(c) for c in CASES]).round(1).to_string(index=False)))
     run_case(sys.argv[1] if len(sys.argv) > 1 else "prompt", int(sys.argv[2]) if len(sys.argv) > 2 else 12)

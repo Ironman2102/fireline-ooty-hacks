@@ -12,14 +12,23 @@ forecasts, which assume no firefighting.
 import numpy as np
 import torch
 from .engine import NEVER, masks
-from .ops import LEAVE_MIN, MAX_RISK, SET_MIN, TURNS, Operations, State, length, rotate, stand_spot, rc
+from .ops import CLOCK, LEAVE_MIN, MAX_RISK, SET_MIN, TURNS, Operations, State, length, rotate, stand_spot, rc
 from .preprocess import N
+
+
+def usable(weight):
+    """The belief's weights. Missing or negative ones count as zero; a cell with no weight left trusts every fire equally."""
+    ok = torch.isfinite(weight) & (weight >= 0); total = torch.where(ok, weight, 0.0).sum(0)
+    if ok.all() and (total > 0).all():
+        return weight
+    return torch.where(total > 0, torch.where(ok, weight, 0.0) / total.clamp_min(1e-30), 1 / len(weight))
+
 
 def draw_fires(st, cutoff, k, gen):
     """k possible fires from the regionally weighted belief, using each fire's weight where fires disagree."""
     _, aff = masks(st["arrival"], cutoff, st["burn"])
-    p = (aff * st["weight"]).sum(0); u = p * (1 - p)
-    w = (st["weight"] * u).sum((1, 2)); w = w / w.sum() if w.sum() > 0 else torch.full_like(w, 1 / len(w))
+    W = usable(st["weight"]); p = (aff * W).sum(0); u = p * (1 - p)
+    w = (W * u).sum((1, 2)); w = w / w.sum() if w.sum() > 0 else W.sum((1, 2)) / W.sum()       # all agree: the weights alone decide
     i = torch.multinomial(w, k, replacement=True, generator=gen)
     return st["arrival"][i].clone(), st["burn"][i].clone()
 
@@ -31,7 +40,7 @@ class Commander(Operations):
         r, c = stand_spot(start if w < 0 else rc(w), cell); travel = length(start, cell, w) / float(self.speed[u])
         leave = step * 10 + travel + SET_MIN * float(self.capacity[u]) + LEAVE_MIN; rows = {}
         for i, name in enumerate(TURNS):
-            t = np.where((A[i, :, r, c] + B[:, r, c]) * 10.0 > step * 10 + travel, A[i, :, r, c] * 10.0, 1e5); q = float(np.quantile(t, .1))     # ground already burnt out is no danger
+            t = np.where((A[i, :, r, c] <= max(step + CLOCK, leave / 10)) & ((A[i, :, r, c] + B[:, r, c]) * 10.0 > step * 10 + travel), A[i, :, r, c] * 10.0, 1e5); q = float(np.quantile(t, .1))     # ground already burnt out is no danger
             rows[name] = {"risk": round(float(risk[i]), 3), "margin_min": None if q > 9e4 else round(q - leave)}
         return {"safe": via is not None, "via": w, "arrive_min": round(travel), "leave_min": round(leave - step * 10), "checks": rows}
 
@@ -39,6 +48,9 @@ class Commander(Operations):
     def plan(self, st, step, wind, seed=0, fires=96, horizon=18, tail=.2):
         d = self.e.device; gen = torch.Generator(d).manual_seed(900 + seed)
         w = torch.tensor(wind, dtype=torch.float32, device=d)[None]
+        if not torch.isfinite(w).all():
+            raise ValueError("the plan needs a wind with no missing numbers")
+        keep, self._treat, self._gen = self._treat, None, gen                          # imagined fires draw their own treatment luck
         arrival, burn = draw_fires(st, step, fires, gen)
         A, B = self.fire_clock(arrival, burn, step, w[0], gen), burn.cpu().numpy()
         z = lambda v=0.0: torch.full((fires, self.U), v, device=d)
@@ -83,6 +95,7 @@ class Commander(Operations):
         stop = orders[-1]["stopped"]; after = (r.arrival < NEVER).sum((1, 2)).view(C, fires)[best].float().mean()
         r = s.expand(everyone); r.target[:] = -1; r.ready[:] = 1e9                    # the same fires with nobody sent
         for h in range(horizon): self.spread(r, w.expand(fires, 2), luck[h])
+        self._treat = keep
         saved = float((r.arrival < NEVER).sum((1, 2)).float().mean() - after)
         return {"saved_ha": round(saved), "posture": "CONTAIN" if stop >= .5 else "PROTECT", "chance_fire_stopped": round(stop, 2), "orders": orders}
 

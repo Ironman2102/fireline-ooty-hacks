@@ -65,8 +65,8 @@ def main():
                 for x in TARGETS:
                     v, p = y[x].ravel(), np.clip(f[x].ravel(), 1e-4, 1 - 1e-4)
                     if v.any(): rows.append(dict(fire=k, checkpoint=q, model=name, target=x, brier=brier_score_loss(v, p), average_precision=average_precision_score(v, p), predicted=p.sum(), actual=v.sum()))
-            for i in SOURCES:                                                          # a fault counts once it has run for an hour
-                trials.append(dict(fire=k, checkpoint=q, source=i, faulty=i in faults and q >= faults[i]["start"] + 6, starting=i in faults and faults[i]["start"] <= q < faults[i]["start"] + 6, accused=st["verdict"][i]["probability"] > .5))
+            for i in SOURCES:                                                          # a fault counts once it has run for an hour, and still counts after it ends ("running" = not yet ended)
+                trials.append(dict(fire=k, checkpoint=q, source=i, faulty=i in faults and q >= faults[i]["start"] + 6, running=i in faults and faults[i]["start"] + 6 <= q <= faults[i]["last"], starting=i in faults and faults[i]["start"] <= q < faults[i]["start"] + 6, accused=st["verdict"][i]["probability"] > .5))
         print(k, f"{time.time()-t0:.0f}s", faults, flush=True)
     d, v = pd.DataFrame(rows), pd.DataFrame(trials); d.to_csv(REPORTS / "stress_scores.csv", index=False); v.to_csv(REPORTS / "stress_trials.csv", index=False)
     m = d.groupby(["target", "model"]).brier.mean().unstack(); ap = d.groupby(["target", "model"]).average_precision.mean().unstack()
@@ -74,7 +74,7 @@ def main():
     c = v[~v.starting]
     out = {"fires": n, "brier": m.round(4).to_dict("index"), "average_precision": ap.round(3).to_dict("index"), "fires_better_than_no_sensors": wins.to_dict(),
            "fires_better_than_trusting": (by.fireline < by.sensors_trusted).groupby("target").sum().to_dict(),
-           "faults_found": [int((c.faulty & c.accused).sum()), int(c.faulty.sum())], "false_accusations": [int((~c.faulty & c.accused).sum()), int((~c.faulty).sum())]}
+           "faults_found": [int((c.faulty & c.accused).sum()), int(c.faulty.sum())], "faults_found_while_running": [int((c.running & c.accused).sum()), int(c.running.sum())], "false_accusations": [int((~c.faulty & c.accused).sum()), int((~c.faulty).sum())]}
     (REPORTS / "stress.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
 
 

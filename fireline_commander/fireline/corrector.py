@@ -19,7 +19,7 @@ import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
-from .belief import CENTRES, CHECKPOINTS, SOURCES, evidence, phase_belief, usable
+from .belief import CENTRES, CHECKPOINTS, SOURCES, evidence, phase_belief, usable, without
 from .faults import inside
 from .preprocess import REPORTS, ROOT, N, available_by
 
@@ -45,7 +45,7 @@ def smooth(x, s=2.0):
 
 def features(b, scenario, q, sensor, f, st, wind):
     """[channels, 64, 64].  Uses only packets that had arrived by checkpoint q."""
-    e = b.engine; T, W = b.thermal[b.thermal.scenario_id == scenario], b.weather[b.weather.scenario_id == scenario]
+    e = b.engine; T, W = without(b.thermal[b.thermal.scenario_id == scenario], st.get("broken")), b.weather[b.weather.scenario_id == scenario]
     full = lambda v: np.full((N, N), float(v)); land = b.land(); p = usable(T, q).sort_values("event_step", kind="stable")
     x = list(np.log(five(f)))                                                     # 0-4
     now, before = wind[q], wind[max(q - 6, 0)]

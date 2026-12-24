@@ -17,6 +17,7 @@ same luck. The optimiser plans on DIFFERENT random numbers and assumes the prese
 never sees the true future.
 """
 from dataclasses import dataclass
+import warnings
 import numpy as np
 import pandas as pd
 import torch
@@ -29,6 +30,7 @@ MODELS = ROOT / "models"
 SET_MIN, REACH = 1.0, 3
 TURNS = {"present wind": 0, "turned 90": 90, "reversed": 180, "turned 270": 270}
 MAX_RISK, LEAVE_MIN = .10, 10.0
+CLOCK = 16                                             # steps of imagined fire behind the safety check (longer for slow crews, see fire_clock)
 DETOURS = (0, 6, -6, 12, -12, 20, -20, 28, -28)      # cells to the side of the straight line
 STRATEGIES = ("no_action", "nearest_fire", "threat_rule", "trained_rule", "optimised")
 
@@ -109,7 +111,9 @@ class State:
 
 class Operations:
     def __init__(self, engine=None, success=1.0):
-        self.success, self._treat, self._par = success, None, None
+        if not 0 <= success <= 1:                                                       # also refuses NaN, which would count as certain success
+            raise ValueError(f"success must be a chance from 0 to 1, not {success}")
+        self.success, self._treat, self._par, self._gen, self._flared = success, None, None, None, None
         self.e = engine or FireEngine(); d = self.e.device; u = load_units()
         self.names, self.U = list(u.unit_id), len(u)
         t = lambda c: torch.tensor(u[c].to_numpy(float), dtype=torch.float32, device=d)
@@ -146,12 +150,15 @@ class Operations:
                 again = s.doused[b] & (since >= 0) & (since < 12) & (x[2] < flare)
                 s.burn[b][again] = (s.step + 5 - s.arrival[b][again]).to(s.burn.dtype)    # burns again for about 40 minutes
                 s.doused[b] &= ~again
+                if self._flared is not None:
+                    self._flared[b] |= again
 
     def initial(self, worlds, cells, burn, step=0):
         d, B = self.e.device, worlds
         a = torch.full((B, N, N), NEVER, dtype=torch.int16, device=d)
         for c in np.atleast_1d(cells):
             a[:, c // N, c % N] = 0
+        a[:, ~self.e.burnable] = NEVER                                                    # rock cannot be set alight
         z = lambda v=0.0: torch.full((B, self.U), v, device=d)
         return State(step, a, burn.clone(), torch.zeros_like(a, dtype=torch.bool), self.home.expand(B, -1, -1).clone(),
                      z(step * 10.0), torch.full((B, self.U), -1, device=d), z(1e9), z(), z(), z(), torch.zeros_like(a, dtype=torch.bool), torch.full((B, self.U), -1, device=d))
@@ -289,20 +296,26 @@ class Operations:
         return self._par
 
     # ---- crew safety ---------------------------------------------------------------------------------------
-    def fire_clock(self, arrival, burn, step, wind, gen, horizon=16, blocked=None):
-        """Arrival maps with no more firefighting, for each wind turn: [4, k, N, N] on the CPU."""
+    def fire_clock(self, arrival, burn, step, wind, gen, horizon=CLOCK, blocked=None, beyond=30):
+        """Arrival maps with no more firefighting, for each wind turn: [4, k, N, N] on the CPU.
+        A slow crew on a long way round can need more than `horizon` steps, so the fires are followed to `beyond`.
+        Those later steps draw from their own generator: every other random number stays the same."""
         k = len(arrival); a = arrival.repeat(len(TURNS), 1, 1); b = burn.repeat(len(TURNS), 1, 1)
         w = torch.cat([rotate(wind, deg).expand(k, 2) for deg in TURNS.values()])
-        for h in range(horizon):
-            self.e.step(a, step + h, w, b, gen, blocked=None if blocked is None else blocked)
+        late = torch.Generator(self.e.device).manual_seed(31_000 + int(step))
+        for h in range(max(horizon, beyond)):
+            self.e.step(a, step + h, w, b, gen if h < horizon else late, blocked=blocked)
         return a.view(len(TURNS), k, N, N).cpu().numpy()
 
-    def safe_route(self, u, start, cell, now, A, B):
-        """(way round, risk for each wind) of the shortest route that passes the safety test, or (None, risks of the straight route)."""
+    def safe_route(self, u, start, cell, now, A, B, sides=False):
+        """(way round, risk for each wind) of the shortest route that passes the safety test, or (None, risks of the straight route).
+        sides (proposal, off): if every way round fails, also try working from eight other sides of the target."""
         mid, d = (start + rc(cell)) / 2, rc(cell) - start; L = max(float(np.hypot(*d)), 1e-9); side, first = np.array([-d[1], d[0]]) / L, None
-        for k in DETOURS:
-            v = np.round(mid + side * k)
-            if k and (L < 4 or (v < 0).any() or (v >= N).any()):
+        ways = [(k, np.round(mid + side * k)) for k in DETOURS if not k or L >= 4]
+        if sides:
+            ways += [(1, np.round(rc(cell) + REACH * np.array([np.sin(a), np.cos(a)]))) for a in np.arange(8) * np.pi / 4]
+        for k, v in ways:
+            if k and ((v < 0).any() or (v >= N).any()):
                 continue
             via = int(v[0] * N + v[1]) if k else -1
             risk = in_danger(A, B, start, cell, via, now, float(self.speed[u]), float(self.capacity[u])).mean(-1)
@@ -327,7 +340,7 @@ class Operations:
         return list(dict.fromkeys(out + [int(x[0] * N + x[1]) for x in lead] + [near]))
 
     def optimise(self, s, wind, gen, futures=24, horizon=24, tail=.25, burn_choices=(4, 5, 6, 7), log=None,
-                 bases=("threat_rule", "nearest_fire"), safe=True):
+                 bases=("threat_rule", "nearest_fire"), safe=True, sides=False):
         """One world.  Choose orders unit by unit; each candidate is judged on the same imagined futures."""
         free = self.free(s)[0]
         if not self.burning(s).any():
@@ -337,6 +350,9 @@ class Operations:
         life = torch.tensor(burn_choices, dtype=torch.int16, device=d)[torch.randint(len(burn_choices), (futures, N, N), device=d, generator=gen)]
         age, put_out = s.step - s.arrival[0], (s.arrival[0] <= s.step) & ~self.burning(s)[0]
         lives = torch.where(put_out, s.burn[0], torch.maximum(life, (age.clamp_min(0) + 1).to(torch.int16)))      # what burns now goes on burning
+        again = age >= max(burn_choices)                                               # burning, yet older than any fire can be: it flared up
+        again = self.burning(s)[0] & (again if self._flared is None else again | self._flared[0])      # a cell seen to flare up has a full spell to go
+        lives = torch.where(again, (age + life).to(torch.int16), lives)
         if safe and free.any():
             A = self.fire_clock(s.arrival.repeat(futures, 1, 1), lives, s.step, wind[0], gen, blocked=s.blocked); B = lives.cpu().numpy()
         for u in torch.nonzero(free)[:, 0].tolist():
@@ -344,7 +360,7 @@ class Operations:
             if safe:
                 start = s.pos[0, u].cpu().numpy().astype(float)
                 for c in cand:
-                    v, _ = self.safe_route(u, start, c, s.step * 10.0, A, B)
+                    v, _ = self.safe_route(u, start, c, s.step * 10.0, A, B, sides)
                     if v is None: refused.append(c)
                     else: way[c] = v
                 cand = list(way)[:14]
@@ -387,14 +403,44 @@ class Operations:
         life = torch.tensor(burn_choices, dtype=torch.int16, device=self.e.device)[torch.randint(len(burn_choices), (N, N), device=self.e.device, generator=g)]
         return x, life
 
+    @staticmethod
+    def spells(s, relit):
+        """Every separate spell of burning, for the audit: (start step, steps it lasted), each [worlds, spells, N, N].
+        A cell put out by a crew that flares up again has two spells; the time in between was not on fire."""
+        on, end, layers = s.arrival.clone(), s.arrival + s.burn, []
+        for step, m, old in relit:                                              # m: cells that flared up at `step`; old: burn time before that
+            layers.append((torch.where(m, on, NEVER), torch.where(m, s.arrival + old - on, 0)))
+            on = torch.where(m, step, on)
+        layers.append((on, end - on))
+        return tuple(torch.stack(x, 1) for x in zip(*layers))
+
+    @staticmethod
+    def check(strategy, worlds, start_cell, wind, steps):
+        """Refuse a request that has no sensible answer, before anything is simulated."""
+        worlds, cells, W = list(worlds), np.atleast_1d(start_cell), np.asarray(wind, float)
+        if strategy not in STRATEGIES:
+            raise ValueError(f"unknown strategy {strategy!r}")
+        if not worlds or (strategy == "optimised" and len(worlds) > 1):
+            raise ValueError("give at least one world, and exactly one for the optimised planner")
+        if cells.size and (not np.isfinite(cells.astype(float)).all() or (cells != np.floor(cells)).any() or (cells < 0).any() or (cells >= N * N).any()):
+            raise ValueError(f"start cells must be whole numbers from 0 to {N * N - 1}")
+        if W.ndim != 2 or W.shape[1] != 2 or not len(W) or not np.isfinite(W[:steps]).all():
+            raise ValueError("wind must be a list of (east, north) speeds with no missing numbers")
+        if len(W) < steps:
+            warnings.warn(f"wind covers {len(W)} of {steps} steps; the last wind is kept")
+            W = np.concatenate([W, np.repeat(W[-1:], steps - len(W), 0)])
+        return worlds, cells.astype(int), W
+
     def run(self, strategy, worlds, start_cell, wind, steps=72, log=None, record=None, dispatch_from=0, par=None, embers=0.0, flare=0.0, audit=False, **opt):
+        worlds, start_cell, wind = self.check(strategy, worlds, start_cell, wind, steps)
         d = self.e.device; L, life = zip(*(self.luck(w, steps) for w in worlds)); L = torch.stack(L, 1)
         s = self.initial(len(worlds), start_cell, torch.stack(life))
         W = torch.tensor(wind, dtype=torch.float32, device=d)
         self._treat = torch.stack([torch.rand(steps, N, N, device=d, generator=torch.Generator(d).manual_seed(50_000 + w)) for w in worlds], 1) if self.success < 1 else None
+        self._flared = torch.zeros_like(s.doused)
         end = torch.full((len(worlds),), float("nan"), device=d)
         gen = torch.Generator(d).manual_seed(77 + worlds[0]); spark = [torch.Generator(d).manual_seed(90_000 + w) for w in worlds]
-        seen, sent = torch.zeros(len(worlds), self.U, device=d), []
+        seen, sent, relit = torch.zeros(len(worlds), self.U, device=d), [], []
         for t in range(steps):
             w = W[t].expand(len(worlds), 2)
             self.finish_work(s, w)
@@ -417,16 +463,19 @@ class Operations:
             if record is not None:
                 record.append(s.expand(torch.arange(len(worlds), device=d)))
             if embers or flare:
+                old = s.burn.clone()
                 self.surprises(s, w, embers, flare, spark)
+                if audit and flare and (s.burn > old).any():
+                    relit.append((s.step, s.burn > old, old))
             self.spread(s, w, L[t])
             if not end.isnan().any() and not flare:
                 break
         end[~self.burning(s).any(2).any(1) & end.isnan()] = steps * 10.0
-        extra = {}
+        extra, self._flared = {}, None
         if audit:                                                                # judged afterwards on the true fire
-            A, B, bad = s.arrival.cpu().numpy(), s.burn.cpu().numpy(), np.zeros(len(worlds), int)
+            A, B, bad = *(x.cpu().numpy().swapaxes(0, 1) for x in self.spells(s, relit)), np.zeros(len(worlds), int)      # [spells, worlds, N, N]
             for b, u, now, start, cell, via in sent:
-                bad[b] += bool(in_danger(A[b], B[b], start, cell, via, now, float(self.speed[u]), float(self.capacity[u])))
+                bad[b] += bool(in_danger(A[:, b], B[:, b], start, cell, via, now, float(self.speed[u]), float(self.capacity[u])).any())
             extra = {"orders_into_fire": bad}
         return pd.DataFrame({"world": worlds, "strategy": strategy, "burned_ha": (s.arrival < NEVER).sum((1, 2)).cpu().numpy(),
                              "contained_min": end.cpu().numpy(), "distance_km": s.km.sum(1).cpu().numpy(),

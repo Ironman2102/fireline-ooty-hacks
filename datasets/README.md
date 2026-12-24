@@ -1,7 +1,8 @@
 # Datasets: Mission 1, The Fireline (Team 245)
 
 Collected 19 Dec 2026, before any model was built. Row counts are raw, before cleaning.
-Re-download with `download_datasets.py` and `fetch_weather.py` (a few sources needed a manual retry).
+Only folders 02 (the four India files), 04, 17 and 18 are in this repository, because only they are used by the code. The other rows list what we collected and looked at. The download scripts are not included.
+The organisers' own data is in `fireline_commander/data/raw`.
 
 | Folder | What it is | Rows | Useful for | Watch out for |
 |---|---|---|---|---|
@@ -22,10 +23,9 @@ Re-download with `download_datasets.py` and `fetch_weather.py` (a few sources ne
 | 15_us_wildfire_containment | US wildfires of 10+ acres with containment time | 12,000 | Containment time | Crew size known for only 2,165 |
 | 16_firefighting_fleet_planning | Drone fleet + fire zones -> mission plan | 25,000 | Coordination, Adaption text model | 24,068 plans are rule-generated |
 | 17_nilgiris_weather | Daily weather, Dec-Jun 2021-24, 18 points | 14,202 | Joining to 01 and 02 | Modelled weather, coarse grid |
-| 18_blackout_synthetic | 18 invented fires, one per kind of trouble, in the organisers' Blackout format, with answers | 18 fires | Trying the Blackout model on hard cases | Invented by our own generator (`fireline/synth.py`) |
+| 18_blackout_synthetic | 18 invented fires, one ordinary and 17 with a kind of trouble, in the organisers' Blackout format, with answers | 18 fires | Trying the Blackout model on hard cases | Invented by our own generator (`fireline/synth.py`) |
 
-Large set kept outside OneDrive so it does not sync over mobile data:
-`%USERPROFILE%\OotyHacks\big_datasets\next_day_wildfire_spread` - real fire maps on 64 x 64 grids
+A large set, Next Day Wildfire Spread, is also not included because of its size. It has real fire maps on 64 x 64 grids
 (terrain, wind, weather, vegetation, fire today -> fire tomorrow). Cells are 1 km and steps are 1 day,
 while the mission uses 100 m and 10 minutes.
 

@@ -1,6 +1,7 @@
 """Reads messy field messages offline.  Run: python -m fireline.message_model FILE.csv [FILE.csv ...]
-Place and time come from rules. What was seen and how sure the person is come from a small text model trained on
-messages worded by Adaption, whose facts we wrote first. Compares three versions on tests none of them trained on."""
+Place, time and any clear statement of what was seen come from the rules in reports_text. A small text model, trained on messages
+worded by Adaption whose facts we wrote first, fills in what the rules do not know. It can raise a fire or smoke but never rule one out.
+Compares three versions on tests the models did not train on."""
 import json
 import re
 import sys
@@ -11,21 +12,16 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from .preprocess import REPORTS, ROOT
-from .reports_text import FIELDS, OUT, W_ASH, W_FIRE, W_NONE, W_SMOKE, make, parse, says_fire, tidy, to_adaption, verify
+from .reports_text import FIELDS, OUT, SURE, W_FIRE, W_SMOKE, make, minutes, parse, place, sense, sure, tidy, to_adaption, verify
 
 FILE = ROOT / "models/messages.joblib"
-SEEN = "|".join((W_FIRE, W_ASH, W_SMOKE, W_NONE, r"spark|quiet|ember|glow|blaze|\blit\b|\bhot\b|orange|\bout\b|आग|धुआ|தீ|புகை"))
+SEEN = "|".join((W_FIRE, W_SMOKE, r"\b(?:sky|hill|horizon|slope|forest|mountain|ridge)\b.{0,20}\b(?:orange|red|lit)\b"))
 _model = None
 
 
 def clean(m):
     """Leave out place and time, so the model learns wording and not cell numbers."""
     return re.sub(r"\bc ?\d{4}\b|\bu[1-6]\b|[\d.]+", " ", str(m).lower())
-
-
-def place_time(m):
-    r = parse(tidy(m) + " smoke") or {}                                    # any sighting word lets the rules return place and time
-    return {"cell": r.get("cell"), "minutes_ago": r.get("minutes_ago")}
 
 
 def fit(d):
@@ -36,21 +32,29 @@ def fit(d):
 
 
 def read(m, model=None):
+    """None means a person must handle it. The rules decide place and time, and overrule the model when they are certain what was seen."""
     global _model
     if model is None:
         if _model is None and FILE.exists():
             _model = joblib.load(FILE)
         model = _model
-    r = place_time(m)
-    if r["cell"] is None or not re.search(SEEN, str(m).lower()):           # no place, two places, or nothing about a fire
+    t = tidy(m); cell, rest = place(t)
+    if cell is None:                                                       # no place, a broken one, or two
         return None
+    rule = sense(rest)
+    if rule in ("none", "ask") or (rule is None and not re.search(SEEN, rest)):
+        return None                                                        # no sighting, or the words contradict each other
+    out = {"cell": f"C{cell:04d}", "minutes_ago": minutes(rest)}
     if model is None:
         return parse(m)
-    p = {f: model[f].predict_proba([str(m)])[0] for f in model}
-    out = r | {f: str(model[f].classes_[p[f].argmax()]) for f in model} | {"model_certainty": round(float(min(q.max() for q in p.values())), 2)}
-    if says_fire(tidy(m)) and out["observation"] != "flames":              # never let a "no" hide a fire
-        out.update(observation="flames", model_certainty=min(out["model_certainty"], .5))
-    return out
+    p = {f: dict(zip(map(str, model[f].classes_), model[f].predict_proba([str(m)])[0])) for f in model}
+    best = {f: max(q, key=q.get) for f, q in p.items()}; certain = min(max(q.values()) for q in p.values())
+    if rule is None:                                                       # the rules do not know: the model may raise a fire or smoke, never rule one out
+        if best["observation"] not in ("flames", "smoke"): return None
+        rule = best["observation"]
+    if rule != best["observation"]: certain = min(certain, .5)
+    conf = sure(t) or (best["confidence"] if best["confidence"] in SURE else "medium")
+    return out | {"observation": rule, "confidence": conf, "model_certainty": round(float(certain), 2)}
 
 
 def score(d, reader):
@@ -72,7 +76,8 @@ def main():
     h = pd.read_csv(OUT / "handwritten_test.csv")
     if len(h): tests["written by the team"] = h
     r = {"rows_checked": len(v), "rows_rejected": int((v.rejected_because != "").sum()), "reject_reasons": v[v.rejected_because != ""].rejected_because.value_counts().to_dict(),
-         "trained_on": len(train), "scores": {t: {n: score(x, f) for n, f in versions.items()} for t, x in tests.items()}}
+         "trained_on": len(train), "note": "The reading rules were rewritten and corrected after looking at these same messages, and the sure/not sure words are the ones used to accept them. "
+         "So these scores show that nothing broke. They do not show how well new messages are read, and no longer compare the three versions fairly.", "scores": {t: {n: score(x, f) for n, f in versions.items()} for t, x in tests.items()}}
     joblib.dump(fit(good), FILE); (REPORTS / "field_reports.json").write_text(json.dumps(r, indent=2)); print(json.dumps(r, indent=1))
 
 

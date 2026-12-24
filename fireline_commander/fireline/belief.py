@@ -10,7 +10,7 @@
 import numpy as np
 import pandas as pd
 import torch
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, uniform_filter
 from .engine import FireEngine, NEVER, masks
 from .faults import BIASES, inside, scan
 from .risk import equilibrium_moisture
@@ -36,6 +36,8 @@ class SensorModel:
     def __init__(self, exclude_cutoff=None, prior=40.0, junk=0.02, clean=True):
         t = pd.read_parquet(CLEAN / "thermal_packets.parquet")
         t = t[(t.scenario_id == "CAL01") & t.heat.notna()]
+        if t.empty:                                                      # without it every value looks equally likely and healthy sensors get blamed
+            raise ValueError("thermal_packets has no readings of CAL01, the only fire the sensor model can learn from")
         c = pd.read_csv(RAW / "calibration_truth.csv")
         rows, e = [], t.event_step.to_numpy()
         for q in CHECKPOINTS:
@@ -84,8 +86,119 @@ class SensorModel:
 
 
 def usable(packets, cutoff):
+    """Readings that had arrived, are possible, and count once: one source has one reading per cell and step."""
     p = available_by(packets, cutoff)
-    return p[p.heat.notna() & (p.event_step <= cutoff)]
+    p = p[p.heat.between(0, 1) & p.event_step.between(0, cutoff) & (p.event_step <= p.available_step) & p.cell.between(0, N * N - 1)
+          & p.source_id.isin(SOURCES)]
+    key = ["source_id", "cell", "event_step"]
+    if p.duplicated(key).any():                                       # repeated or contradicting packets: keep the middle value
+        p = p.assign(heat=p.groupby(key).heat.transform("median")).drop_duplicates(key)
+    return p
+
+
+# --- Can the readings be believed at all? ---------------------------------------------------------------------------
+# A biased sensor still tells hot from cold, so faults.py can correct it.  A broken one (stuck, random, upside down) tells
+# us nothing, and every correction makes it worse.  Two checks find such sources.  Neither can fire on healthy data:
+# the limits were set on invented fires, and tests/test_attacks_hidden.py checks them on CAL01, BLIND01 and BLIND02.
+CHECK_STEPS = 6                              # readings are judged in blocks of one hour
+FLAT = 0.03                                  # healthy readings spread by .18 or more in every hour, even 0.5 too cold by .07
+LOST = 0.45                                  # log-likelihood per reading by which a source must fail (healthy: .35 at worst on invented fires, 0 on CAL01)
+MIN_JUDGED = 25
+FREEDOM = 12.0                               # a source's own table of values fits by chance about this much better
+
+
+def without(packets, broken):
+    """Packets with the broken sources' bad hours removed."""
+    for s, b in (broken or {}).items():
+        packets = packets[~((packets.source_id == s) & packets.event_step.between(*b["steps"]))]
+    return packets
+
+
+def flat_sensors(p, cutoff):
+    """Sources that repeat (almost) one value: from the first to the last such hour."""
+    out = {}
+    for s in SOURCES:
+        x = p[p.source_id == s]; g = x.heat.groupby(x.event_step // CHECK_STEPS).agg(["std", "size"])
+        k = g[(g["std"] < FLAT) & (g["size"] >= 10)]
+        if k["size"].sum() >= MIN_JUDGED:
+            lo, hi = k.index.min(), k.index.max()
+            if (g.loc[lo:hi, "std"].fillna(0) < FLAT).mean() > .7:
+                out[s] = dict(steps=(int(lo * CHECK_STEPS), int(min(hi * CHECK_STEPS + CHECK_STEPS - 1, cutoff))), reason="stuck on one value")
+    return out
+
+
+def unexplained(st, p, sensor, faults, cutoff, known=()):
+    """The source (at most one at a time) whose readings no simulated fire can explain, not even with its bias corrected.
+
+    Two explanations of a source's readings are compared: the final belief about the fire, and "no link to any fire", which
+    is simply how often this source reports each value.  A useful sensor is explained at least as well by the fire.
+    `known`: sources already found broken.  Less proof is asked against them, and against the rest once two have failed.
+    """
+    ll, belief, src, worst = packet_loglik(p, sensor, faults), np.log(phase_belief(st, p)), p.source_id.to_numpy(), None; weak = {}
+    step, bins, B = p.event_step.to_numpy() // CHECK_STEPS, heat_bin(p.heat), cutoff // CHECK_STEPS + 1
+    fire = np.logaddexp.reduce(belief + ll, 1)
+    for s in SOURCES:
+        m = src == s
+        if m.sum() < MIN_JUDGED:
+            continue
+        limit = LOST / 3 if s in known else LOST / 1.8 if len(known) > 1 else LOST
+        seen = np.bincount(step[m] * K + bins[m], minlength=B * K).reshape(B, K).cumsum(0); seen = np.r_[np.zeros((1, K)), seen]
+        by_fire = np.r_[0, np.bincount(step[m], fire[m], B).cumsum()]
+        for i in range(B):                                            # every run of hours: a sensor may fail half way
+            h = seen[i + 1:] - seen[i]; n = h.sum(1)
+            own = gaussian_filter1d(h, 1, axis=1, mode="nearest") + .5; own = (h * np.log(own / own.sum(1, keepdims=True))).sum(1)
+            v = own - (by_fire[i + 1:] - by_fire[i]) - FREEDOM
+            span = lambda j: dict(steps=(i * CHECK_STEPS, min((i + j + 1) * CHECK_STEPS - 1, cutoff)), reason="readings do not match any possible fire")
+            fails = lambda limit: np.where((n >= MIN_JUDGED) & (v > limit * n) & (v > 30), v - limit * n / 2, -np.inf)    # rewards long bad runs
+            score = fails(limit); j = int(score.argmax())
+            if score[j] > (0 if worst is None else worst[0]):
+                worst = (score[j], s, span(j))
+            score = fails(LOST / 3); j = int(score.argmax())
+            if score[j] > weak.get(s, (0,))[0]:
+                weak[s] = (score[j], s, span(j))
+    if worst is None and len(weak) >= 3:                              # three sources that all fit badly: never seen in healthy data
+        worst = max(weak.values(), key=lambda x: x[0])
+    if worst is None:
+        return {}
+    _, s, b = worst; e = p.event_step.to_numpy()[src == s]; lo, hi = b["steps"]           # a few readings left over at either end go too
+    lo, hi = 0 if (e < lo).sum() < 2 * MIN_JUDGED else lo, cutoff if (e > hi).sum() < 2 * MIN_JUDGED else hi
+    return {s: dict(b, steps=(lo, hi))}
+
+
+def no_link(agree, st, p, sensor, faults, cutoff):
+    """True when the sources have nothing to do with each other or with any fire, as if the readings had been shuffled.
+
+    Two signs are needed.  They agree with each other hardly better than chance (shuffled readings score 0, give or take 2;
+    healthy ones 5 or more from step 12 on, or 2,400 readings of a normal feed; with fewer the test cannot tell), and the fire explains them worse than no fire at all."""
+    k = [a for a in agree.values() if a[1] > 0]
+    if cutoff < 12 or len(p) < 2400 or not k or np.sum(k, 0)[0] / np.sqrt(len(k)) >= 5:
+        return False
+    lost = -np.logaddexp.reduce(np.log(phase_belief(st, p)) + packet_loglik(p, sensor, faults), 1).sum(); bins, src = heat_bin(p.heat), p.source_id.to_numpy()
+    for s in SOURCES:
+        h = np.bincount(bins[src == s], minlength=K); own = gaussian_filter1d(h.astype(float), 1, mode="nearest") + .5
+        lost += (h * np.log(own / own.sum())).sum()
+    return bool(lost / len(p) > .05)
+
+
+def other_start(L, cutoff, start_cell, burnable):
+    """A place 1 km or more from the reported start where the early readings point much more clearly, or None."""
+    m = max(min(7, cutoff), 1); T = L.reshape(N, N, -1)
+    early = np.clip(np.logaddexp.reduce(T[..., :m], -1) - np.log(m) - T[..., -1], -8, 8)
+    s = np.where(burnable, uniform_filter(early, 5, mode="constant") * 25, -np.inf); k = int(s.argmax()); r, c = divmod(int(start_cell), N)
+    return k if s.flat[k] > 10 and s.flat[k] > s[r, c] + 10 and np.hypot(k // N - r, k % N - c) >= 10 else None
+
+
+def fit(st, p, sensor, faults):
+    """Log-likelihood of all readings under the final belief."""
+    return float(np.logaddexp.reduce(np.log(phase_belief(st, p)) + packet_loglik(p, sensor, faults), 1).sum())
+
+
+def join_broken(a, b):
+    """Merge two findings; the same source keeps one span that covers both."""
+    out = dict(a)
+    for s, x in b.items():
+        out[s] = x if s not in a else dict(steps=(min(a[s]["steps"][0], x["steps"][0]), max(a[s]["steps"][1], x["steps"][1])), reason=x["reason"])
+    return out
 
 
 def packet_loglik(p, sensor, faults=None):
@@ -125,8 +238,17 @@ def phase_belief(st, p):
     return np.clip(q, .01, None) / np.clip(q, .01, None).sum(1, keepdims=True)
 
 
-def put_on_trial(engine, packets, wind, cutoff, sensor, start_cell, rounds=2, members=512, **kw):
-    """Judge each source against the other three. Returns {source: [fault, ...]} with probabilities."""
+def _agreement(expected, heat):
+    if len(heat) < MIN_JUDGED or heat.std() < 1e-6 or expected.std() < 1e-6:
+        return 0.0, 0.0
+    n = np.sqrt(len(heat)); return float(n * np.corrcoef(expected, heat)[0, 1]), float(n * min(expected.std() / heat.std(), 1))
+
+
+def put_on_trial(engine, packets, wind, cutoff, sensor, start_cell, rounds=2, members=512, agree=None, **kw):
+    """Judge each source against the other three. Returns {source: [fault, ...]} with probabilities.
+
+    `agree`, if given, is filled with {source: (found, promised)}: how strongly (in standard errors) its readings follow what
+    the other sources predict, and how strongly they should if all is well."""
     p, faults, verdict = usable(packets, cutoff), {}, {}
     for _ in range(rounds):
         verdict = {}
@@ -136,6 +258,8 @@ def put_on_trial(engine, packets, wind, cutoff, sensor, start_cell, rounds=2, me
         for i, s in enumerate(SOURCES):
             x, mine = p[p.source_id == s], slice(i * members, (i + 1) * members)
             belief = np.log(phase_belief({k: st[k][mine] for k in ("arrival", "weight", "burn")}, x))
+            if agree is not None:
+                agree[s] = _agreement(np.exp(belief) @ (np.exp(sensor.density(i)) @ CENTRES), x.heat.to_numpy(float))
             mix = lambda bias: np.logaddexp.reduce(belief + sensor.density(i, bias)[:, heat_bin(x.heat)].T, 1)
             h0 = mix(0.0)
             verdict[s] = scan(x.cell.to_numpy() // N, x.cell.to_numpy() % N, x.event_step.to_numpy(),
@@ -145,15 +269,48 @@ def put_on_trial(engine, packets, wind, cutoff, sensor, start_cell, rounds=2, me
 
 
 def wind_history(weather, cutoff, last_step, smooth=1):
-    """Robust network wind per step from ARRIVED packets; the last estimate persists into the future."""
-    w = available_by(weather, cutoff).dropna(subset=["wind_u", "wind_v"])
+    """Robust network wind per step from ARRIVED packets; the last estimate persists into the future.
+
+    With fewer than 3 reports at every step, the few there are count.  With none at all the wind is 0, and `wind_doubt`
+    makes the simulated fires try winds from every side."""
+    w = _wind_reports(weather, cutoff)
     out, n = np.full((last_step + 1, 2), np.nan), np.zeros(last_step + 1, int)
     for s in range(cutoff + 1):
         near = w[(w.event_step - s).abs() <= smooth]
         n[s] = len(near)
         if n[s] >= 3:
-            out[s] = near[["wind_u", "wind_v"]].median()
-    return pd.DataFrame(out).ffill().bfill().to_numpy(), n
+            out[s] = _middle(near)
+    if np.isnan(out).all():
+        w = w[np.hypot(w.wind_u, w.wind_v) <= MAX_WIND]
+        for s in w.event_step.unique():
+            out[s] = _middle(w[w.event_step == s])
+    return pd.DataFrame(out).ffill().bfill().fillna(0).to_numpy(), n
+
+
+MAX_WIND = 25.0                              # m/s; the spread equation was learned from winds up to 12 m/s
+
+
+def _wind_reports(weather, cutoff):
+    w = available_by(weather, cutoff).dropna(subset=["wind_u", "wind_v"])
+    return w[np.isfinite(w.wind_u) & np.isfinite(w.wind_v) & w.event_step.between(0, cutoff) & (w.event_step <= w.available_step)]
+
+
+def _middle(near):
+    """Median wind.  One station that floods the network gets one vote; an impossible median is not used."""
+    uv = ["wind_u", "wind_v"]
+    if "station_id" in near and len(near) > 6 and near.station_id.value_counts().iloc[0] > max(6, len(near) / 3):
+        near = near.groupby("station_id")[uv].median()
+    m = near[uv].median()
+    if np.hypot(*m) > MAX_WIND:
+        m = near.loc[np.hypot(near.wind_u, near.wind_v) <= MAX_WIND, uv].median()       # blank if nothing is left
+    return m
+
+
+def wind_doubt(weather, cutoff):
+    """Extra spread (m/s) between the simulated fires' winds: 0 when the network ever reported, more when it did not."""
+    w = _wind_reports(weather, cutoff); w = w[np.hypot(w.wind_u, w.wind_v) <= MAX_WIND]
+    near = [((w.event_step - s).abs() <= 1).sum() for s in range(cutoff + 1)] if len(w) else [0]
+    return 0.0 if max(near) >= 3 else 2.5 if len(w) else 5.0
 
 
 def moisture_bias(weather, cutoff, last_step, coef):
@@ -188,7 +345,10 @@ def reconstruct(engine, L, wind, cutoff, start_cell, members=512, burn=BURN_STEP
     V = ev.clone()                                     # V[s]: value of being unburnt just before step s
     for s in range(cutoff, 0, -1):
         V[s] = torch.logaddexp(np.log(hold) + ev[s], np.log1p(-hold) + V[s + 1])
-    a = engine.start(members, start_cell)
+    starts = np.atleast_1d(start_cell)                 # one place, or several when a second fire is suspected
+    a = engine.start(members, int(starts[0]))
+    for c in starts[1:]:
+        a[:, int(c) // N, int(c) % N] = 0
     burn_steps = torch.tensor(burn, dtype=torch.int16, device=dev)[
         torch.randint(len(burn), (members, N, N), device=dev, generator=gen)]
     drift = torch.randn(members, 2, device=dev, generator=gen) * wind_sd

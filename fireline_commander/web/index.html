@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fireline</title><link rel="stylesheet" href="style.css"></head>
+<title>Fireline</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
 <body class="onhome">
 <header>
   <h1>Fireline</h1>
@@ -17,7 +17,7 @@
 
 <main id="home">
   <section class="hero"><canvas id="hero_gl" aria-label="A simulated wildfire on the terrain, with six crews putting it out"></canvas><canvas id="hero_ov" aria-hidden="true"></canvas>
-    <div class="heroText"><h2>Find the fire you cannot see. Send crews where they can get back out.</h2>
+    <div class="heroText"><h2>Find the fire you cannot see. Refuse crew orders that look unsafe.</h2>
       <p>Fireline works out where a wildfire really is from late, missing and wrong readings. Then it tests every order before a crew moves.</p>
       <div class="cta"><button class="primary" data-go="sim">Start a fire</button><button data-go="command">Open the Blackout</button></div></div>
     <div class="heroStat"><div><span id="h_state"></span><b id="h_clock"></b></div><div><span>Burning</span><b id="h_burn"></b></div><div><span>Reached</span><b id="h_reach"></b></div><i id="h_bar"></i></div>
@@ -29,7 +29,7 @@
       <g class="node bad"><circle class="halo" cx="420" cy="165" r="34"/><circle cx="420" cy="165" r="34"/><g class="ic" transform="translate(420 165) scale(1.4)"><path d="M-8-6L8 6M8-6L-8 6"/><circle cx="-9" cy="-6.5" r="4"/><circle cx="9" cy="-6.5" r="4"/><circle cx="-9" cy="6.5" r="4"/><circle cx="9" cy="6.5" r="4"/></g><text x="420" y="226">Drone B reads too hot</text></g></svg></section>
   <section class="feat flip2 reveal"><svg viewBox="0 0 520 330" role="img" aria-label="The straight road crosses the fire, so a way round is chosen"><defs><radialGradient id="gf"><stop offset="0" stop-color="#ffe3c4"/><stop offset=".4" stop-color="#ff9d4d"/><stop offset="1" stop-color="#a4521a" stop-opacity="0"/></radialGradient></defs>
       <ellipse class="blaze" cx="265" cy="165" rx="92" ry="74" fill="url(#gf)"/><path class="no" d="M60 165H452"/><path class="yes" d="M60 165C130 20 390 10 452 165"/><circle class="base" cx="60" cy="165" r="9"/><circle class="goal" cx="452" cy="165" r="15"/><circle class="mover" r="8"/></svg>
-    <div><h2>No road through the fire</h2><p>Each route and work spot is tested on imagined fires, with the wind turned four ways. If the straight road is unsafe, Fireline looks for a way round or keeps the crew back.</p><p id="h_safe" class="note"></p></div></section>
+    <div><h2>No road through the fire</h2><p>Each route and work spot is tested on imagined fires, under the present wind and three turns of it. If the straight road is unsafe, Fireline looks for a way round or keeps the crew back.</p><p id="h_safe" class="note"></p></div></section>
   <section class="feat reveal"><div><h2>Less ground lost</h2><p>Same fires, same luck, crews leaving one hour late. Average hectares burned.</p><button data-go="compare">Compare all situations</button></div><div id="h_bars"></div></section>
   <p class="note end">Team 245, Ooty Hacks 2026. Synthetic benchmark, not for use on real fires.</p>
 </main>
@@ -57,9 +57,10 @@
       <label><input type="checkbox" id="front">Fire edge now, 30 and 60 min</label>
       <label id="truthbox"><input type="checkbox" id="truth">Outline real fire</label>
     </div>
-    <div class="mapwrap"><canvas id="map" width="1024" height="1024" tabindex="0" aria-label="Fire map, north at the top"></canvas><div id="tip" hidden></div></div>
-    <div class="legend"><span>0%</span><i class="ramp"></i><span>100%</span><i class="hatchkey"></i><span>not seen for 1 h or more</span><i class="crit"></i><span>would change an order</span></div>
-    <div class="legend" id="edgekey" hidden><i class="ln" style="border-color:#fff"></i>fire edge now<i class="ln" style="border-color:#7cc4ff;border-style:dashed"></i>in 30 min<i class="ln" style="border-color:#c9b6ff;border-style:dotted"></i>in 60 min (each where it is more likely than not)</div>
+    <div class="mapwrap"><canvas id="map" width="1024" height="1024" tabindex="0" aria-label="Fire map, north at the top. Arrow keys choose a cell."></canvas><div id="tip" hidden></div></div>
+    <div class="legend"><span>0%</span><i class="ramp"></i><span>100%</span><span><i class="hatchkey"></i>not seen for 1 h or more</span><span><i class="crit"></i>would change an order</span></div>
+    <div class="legend" id="edgekey" hidden><span><i class="ln" style="border-color:#fff"></i>fire edge now</span><span><i class="ln" style="border-color:#7cc4ff;border-style:dashed"></i>in 30 min</span><span><i class="ln" style="border-color:#c9b6ff;border-style:dotted"></i>in 60 min (each where it is more likely than not)</span></div>
+    <p class="note" id="hint" role="status" hidden></p>
     <div class="row time"><button id="play">Play</button><input type="range" id="t" min="0" max="20" value="4" aria-label="Time"><output id="clock"></output></div>
   </section>
   <section class="side right">
@@ -87,11 +88,11 @@
   </section>
   <section class="mid">
     <div class="row bar"><label>Ground <select id="s_base"><option value="">Terrain</option><option value="fuel">Vegetation density</option><option value="moisture">Fuel moisture</option><option value="ignition">Where a new fire is likeliest</option><option value="exposure">Where a fire would do most damage</option><option value="vulnerable">Most vulnerable (both together)</option></select></label></div>
-    <div class="mapwrap"><canvas id="smap" width="1024" height="1024" aria-label="Simulation map, north at the top"></canvas></div>
-    <div class="legend"><i class="k" style="background:#ff9d4d"></i>burning<i class="k" style="background:#4a3a34"></i>burnt or put out<i class="k" style="background:#7cc4ff"></i>fire line<i class="k ring"></i>unit</div>
+    <div class="mapwrap"><canvas id="smap" width="1024" height="1024" tabindex="0" aria-label="Simulation map, north at the top. Arrow keys choose a cell and Enter starts the fire there."></canvas></div>
+    <div class="legend"><span><i class="k" style="background:#ff9d4d"></i>burning</span><span><i class="k" style="background:#4a3a34"></i>burnt or put out</span><span><i class="k" style="background:#7cc4ff"></i>fire line</span><span><i class="k ring"></i>unit</span></div>
     <div class="row time"><button id="s_play">Play</button><input type="range" id="s_t" min="0" max="71" value="0" aria-label="Time"><output id="s_clock"></output></div>
   </section>
-  <section class="side right"><h2>Result</h2><div id="s_res"><p class="note">Run a simulation to see its result.</p></div><div id="s_grow"></div><div id="s_win"></div><h2>Units</h2><div id="s_units"></div></section>
+  <section class="side right"><h2>Result</h2><div id="s_oldR"></div><div id="s_res"><p class="note">Run a simulation to see its result.</p></div><div id="s_grow"></div><div id="s_oldW"></div><div id="s_win"></div><h2>Units</h2><div id="s_units"></div></section>
 </main>
 
 <main id="reports" class="page" hidden><h2>Read a field report</h2>

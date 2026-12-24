@@ -40,6 +40,8 @@ def scan(row, col, step, llr_by_bias, last_step):
                         steps=(int(s0[k[0]] * WINDOW), int(min(s1[k[0]] * WINDOW - 1, last_step))),
                         rows=(int(lo[k[1]] * BLOCK), int(hi[k[1]] * BLOCK - 1)),
                         cols=(int(lo[k[2]] * BLOCK), int(hi[k[2]] * BLOCK - 1)))
+    if not np.isfinite(best["llr"]):                                                    # too few readings to accuse anyone
+        best.update(llr=0.0, packets=0)
     best["probability"] = float(1 / (1 + np.exp(np.clip(PENALTY - best["llr"], -50, 50))))
     return best
 

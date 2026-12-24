@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import pandas as pd
 import torch
-from .belief import CHECKPOINTS, SOURCES, SensorModel, usable
+from .belief import CHECKPOINTS, SOURCES, SensorModel, usable, without
 from .blackout import Blackout, TARGETS
 from .command import Commander
 from .compare import CASES
@@ -63,13 +63,13 @@ def scenario(sc):
     for q in FRAMES:
         f, st, w = runs[q]; later = min([x for x in runs if x >= min(q + LATER, 72)]); lst = as_of(runs[later][1], q)
         burn, aff = masks(lst["arrival"], q, lst["burn"]); avg = lambda m: (m * lst["weight"]).sum(0).cpu().numpy()
-        p = usable(T, q); seen = np.full(N * N, 255); last = p.groupby("cell").event_step.max(); seen[last.index] = q - last.to_numpy()
+        p = usable(without(T, st["broken"]), q); seen = np.full(N * N, 255); last = p.groupby("cell").event_step.max(); seen[last.index] = q - last.to_numpy()
         plan, hind = c.plan(st, q, w[q]), c.plan(lst, q, runs[later][2][q])
         frames.append({"step": q, "maps": {k: pack(f[k]) for k in TARGETS}, "age": base64.b64encode(seen.astype(np.uint8).tobytes()).decode(),
                        "now": {"burning_now": pack(avg(burn)), "affected_now": pack(avg(aff)), "as_of": later},
                        "wind": [round(float(x), 2) for x in w[q]], "effective_fires": round(st["ess"]),
                        "expected_ha": {k: round(float(f[k].sum())) for k in TARGETS},
-                       "sensors": {s: st["verdict"][s] for s in SOURCES}, "disputes": disputes(p, st, q), "plan": plan,
+                       "sensors": {s: st["verdict"][s] for s in SOURCES}, "warnings": st["warnings"], "ignored": {s: x["reason"] for s, x in st["broken"].items()}, "disputes": disputes(p, st, q), "plan": plan,
                        "hindsight": {"posture": hind["posture"], "orders": [{k: o[k] for k in ("unit", "cell")} for o in hind["orders"]]},
                        "arrived": int(len(available_by(T, q))), "late": int(((T.event_step <= q) & (T.available_step > q)).sum())})
         print(sc, q, plan["posture"], flush=True)

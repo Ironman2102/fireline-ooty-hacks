@@ -1,0 +1,30 @@
+time,name,event,rows,credits,sets
+2026-12-24T19:17:14,p1_blue1,estimate,100.0,1.0,blue1
+2026-12-24T19:17:26,p1_blue2,estimate,100.0,1.0,blue2
+2026-12-24T19:17:39,p1_nodraft,estimate,100.0,1.0,blue2+nodraft
+2026-12-24T19:17:52,p1_rephrase,estimate,100.0,1.0,blue2+rephrase
+2026-12-24T19:18:06,p1_reasoning,estimate,100.0,1.0,blue2+reasoning
+2026-12-24T19:30:14,p1_blue1,started,100.0,1.0,blue1
+2026-12-24T19:30:15,p1_rephrase,started,100.0,1.0,blue2+rephrase
+2026-12-24T19:30:15,p1_blue2,started,100.0,1.0,blue2
+2026-12-24T19:30:16,p1_reasoning,started,100.0,1.0,blue2+reasoning
+2026-12-24T19:31:56,big1,estimate,2600.0,26.0,blue2
+2026-12-24T19:40:39,p1_blue2,succeeded,100.0,0.0,blue2
+2026-12-24T19:42:47,p1_rephrase,succeeded,100.0,0.0,blue2+rephrase
+2026-12-24T19:51:03,p1_blue1,succeeded,100.0,0.0,blue1
+2026-12-24T19:52:39,p1_reasoning,succeeded,100.0,0.0,blue2+reasoning
+2026-12-24T20:30:13,big1a,started,1300.0,13.0,blue3
+2026-12-24T20:30:13,big1b,started,1300.0,13.0,blue3
+2026-12-24T20:51:37,big1b,succeeded,1300.0,0.0,blue3
+2026-12-24T20:52:07,round_trip,estimate,144.0,2.0,translate to en
+2026-12-24T20:52:08,round_trip,started,144.0,2.0,translate to en
+2026-12-24T20:54:46,round_trip,succeeded,288.0,0.0,translate to en
+2026-12-24T20:56:14,short1,started,1300.0,13.0,blue3
+2026-12-24T21:09:58,big1a,succeeded,1300.0,0.0,blue3
+2026-12-24T21:24:53,short1,succeeded,1300.0,0.0,blue3
+2026-12-24T22:03:03,more1,estimate,650.0,7.0,blue3
+2026-12-24T22:03:07,more2,estimate,650.0,7.0,blue3
+2026-12-24T22:03:10,more1,started,650.0,7.0,blue3
+2026-12-24T22:03:12,more2,started,650.0,7.0,blue3
+2026-12-24T22:18:17,more2,succeeded,650.0,0.0,blue3
+2026-12-24T22:19:48,more1,succeeded,650.0,0.0,blue3

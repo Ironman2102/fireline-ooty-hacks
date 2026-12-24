@@ -1,12 +1,17 @@
-# torch: install the CUDA build from pytorch.org for GPU speed
+# Needs 64-bit Python 3.12, 3.13 or 3.14. No NVIDIA GPU is needed for the dashboard.
+# For GPU speed on Windows, first run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 numpy==2.5.5
 pandas==3.1.2
 pyarrow==26.0.1
 scipy==1.18.1
 scikit-learn==1.10.0
-lightgbm==4.7.0
 joblib==1.6.0
 torch==2.11.0
+# only for rebuilding results and running the tests:
+lightgbm==4.7.0
 pytest==9.2.0
-# only for repeating the Adaption step:
+# only for repeating the Adaption step (also needs a key):
 # adaption==0.21.0
+# only for making the film again (also needs Node.js, ffmpeg and Chrome or Edge):
+# kokoro-onnx
+# soundfile

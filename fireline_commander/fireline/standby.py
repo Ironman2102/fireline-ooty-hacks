@@ -1,5 +1,6 @@
 """Where should crews wait on a high-risk day?  Run: python -m fireline.standby
-Chooses six waiting points so that the third-fastest crew reaches likely, damaging fire starts quickly.
+Chooses six waiting points so that the three fastest crews, on average, reach likely, damaging fire starts quickly.
+minutes_before / minutes_after in the report are that average, not the time of the third crew.
 This is advice before a fire. The official comparison keeps the crews at the bases the organisers gave.
 Idea: published response-time studies (e.g. arXiv 2410.02765) find that arriving early matters more than arriving in force."""
 import base64
@@ -11,10 +12,12 @@ from .ops import Operations, core_wind, load_units
 from .preprocess import REPORTS, ROOT, N
 
 
-def choose(weight, speed, home, gen, rounds=6):
-    """Local search: move one crew at a time to the point that helps most."""
+def choose(weight, speed, home, gen, rounds=6, rock=None):
+    """Local search: move one crew at a time to the point that helps most.  Points on `rock` cells are never offered."""
+    weight = np.nan_to_num(np.asarray(weight, float), nan=0.0).clip(0)
+    if not weight.any(): raise ValueError("the risk map is empty, so no waiting point is better than another")
     g = np.stack(np.divmod(np.arange(N * N), N), 1); w = weight.ravel(); keep = np.argsort(-w)[:1200]; w = w[keep] / w[keep].sum()
-    spots = np.array([r * N + c for r in range(4, N, 4) for c in range(4, N, 4)]); time = lambda c, v: np.linalg.norm(g[keep] - g[c], axis=1) * 100 / v
+    spots = np.array([r * N + c for r in range(4, N, 4) for c in range(4, N, 4)]); spots = spots if rock is None else spots[~np.asarray(rock, bool).ravel()[spots]]; time = lambda c, v: np.linalg.norm(g[keep] - g[c], axis=1) * 100 / v
     pos = list(home); T = np.array([time(c, v) for c, v in zip(pos, speed)])
     cost = lambda T: float((np.sort(T, 0)[:3].mean(0) * w).sum())
     for _ in range(rounds):
@@ -28,7 +31,7 @@ def choose(weight, speed, home, gen, rounds=6):
 
 def main():
     s = json.loads((ROOT / "web/data/static.json").read_text()); weight = np.frombuffer(base64.b64decode(s["vulnerable"]), np.uint8).reshape(N, N) / 200.
-    u = load_units(); pos, before, after = choose(weight, u.speed_m_per_min.to_numpy(float), u.cell.tolist(), np.random.default_rng(0))
+    u = load_units(); pos, before, after = choose(weight, u.speed_m_per_min.to_numpy(float), u.cell.tolist(), np.random.default_rng(0), rock=np.array(s["cover"]) == 3)
     o = Operations(success=.7); home = o.home.clone(); there = torch.tensor([[c // N, c % N] for c in pos], dtype=torch.float32, device=o.e.device)
     r = np.random.default_rng(42); p = np.frombuffer(base64.b64decode(s["ignition"]), np.uint8).astype(float) * (np.array(s["cover"]) != 3); p /= p.sum()
     w = core_wind(12, 72); w = reversal(w); rows = []

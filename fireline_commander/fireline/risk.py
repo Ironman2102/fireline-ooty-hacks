@@ -27,23 +27,28 @@ X = ["dryness_z", "wind_z"]                     # each place compared with its O
 
 
 def vapour_pressure_deficit(temp_c, rh):
-    """Drying power of the air in kPa (Tetens), combining temperature and humidity."""
+    """Drying power of the air in kPa (Tetens), combining temperature and humidity.  Humidity is held to 0-100%."""
+    rh = np.clip(rh, 0, 100)
     return .6108 * np.exp(17.27 * temp_c / (temp_c + 237.3)) * (1 - rh / 100)
 
 
 def add_anomalies(d, place, reference=None):
-    """z-scores within each place.  `reference` rows define 'normal', so a test season cannot leak in."""
+    """z-scores within each place.  `reference` rows define 'normal', so a test season cannot leak in.
+    A place whose weather never changes in `ref` is at its normal (0).  A place with no reference rows is refused."""
     d = d.assign(dryness=vapour_pressure_deficit(d.temp_c, d.humidity_pct))
     ref = d if reference is None else d[reference]
+    unknown = set(d[place].unique()) - set(ref[place].unique())
+    if unknown: raise ValueError(f"no reference weather for these places, so 'normal' is unknown: {sorted(map(str, unknown))}")
     for c, z in (("dryness", "dryness_z"), ("wind_ms", "wind_z")):
         g = ref.groupby(place)[c]
-        d[z] = (d[c] - d[place].map(g.mean())) / d[place].map(g.std())
+        gap, sd = d[c] - d[place].map(g.mean()), d[place].map(g.std())
+        d[z] = (gap / sd).where((sd > 1e-9) | gap.isna(), 0.0)
     return d
 
 
 def equilibrium_moisture(temp_c, rh):
-    """Drying equilibrium moisture content as a fraction (Van Wagner and Pickett, via Viney 1991)."""
-    t, h = np.asarray(temp_c, float), np.asarray(rh, float)
+    """Drying equilibrium moisture content as a fraction (Van Wagner and Pickett, via Viney 1991).  Humidity is held to 0-100%."""
+    t, h = np.asarray(temp_c, float), np.clip(np.asarray(rh, float), 0, 100)
     return (.942 * h**.679 + .0004994 * np.exp(.1 * h) + .18 * (21.1 - t) * (1 - np.exp(-.115 * h))) / 100
 
 
@@ -51,10 +56,14 @@ def moisture_now(moisture, temp_c, rh, ref_temp, ref_rh, gain=1.0):
     return np.clip(moisture + gain * (equilibrium_moisture(temp_c, rh) - equilibrium_moisture(ref_temp, ref_rh)), .02, .6)
 
 
-def ignition_map(terrain, weather_risk, coef):
+def ignition_map(terrain, weather_risk, coef, as_chance=False):
+    """RELATIVE map whose average over burnable cells is `weather_risk`, so single cells can pass 1.
+    as_chance=True turns it into chances between 0 and 1 (exact for small risks)."""
+    if not terrain.burnable.any(): return np.zeros((N, N))
     s = coef["fuel_density"] * terrain.fuel_density + coef["moisture"] * terrain.fuel_moisture
     rel = np.exp(s - s[terrain.burnable].mean()) * terrain.burnable
-    return (weather_risk * rel / rel[terrain.burnable].mean()).to_numpy().reshape(N, N)
+    out = (weather_risk * rel / rel[terrain.burnable].mean()).to_numpy().reshape(N, N)
+    return -np.expm1(-out) if as_chance else out
 
 
 def nilgiris_days():

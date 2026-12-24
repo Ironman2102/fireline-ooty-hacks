@@ -1,0 +1,82 @@
+{
+  "rows_checked": 5600,
+  "use": {
+    "train": 4294,
+    "test": 666,
+    "rejected": 514,
+    "not used: our code cannot check this language": 100,
+    "not used: too close to a test message": 26
+  },
+  "reject_reasons": {
+    "sighting changed": 214,
+    "certainty changed": 107,
+    "time changed": 88,
+    "side fact missing": 80,
+    "place changed": 16,
+    "repeat": 4,
+    "not a plain message": 3,
+    "wrong script": 2
+  },
+  "trained_on": {
+    "simple": 1358,
+    "hard": 4294
+  },
+  "scores": {
+    "old model": {
+      "hard rows held back (new wordings)": {
+        "messages": 666,
+        "sighting": 0.453,
+        "time": 0.712,
+        "sure": 0.766,
+        "non_reports_refused": "13/141",
+        "non_reports_read_as_fire": "74/141",
+        "live_fires_read_as_none_or_out": "152/286",
+        "all_correct": 0.254
+      },
+      "simple Adaption rows held back": 0.982,
+      "outside_test, 30": 0.767
+    },
+    "new model in the same reader": {
+      "hard rows held back (new wordings)": {
+        "messages": 666,
+        "sighting": 0.758,
+        "time": 0.712,
+        "sure": 0.945,
+        "non_reports_refused": "13/141",
+        "non_reports_read_as_fire": "116/141",
+        "live_fires_read_as_none_or_out": "38/286",
+        "all_correct": 0.464
+      },
+      "simple Adaption rows held back": 0.988,
+      "outside_test, 30": 0.733
+    },
+    "new model with report and time parts": {
+      "hard rows held back (new wordings)": {
+        "messages": 666,
+        "sighting": 0.789,
+        "time": 0.84,
+        "sure": 0.97,
+        "non_reports_refused": "119/141",
+        "non_reports_read_as_fire": "17/141",
+        "live_fires_read_as_none_or_out": "39/286",
+        "all_correct": 0.7
+      },
+      "simple Adaption rows held back": 0.991,
+      "outside_test, 30": 0.733
+    },
+    "current rules, then the new parts": {
+      "hard rows held back (new wordings)": {
+        "messages": 666,
+        "sighting": 0.758,
+        "time": 0.811,
+        "sure": 0.941,
+        "non_reports_refused": "119/141",
+        "non_reports_read_as_fire": "17/141",
+        "live_fires_read_as_none_or_out": "38/286",
+        "all_correct": 0.677
+      },
+      "simple Adaption rows held back": 0.988,
+      "outside_test, 30": 0.733
+    }
+  }
+}
