@@ -46,4 +46,4 @@ Measured on a laptop with an NVIDIA RTX 4060. Without an NVIDIA GPU, simulations
 
 **Short on time?** Open the Blackout page first, then run Simulate with "Trained rule".
 
-Synthetic benchmark only. Not for use on real fires. Built with AI assistance (Claude Code).
+Synthetic benchmark only. Not for use on real fires.
