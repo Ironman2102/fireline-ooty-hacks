@@ -110,11 +110,13 @@ function briefing(){const f=frame(),pl=f.plan,sc=$("sc").value,bad=SRC.filter(s=
 const ask=()=>({strategy:$("s_strat").value,cells:startCells.slice(0,+$("s_two").value),wind_from:+$("s_dir").value,wind_ms:+$("s_spd").value,turn:+$("s_turn").value,delay:+$("s_delay").value,success:$("s_suc").value/100,world:$("s_seed").value===""?null:+$("s_seed").value,crews:+$("s_crews").value,standby:!!$("s_wait").value,embers:$("s_ember").checked?.01:0,flare:$("s_flare").checked?.01:0});
 const GONE="Fireline did not answer. Check that run_fireline.bat is still open.";   // only when there was no answer; a refusal explains itself
 const post=async(p,d)=>{let q,j;try{q=await fetch(p,{method:"POST",body:JSON.stringify(d)});j=await q.json()}catch(e){throw Error(GONE)}if(!q.ok)throw Error((j&&j.error||"no reason was given")+".");return j};
-async function win(){const b=$("win"),k=keyW();b.disabled=$("run").disabled=true;$("s_msg").textContent="Testing more crews and earlier starts on 32 fires each. This takes up to a minute, and longer for hard settings.";
-  try{const j=await post("/api/win",ask());$("s_win").innerHTML=winTable(j.rows,"What would stop this fire?","Chance of stopping it, from 32 possible fires each. Uses the trained rule for speed.");askedW=k;stale();$("s_msg").textContent=`Calculated live in ${j.seconds} s.`}catch(e){$("s_msg").textContent="That did not run: "+e.message}b.disabled=$("run").disabled=false}
-async function run(){const b=$("run"),k=keyR();b.disabled=$("win").disabled=true;$("s_msg").textContent="Working. Our planner can take up to a minute on large fires.";
-  try{const j=await post("/api/run",ask());setR(j);askedR=k;stale();$("s_msg").textContent=`Calculated live in ${j.seconds} s.`;toggle("s_play","s_t",sdraw,120,true)}
-  catch(e){$("s_msg").textContent="The simulation did not run: "+e.message}b.disabled=$("win").disabled=false}
+/* a clock while the server works, so a long run never looks like a crash */
+function busy(text){const t0=Date.now(),show=()=>{$("s_msg").textContent=`${text} ${Math.round((Date.now()-t0)/1e3)} s so far.`};show();const id=setInterval(show,1e3);return()=>clearInterval(id)}
+async function win(){const b=$("win"),k=keyW();b.disabled=$("run").disabled=true;const done=busy("Testing more crews and earlier starts on 32 fires each. This can take a few minutes. Please keep this page open.");
+  try{const j=await post("/api/win",ask());done();$("s_win").innerHTML=winTable(j.rows,"What would stop this fire?","Chance of stopping it, from 32 possible fires each. Uses the trained rule for speed.");askedW=k;stale();$("s_msg").textContent=`Calculated live in ${j.seconds} s.`}catch(e){done();$("s_msg").textContent="That did not run: "+e.message}b.disabled=$("run").disabled=false}
+async function run(){const b=$("run"),k=keyR();b.disabled=$("win").disabled=true;const done=busy("Working. The trained rule takes seconds. Our planner takes half a minute to several minutes. Please keep this page open.");
+  try{const j=await post("/api/run",ask());done();setR(j);askedR=k;stale();$("s_msg").textContent=`Calculated live in ${j.seconds} s.`;toggle("s_play","s_t",sdraw,120,true)}
+  catch(e){done();$("s_msg").textContent="The simulation did not run: "+e.message}b.disabled=$("win").disabled=false}
 
 /* ---- compare and proof ---- */
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;

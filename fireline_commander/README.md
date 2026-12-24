@@ -13,6 +13,26 @@ Fireline finds a wildfire it cannot fully see, says which sensor is wrong, and r
 
 If something is missing, the window says what it is and what to do. If the port is in use, the next free one is taken; you can also choose one with `--port 9000`. To use a certain Python, set `PY` to its full path before you start the .bat file.
 
+### How to use it, and how long each part takes
+
+Slow parts have not crashed. Fireline is trying each order on many imagined fires. The page counts the seconds while it works. Keep the page and the black window open.
+
+| What you do | Time |
+|---|---|
+| Install the packages (once, needs internet) | Several minutes; it depends on your connection |
+| Start Fireline and wait for the page | 5 to 8 seconds here; the first start can take a minute |
+| **Blackout** page: the hidden fire, the sensors and the crew orders | Straight away (saved results) |
+| **Compare** and **Proof** pages | Straight away (saved results) |
+| **Field reports**: type a message such as `fire near C1144, 20 min back` | About a second |
+| **Simulate** with "Trained rule" | 1 to 3 seconds |
+| **Simulate** with "Our planner", one fire, crews leave at once | About 35 seconds |
+| **Simulate** with "Our planner", late crews or two fires | Several minutes |
+| **Simulate**, "What would stop this fire?" | More than a minute; a few minutes for hard settings |
+
+Measured on a laptop with an NVIDIA RTX 4060. Without an NVIDIA GPU, simulations are slower. One simulation runs at a time, so a second one waits for the first.
+
+**Short on time?** Open the Blackout page first, then run Simulate with "Trained rule".
+
 An NVIDIA GPU is not needed, but simulations are faster with one: see the second line of `requirements.txt`. On a busy laptop with the GPU switched off, the page opened in 5 seconds and the trained rule answered in under a second. Our planner took half a minute for one fire and 5 minutes for a hard case with two fires. The saved results on the page do not need any of this.
 
 **Rebuild the results:** `run_all.bat` (not the neural networks, their exam or the Adaption messages, which are saved here). This takes well over an hour with a GPU and much longer without one. It replaces the saved results, and it needs the `datasets` folder next to this one. **Run the tests:** `python -m pytest tests`.

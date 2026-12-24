@@ -26,4 +26,24 @@ python -m fireline.server
 The dashboard opens in your browser. After installation it needs no internet.
 On Windows you can double-click `run_fireline.bat`. `run_all.bat` rebuilds the results, which takes well over an hour. It does not repeat the neural networks, their exam or the Adaption messages; those are saved here.
 
+## How to use it, and how long each part takes
+
+Slow parts have not crashed. Fireline is trying each order on many imagined fires. The page counts the seconds while it works. Keep the page and the black window open.
+
+| What you do | Time |
+|---|---|
+| Install the packages (once, needs internet) | Several minutes; it depends on your connection |
+| Start Fireline and wait for the page | 5 to 8 seconds here; the first start can take a minute |
+| **Blackout** page: the hidden fire, the sensors and the crew orders | Straight away (saved results) |
+| **Compare** and **Proof** pages | Straight away (saved results) |
+| **Field reports**: type a message such as `fire near C1144, 20 min back` | About a second |
+| **Simulate** with "Trained rule" | 1 to 3 seconds |
+| **Simulate** with "Our planner", one fire, crews leave at once | About 35 seconds |
+| **Simulate** with "Our planner", late crews or two fires | Several minutes |
+| **Simulate**, "What would stop this fire?" | More than a minute; a few minutes for hard settings |
+
+Measured on a laptop with an NVIDIA RTX 4060. Without an NVIDIA GPU, simulations are slower. One simulation runs at a time, so a second one waits for the first.
+
+**Short on time?** Open the Blackout page first, then run Simulate with "Trained rule".
+
 Synthetic benchmark only. Not for use on real fires. Built with AI assistance (Claude Code).
